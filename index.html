@@ -503,7 +503,7 @@ function applyBg(){
 }
 async function persistAll(){let ok=false;try{ok=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false}catch(e){}toast(ok?'✔ Đã lưu vĩnh viễn trên thiết bị':'✔ Đã lưu (trình duyệt có thể xóa nếu thiếu dung lượng)')}
 
-/* ============ ÂM THANH ============ */
+/* ============ ÂM THANH (KHÓA KÊNH ĐƠN BGM_CH) ============ */
 let AC;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}return AC}
 function beep(f,d,t){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}
 const DEFS={click:[660,.05],flip:[300,.12],phase:[520,.35],phase1:[480,.3],phase2:[540,.3],phase3:[600,.3],phase4:[660,.35],red:[110,.35,'sawtooth'],sac:[95,.42,'sawtooth'],yellow:[720,.15],green:[900,.2]};
@@ -529,11 +529,14 @@ function sfx(k){
   }
   if(DEFS[k])beep(...DEFS[k]);
 }
-let bgm=null,bgmTok=0,bgmTimer=null,climaxOn=false;
+
+let bgm=null,bgmTok=0,bgmTimer=null,climaxOn=false,climaxTimer=null,bgmCh=0,bgmAutoUnlock=null;
 const BGM_GAP=10000;
 const BGM_MUTE_KEY='gul_bgm_muted_v1';
 let BGM_MUTED=false;
 try{BGM_MUTED=localStorage.getItem(BGM_MUTE_KEY)==='1'}catch(e){}
+const BGM_BAD={};
+
 function syncBgmBtn(){
   const b=$('#bgmBtn');
   if(!b)return;
@@ -541,51 +544,143 @@ function syncBgmBtn(){
   b.textContent=BGM_MUTED?'🔇':'🎵';
   b.title=BGM_MUTED?'Bật lại nhạc nền':'Tắt nhạc nền để bàn luận khi chơi';
 }
+function clearAutoUnlock(){
+  if(bgmAutoUnlock){
+    document.removeEventListener('pointerdown',bgmAutoUnlock,true);
+    bgmAutoUnlock=null;
+  }
+}
+function disposeAudio(a){
+  if(!a)return;
+  try{
+    a.onended=null;
+    a.onerror=null;
+    a.pause();
+    a.currentTime=0;
+    a.src='';
+  }catch(e){}
+}
+function stopBgm(){
+  bgmTok++;
+  bgmCh++;
+  clearAutoUnlock();
+  clearTimeout(bgmTimer);bgmTimer=null;
+  clearTimeout(climaxTimer);climaxTimer=null;
+  climaxOn=false;
+  disposeAudio(bgm);bgm=null;
+  if(G&&G.cl){disposeAudio(G.cl);G.cl=null}
+}
 function setBgmMuted(muted){
   BGM_MUTED=!!muted;
   try{localStorage.setItem(BGM_MUTE_KEY,BGM_MUTED?'1':'0')}catch(e){}
   syncBgmBtn();
   if(BGM_MUTED){
     stopBgm();
-    if(G&&G.cl){try{G.cl.pause()}catch(e){}}
-    climaxOn=false;
   }else if(G&&!G.dead){
     startBgm();
   }
 }
-const BGM_BAD={};
 function bgmList(){
   return ['bgm','bgm2'].map(k=>U['snd:'+k]||repoSndUrl('snd:'+k)).filter(src=>src&&!BGM_BAD[src]);
 }
 function startBgm(){
-  stopBgm();if(BGM_MUTED)return;if(!bgmList().length)return;
-  const tok=++bgmTok;let i=0;
+  stopBgm();
+  if(BGM_MUTED)return;
+  const list=bgmList();
+  if(!list.length)return;
+  const tok=++bgmTok;
+  let idx=0;
   const playNext=()=>{
     if(tok!==bgmTok||BGM_MUTED||climaxOn)return;
-    const l=bgmList();if(!l.length)return;
-    const src=l[i%l.length];i++;
-    const a=new Audio(src);a.volume=.6;bgm=a;
-    let fin=false;
-    const after=()=>{if(fin)return;fin=true;if(tok!==bgmTok||BGM_MUTED)return;bgmTimer=setTimeout(playNext,BGM_GAP)};
-    a.onended=after;
-    a.onerror=()=>{if(fin)return;fin=true;BGM_BAD[src]=1;if(tok!==bgmTok||BGM_MUTED)return;bgmTimer=setTimeout(playNext,50)};
-    a.play().catch(e=>{if(e&&e.name==='NotAllowedError'){fin=true;const go=()=>{document.removeEventListener('pointerdown',go,true);if(tok===bgmTok&&!BGM_MUTED&&!climaxOn){fin=false;a.play().catch(after)}};document.addEventListener('pointerdown',go,true)}});
+    disposeAudio(bgm);bgm=null;
+    const l=bgmList();
+    if(!l.length)return;
+    const src=l[idx%l.length];
+    idx++;
+    const ch=++bgmCh;
+    const a=new Audio(src);
+    a.volume=.6;
+    bgm=a;
+    let settled=false;
+    const advance=(delayMs)=>{
+      if(settled||ch!==bgmCh||tok!==bgmTok)return;
+      settled=true;
+      if(bgm===a)bgm=null;
+      disposeAudio(a);
+      if(BGM_MUTED||climaxOn)return;
+      clearTimeout(bgmTimer);
+      bgmTimer=setTimeout(playNext,delayMs);
+    };
+    a.onended=()=>advance(BGM_GAP);
+    a.onerror=()=>{
+      BGM_BAD[src]=1;
+      advance(50);
+    };
+    const pr=a.play();
+    if(pr&&typeof pr.catch==='function'){
+      pr.catch(err=>{
+        if(settled||ch!==bgmCh||tok!==bgmTok)return;
+        if(err&&err.name==='NotAllowedError'){
+          clearAutoUnlock();
+          bgmAutoUnlock=()=>{
+            clearAutoUnlock();
+            if(tok!==bgmTok||ch!==bgmCh||BGM_MUTED||climaxOn||bgm!==a)return;
+            a.play().catch(()=>advance(50));
+          };
+          document.addEventListener('pointerdown',bgmAutoUnlock,true);
+        }else{
+          advance(50);
+        }
+      });
+    }
   };
   playNext();
 }
-function stopBgm(){bgmTok++;clearTimeout(bgmTimer);bgmTimer=null;if(bgm){try{bgm.pause()}catch(e){}bgm=null}}
 function climax(){
   if(BGM_MUTED||climaxOn)return;
   const list=['cl1','cl2','cl3'].map(k=>U['snd:'+k]||repoSndUrl('snd:'+k)).filter(src=>src&&!BGM_BAD[src]);
   if(!list.length)return;
+  stopBgm();
   climaxOn=true;
-  const keep=bgm;if(keep){try{keep.pause()}catch(e){}}
+  const ch=++bgmCh;
   const src=list[Math.random()*list.length|0];
   const a=new Audio(src);
-  let fin=false;
-  const back=bad=>{if(fin)return;fin=true;if(bad)BGM_BAD[src]=1;setTimeout(()=>{climaxOn=false;if(!(G&&!G.dead&&!BGM_MUTED))return;if(keep&&bgm===keep&&!keep.ended){keep.play().catch(()=>startBgm())}else startBgm()},bad?0:5000)};
-  a.onended=()=>back(false);a.onerror=()=>back(true);a.play().catch(()=>back(false));if(G)G.cl=a;
+  if(G)G.cl=a;
+  let settled=false;
+  const finishClimax=isErr=>{
+    if(settled||ch!==bgmCh)return;
+    settled=true;
+    if(isErr)BGM_BAD[src]=1;
+    disposeAudio(a);
+    if(G&&G.cl===a)G.cl=null;
+    clearTimeout(climaxTimer);
+    climaxTimer=setTimeout(()=>{
+      if(ch!==bgmCh)return;
+      climaxOn=false;
+      if(G&&!G.dead&&!BGM_MUTED)startBgm();
+    },isErr?0:5000);
+  };
+  a.onended=()=>finishClimax(false);
+  a.onerror=()=>finishClimax(true);
+  const pr=a.play();
+  if(pr&&typeof pr.catch==='function'){
+    pr.catch(err=>{
+      if(settled||ch!==bgmCh)return;
+      if(err&&err.name==='NotAllowedError'){
+        clearAutoUnlock();
+        bgmAutoUnlock=()=>{
+          clearAutoUnlock();
+          if(ch!==bgmCh||BGM_MUTED||!climaxOn)return;
+          a.play().catch(()=>finishClimax(true));
+        };
+        document.addEventListener('pointerdown',bgmAutoUnlock,true);
+      }else{
+        finishClimax(false);
+      }
+    });
+  }
 }
+
 function voice(id){
   const c=CHB[id]||QB[id];if(!c)return;
   const speakFallback=()=>{
@@ -1091,7 +1186,7 @@ async function shopDetail(id){const c=CHB[id];await modal(`<h3>${c.e} ${c.n}</h3
 
 /* ============ HIỂN THỊ THẺ ============ */
 const IMGX={};
-  function cardEl(kind,id,up,opt={}){
+function cardEl(kind,id,up,opt={}){
   if(typeof opt==='boolean')opt={base:opt};
   const d=kind==='ch'?CHB[id]:QB[id];
   if(!up||!d){
@@ -1121,7 +1216,7 @@ const IMGX={};
   const img=customSkin||baseImg;
   const tag=customSkin?' · ✦ SKIN':(skin?` · ✨ ${skinNames()[skin-1]}`:'');
   const safeImg=img?img.replace(/"/g,'&quot;'):'';
-    const fallbackOnErr=`var o=this.dataset.o||this.getAttribute('src'),e=['.jpg','.jpeg','.webp'],i=+(this.dataset.i||0);this.dataset.o=o;if(i<e.length){this.dataset.i=i+1;var n=o.replace(/\\.[a-z]+$/i,'')+e[i];IMGX[o]=n;this.src=n}else{IMGX[o]='';this.style.display='none'}`;
+  const fallbackOnErr=`var o=this.dataset.o||this.getAttribute('src'),e=['.jpg','.jpeg','.webp'],i=+(this.dataset.i||0);this.dataset.o=o;if(i<e.length){this.dataset.i=i+1;var n=o.replace(/\.[a-z]+$/i,'')+e[i];IMGX[o]=n;this.src=n}else{IMGX[o]='';this.style.display='none'}`;
   const useImg=(safeImg&&IMGX[safeImg]!==undefined)?IMGX[safeImg]:safeImg;
   return `<div class="card face ${kind==='que'?'que':''} ${!customSkin&&skin?'skin-'+skin:''} ${customSkin?'custom-skin':''}" data-k="${kind}" data-id="${id}" data-up="1">${useImg?`<img src="${useImg}" data-o="${safeImg}" onerror="${fallbackOnErr}">`:''}<div class="em">${d.e}</div><div class="cn">${d.n}${tag}</div></div>`;
 }
@@ -1467,7 +1562,7 @@ function startGame(name,n,onlyDan,opt={}){
   G={que:newQuePool(),soc:{},cardsUsed:[],inv:{},deck8,gen:Date.now(),dead:false,n,onlyDan,mode:opt.mode||'solo',roomCode:opt.code||null,host:!!opt.host,log:[],phase:0,round:0,mx:Promise.resolve(),
      pl:Array.from({length:n},(_,i)=>{const t=seats[i];return{id:i,name:t?t.name:names[i],human:!!t,uid:t?t.uid:null,pts:0,drew:false,alive:true,up:false,sacrificed:false,role:null,botSkin:0,linh:0}})};
   go('scrGame');$('#end').classList.remove('on');$('#skipBtn').style.display='';
-  stopBgm();climaxOn=false;startBgm();resetSocialUI();
+  stopBgm();startBgm();resetSocialUI();
   if(G.host)setupHost();
   const g=G;gameLoop().catch(e=>{if(e!==ABORT)console.error(e)});
 }
@@ -2183,7 +2278,7 @@ function leave(){
     if(G.roomCode&&window.FB){if(G.host)window.FB.endRoom(G.roomCode);window.FB.leaveRoom(G.roomCode)}
     G.dead=true;
   }
-  closeModal(null);closeSheet(null);clearInterval(timerI);timerI=null;stopBgm();if(G&&G.cl){try{G.cl.pause()}catch(e){}}climaxOn=false;
+  closeModal(null);closeSheet(null);clearInterval(timerI);timerI=null;stopBgm();
   $('#end').classList.remove('on');$('#big').classList.remove('on');$('#exitbar').classList.remove('on');
   clearTimeout(PUBT);PUBT=null;
   onlineRoom=null;lastStart=null;RD=null;
@@ -2644,7 +2739,7 @@ function startClient(code,seat,n,onlyDan,deck8){
   closeModal(null);closeSheet(null);
   go('scrGame');$('#end').classList.remove('on');$('#big').classList.remove('on');$('#vfeed').innerHTML='';$('#ticker').textContent='';
   $('#skipBtn').style.display='none';
-  stopBgm();climaxOn=false;startBgm();
+  stopBgm();startBgm();
   const g=G,me=FBU();
   window.FB.listenRt(code,'snap',s=>{if(G===g&&s)applySnap(s)});
   listenSoc(g);writeInv();
