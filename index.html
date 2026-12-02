@@ -1088,7 +1088,7 @@ function renderShop(){
 async function shopDetail(id){const c=CHB[id];await modal(`<h3>${c.e} ${c.n}</h3><div class="gcard" style="margin:auto">${cardEl('ch',id,true)}</div><div>${c.d}</div><button data-v="x">ĐÓNG</button>`)}
 
 /* ============ HIỂN THỊ THẺ ============ */
-function cardEl(kind,id,up,opt={}){
+const IMGX={};
   if(typeof opt==='boolean')opt={base:opt};
   const d=kind==='ch'?CHB[id]:QB[id];
   if(!up||!d){
@@ -1118,8 +1118,9 @@ function cardEl(kind,id,up,opt={}){
   const img=customSkin||baseImg;
   const tag=customSkin?' · ✦ SKIN':(skin?` · ✨ ${skinNames()[skin-1]}`:'');
   const safeImg=img?img.replace(/"/g,'&quot;'):'';
-  const fallbackOnErr=`const e=['.jpg','.jpeg','.webp'],i=+(this.dataset.i||0);if(i<e.length){this.dataset.i=i+1;this.src=this.src.replace(/\\.[a-z]+$/i,'')+e[i]}else{this.style.display='none'}`;
-  return `<div class="card face ${kind==='que'?'que':''} ${!customSkin&&skin?'skin-'+skin:''} ${customSkin?'custom-skin':''}" data-k="${kind}" data-id="${id}" data-up="1">${safeImg?`<img src="${safeImg}" onerror="${fallbackOnErr}">`:''}<div class="em">${d.e}</div><div class="cn">${d.n}${tag}</div></div>`;
+    const fallbackOnErr=`var o=this.dataset.o||this.getAttribute('src'),e=['.jpg','.jpeg','.webp'],i=+(this.dataset.i||0);this.dataset.o=o;if(i<e.length){this.dataset.i=i+1;var n=o.replace(/\\.[a-z]+$/i,'')+e[i];IMGX[o]=n;this.src=n}else{IMGX[o]='';this.style.display='none'}`;
+  const useImg=(safeImg&&IMGX[safeImg]!==undefined)?IMGX[safeImg]:safeImg;
+  return `<div class="card face ${kind==='que'?'que':''} ${!customSkin&&skin?'skin-'+skin:''} ${customSkin?'custom-skin':''}" data-k="${kind}" data-id="${id}" data-up="1">${useImg?`<img src="${useImg}" data-o="${safeImg}" onerror="${fallbackOnErr}">`:''}<div class="em">${d.e}</div><div class="cn">${d.n}${tag}</div></div>`;
 }
 function showZoom(kind,id,up,note,editable,opt={}){
   const d=kind==='ch'?CHB[id]:QB[id];const z=$('#zoom');
