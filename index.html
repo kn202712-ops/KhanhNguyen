@@ -353,7 +353,7 @@ window.FB={
     if(data.status==='playing'&&!pl[uid])return {ok:false,msg:'Ván đã bắt đầu'};
     if(Object.keys(pl).length>=(data.n||6)&&!pl[uid])return {ok:false,msg:'Phòng đã đủ người'};
     await set(ref(db,`rooms/${code}/players/${uid}`),{uid,name:playerName,joinedAt:Date.now()});
-  let bgm=null,bgmTok=0,bgmTimer=null,climaxOn=false,lastBgmCall=0;
+  let bgm=null,bgmTok=0,bgmTimer=null,climaxOn=false;
 const bgmActive=new Set();
 const BGM_GAP=10000;
 const BGM_MUTE_KEY='gul_bgm_muted_v1';
@@ -397,15 +397,65 @@ function clearBgmPool(){
   bgm=null;
 }
 function startBgm(){
-  const now=Date.now();
-  if(now-lastBgmCall<400)return;
-  lastBgmCall=now;
   stopBgm();
   if(BGM_MUTED)return;
   const list=bgmList();
   if(!list.length)return;
   const tok=++bgmTok;
   let i=0;
+  const playNext=()=>{
+    if(tok!==bgmTok||BGM_MUTED)return;
+    clearBgmPool();
+    const l=bgmList();
+    if(!l.length)return;
+    const src=l[i%l.length];i++;
+    if(!src)return;
+    const a=new Audio(src);
+    a.volume=.6;
+    bgm=a;
+    bgmActive.add(a);
+    let doneOnce=false;
+    const after=()=>{
+      if(doneOnce)return;
+      doneOnce=true;
+      bgmActive.delete(a);
+      if(bgm===a)bgm=null;
+      if(tok!==bgmTok||BGM_MUTED)return;
+      clearTimeout(bgmTimer);
+      bgmTimer=setTimeout(playNext,BGM_GAP);
+    };
+    a.onended=after;
+    a.onerror=after;
+    const p=a.play();
+    if(p&&typeof p.catch==='function')p.catch(after);
+  };
+  playNext();
+}
+function stopBgm(){
+  bgmTok++;
+  clearTimeout(bgmTimer);
+  bgmTimer=null;
+  clearBgmPool();
+}
+function climax(){
+  if(BGM_MUTED||climaxOn)return;
+  const local=['cl1','cl2','cl3'].filter(k=>U['snd:'+k]).map(k=>U['snd:'+k]);
+  const list=local.length?local:[repoSndUrl('snd:cl1'),repoSndUrl('snd:cl2'),repoSndUrl('snd:cl3')];
+  if(!list.length)return;
+  climaxOn=true;stopBgm();
+  const src=list[Math.random()*list.length|0];
+  const a=new Audio(src);
+  bgmActive.add(a);
+  const back=()=>{
+    bgmActive.delete(a);
+    setTimeout(()=>{climaxOn=false;if(G&&!G.dead&&!BGM_MUTED)startBgm()},5000);
+  };
+  a.onended=back;
+  a.onerror=back;
+  const p=a.play();
+  if(p&&typeof p.catch==='function')p.catch(back);
+  G.cl=a;
+  }
   const playNext=()=>{
     if(tok!==bgmTok||BGM_MUTED)return;
     clearBgmPool();
