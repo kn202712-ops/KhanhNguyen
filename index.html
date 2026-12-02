@@ -1119,7 +1119,7 @@ function cardEl(kind,id,up,opt={}){
   const tag=customSkin?' · ✦ SKIN':(skin?` · ✨ ${skinNames()[skin-1]}`:'');
   const safeImg=img?img.replace(/"/g,'&quot;'):'';
   return `<div class="card face ${kind==='que'?'que':''} ${!customSkin&&skin?'skin-'+skin:''} ${customSkin?'custom-skin':''}" data-k="${kind}" data-id="${id}" data-up="1">${safeImg?`<img src="${safeImg}" onerror="${fallbackOnErr}">`:''}<div class="em">${d.e}</div><div class="cn">${d.n}${tag}</div></div>`;
-  }
+}
 function showZoom(kind,id,up,note,editable,opt={}){
   const d=kind==='ch'?CHB[id]:QB[id];const z=$('#zoom');
   const own=U['txt:'+id];
