@@ -1089,6 +1089,7 @@ async function shopDetail(id){const c=CHB[id];await modal(`<h3>${c.e} ${c.n}</h3
 
 /* ============ HIỂN THỊ THẺ ============ */
 const IMGX={};
+  function cardEl(kind,id,up,opt={}){
   if(typeof opt==='boolean')opt={base:opt};
   const d=kind==='ch'?CHB[id]:QB[id];
   if(!up||!d){
