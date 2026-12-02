@@ -1118,7 +1118,7 @@ function cardEl(kind,id,up,opt={}){
   const img=customSkin||baseImg;
   const tag=customSkin?' · ✦ SKIN':(skin?` · ✨ ${skinNames()[skin-1]}`:'');
   const safeImg=img?img.replace(/"/g,'&quot;'):'';
-  const fallbackOnErr=`this.style.display='none'`;
+  const fallbackOnErr=`const e=['.jpg','.jpeg','.webp'],i=+(this.dataset.i||0);if(i<e.length){this.dataset.i=i+1;this.src=this.src.replace(/\\.[a-z]+$/i,'')+e[i]}else{this.style.display='none'}`;
   return const fallbackOnErr=`const e=['.jpg','.jpeg','.webp'],i=+(this.dataset.i||0);if(i<e.length){this.dataset.i=i+1;this.src=this.src.replace(/\\.[a-z]+$/i,'')+e[i]}else{this.style.display='none'}`;
 function showZoom(kind,id,up,note,editable,opt={}){
   const d=kind==='ch'?CHB[id]:QB[id];const z=$('#zoom');
