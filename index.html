@@ -353,59 +353,112 @@ window.FB={
     if(data.status==='playing'&&!pl[uid])return {ok:false,msg:'Ván đã bắt đầu'};
     if(Object.keys(pl).length>=(data.n||6)&&!pl[uid])return {ok:false,msg:'Phòng đã đủ người'};
     await set(ref(db,`rooms/${code}/players/${uid}`),{uid,name:playerName,joinedAt:Date.now()});
-    onDisconnect(ref(db,`rooms/${code}/players/${uid}`)).remove().catch(()=>{});
-    return {ok:true,data};
-  },
-  async getPlayers(code){
-    if(!db)return null;
-    const sn=await get(ref(db,`rooms/${code}/players`));
-    return sn.val();
-  },
-  async syncSettings(code,n,onlyDan,deck8){
-    if(!db||!code)return;
-    const patch={n,onlyDan};
-    if(Array.isArray(deck8))patch.deck8=deck8;
-    await update(ref(db,'rooms/'+code),patch).catch(()=>{});
-  },
-  async startOnlineRoom(code,n,onlyDan,seats,deck8){
-    if(!db||!code)return;
-    await remove(ref(db,`rooms/${code}/rt`));
-    await update(ref(db,'rooms/'+code),{status:'playing',startedAt:Date.now(),n,onlyDan,seats,deck8:deck8||[]});
-  },
-  endRoom(code){
-    if(db&&code)update(ref(db,'rooms/'+code),{status:'ended'}).catch(()=>{});
-  },
-  rt(code,path,val){
-    if(!db||!code)return;
-    set(rtRef(code,path),val).catch(()=>{});
-  },
-  sendCmd(code,obj){
-    if(!db||!code)return;
-    set(push(rtRef(code,'cmd')),obj).catch(()=>{});
-  },
-  listenRt(code,path,cb){
-    if(!db||!code)return;
-    subsRt.push(onValue(rtRef(code,path),s=>cb(s.val())));
-  },
-  onCmd(code,cb){
-    if(!db||!code)return;
-    subsRt.push(onChildAdded(rtRef(code,'cmd'),s=>{const v=s.val();remove(s.ref).catch(()=>{});cb(v)}));
-  },
-  stopRt(){stopAll(subsRt)},
-  watchRoom(code,cb){
-    stopAll(subsRoom);
-    if(!db||!code)return;
-    const d={code};let pend=false;
-    const fire=()=>{if(pend)return;pend=true;Promise.resolve().then(()=>{pend=false;cb(Object.assign({},d))})};
-    ['players','status','n','onlyDan','hostUid','startedAt','seats','deck8'].forEach(k=>{
-      subsRoom.push(onValue(ref(db,`rooms/${code}/${k}`),s=>{d[k]=s.val();fire()}));
-    });
-  },
-  sendSignal(code,targetUid,payload){
-    if(!db||!code||!targetUid)return;
-    set(push(ref(db,`rooms/${code}/rt/rtc/${targetUid}/${uid}`)),Object.assign({from:uid,ts:Date.now()},payload)).catch(()=>{});
-  },
-  listenSignal(code,cb){
+  let bgm=null,bgmTok=0,bgmTimer=null,climaxOn=false,lastBgmCall=0;
+const bgmActive=new Set();
+const BGM_GAP=10000;
+const BGM_MUTE_KEY='gul_bgm_muted_v1';
+let BGM_MUTED=false;
+try{BGM_MUTED=localStorage.getItem(BGM_MUTE_KEY)==='1'}catch(e){}
+function syncBgmBtn(){
+  const b=$('#bgmBtn');
+  if(!b)return;
+  b.classList.toggle('bgm-off',BGM_MUTED);
+  b.textContent=BGM_MUTED?'🔇':'🎵';
+  b.title=BGM_MUTED?'Bật lại nhạc nền':'Tắt nhạc nền để bàn luận khi chơi';
+}
+function setBgmMuted(muted){
+  BGM_MUTED=!!muted;
+  try{localStorage.setItem(BGM_MUTE_KEY,BGM_MUTED?'1':'0')}catch(e){}
+  syncBgmBtn();
+  if(BGM_MUTED){
+    stopBgm();
+    if(G&&G.cl){try{G.cl.pause()}catch(e){}}
+    climaxOn=false;
+  }else if(G&&!G.dead){
+    startBgm();
+  }
+}
+function bgmList(){
+  const local=['snd:bgm','snd:bgm2'].filter(k=>U[k]);
+  if(local.length)return local.map(k=>U[k]);
+  return [repoSndUrl('snd:bgm'),repoSndUrl('snd:bgm2')];
+}
+function clearBgmPool(){
+  bgmActive.forEach(a=>{
+    try{
+      a.onended=null;
+      a.onerror=null;
+      a.pause();
+      a.currentTime=0;
+      a.src='';
+    }catch(e){}
+  });
+  bgmActive.clear();
+  bgm=null;
+}
+function startBgm(){
+  const now=Date.now();
+  if(now-lastBgmCall<400)return;
+  lastBgmCall=now;
+  stopBgm();
+  if(BGM_MUTED)return;
+  const list=bgmList();
+  if(!list.length)return;
+  const tok=++bgmTok;
+  let i=0;
+  const playNext=()=>{
+    if(tok!==bgmTok||BGM_MUTED)return;
+    clearBgmPool();
+    const l=bgmList();
+    if(!l.length)return;
+    const src=l[i%l.length];i++;
+    if(!src)return;
+    const a=new Audio(src);
+    a.volume=.6;
+    bgm=a;
+    bgmActive.add(a);
+    let doneOnce=false;
+    const after=()=>{
+      if(doneOnce)return;
+      doneOnce=true;
+      bgmActive.delete(a);
+      if(bgm===a)bgm=null;
+      if(tok!==bgmTok||BGM_MUTED)return;
+      clearTimeout(bgmTimer);
+      bgmTimer=setTimeout(playNext,BGM_GAP);
+    };
+    a.onended=after;
+    a.onerror=after;
+    const p=a.play();
+    if(p&&typeof p.catch==='function')p.catch(after);
+  };
+  playNext();
+}
+function stopBgm(){
+  bgmTok++;
+  clearTimeout(bgmTimer);
+  bgmTimer=null;
+  clearBgmPool();
+}
+function climax(){
+  if(BGM_MUTED||climaxOn)return;
+  const local=['cl1','cl2','cl3'].filter(k=>U['snd:'+k]).map(k=>U['snd:'+k]);
+  const list=local.length?local:[repoSndUrl('snd:cl1'),repoSndUrl('snd:cl2'),repoSndUrl('snd:cl3')];
+  if(!list.length)return;
+  climaxOn=true;stopBgm();
+  const src=list[Math.random()*list.length|0];
+  const a=new Audio(src);
+  bgmActive.add(a);
+  const back=()=>{
+    bgmActive.delete(a);
+    setTimeout(()=>{climaxOn=false;if(G&&!G.dead&&!BGM_MUTED)startBgm()},5000);
+  };
+  a.onended=back;
+  a.onerror=back;
+  const p=a.play();
+  if(p&&typeof p.catch==='function')p.catch(back);
+  G.cl=a;
+  }
     if(!db||!code)return;
     subsRt.push(onChildAdded(ref(db,`rooms/${code}/rt/rtc/${uid}`),s=>{
       const v=s.val();
