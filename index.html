@@ -565,6 +565,7 @@ function stopBgm(){
   bgmCh++;
   clearAutoUnlock();
   clearTimeout(bgmTimer);bgmTimer=null;
+  clCh++;
   clearTimeout(climaxTimer);climaxTimer=null;
   climaxOn=false;
   disposeAudio(bgm);bgm=null;
@@ -636,49 +637,75 @@ function startBgm(){
   };
   playNext();
 }
+const CLIMAX_GAP=10000;
+let clCh=0;
 function climax(){
   if(BGM_MUTED||climaxOn)return;
   const list=['cl1','cl2','cl3'].map(k=>U['snd:'+k]||repoSndUrl('snd:'+k)).filter(src=>src&&!BGM_BAD[src]);
   if(!list.length)return;
-  stopBgm();
+  for(let j=list.length-1;j>0;j--){const r=Math.random()*(j+1)|0;[list[j],list[r]]=[list[r],list[j]]}
   climaxOn=true;
-  const ch=++bgmCh;
-  const src=list[Math.random()*list.length|0];
-  const a=new Audio(src);
-  if(G)G.cl=a;
-  let settled=false;
-  const finishClimax=isErr=>{
-    if(settled||ch!==bgmCh)return;
-    settled=true;
-    if(isErr)BGM_BAD[src]=1;
-    disposeAudio(a);
-    if(G&&G.cl===a)G.cl=null;
+  const my=++clCh;
+  let i=0;
+  const resumeBgm=delay=>{
     clearTimeout(climaxTimer);
     climaxTimer=setTimeout(()=>{
-      if(ch!==bgmCh)return;
+      if(my!==clCh)return;
       climaxOn=false;
       if(G&&!G.dead&&!BGM_MUTED)startBgm();
-    },isErr?0:5000);
+    },delay);
   };
-  a.onended=()=>finishClimax(false);
-  a.onerror=()=>finishClimax(true);
-  const pr=a.play();
-  if(pr&&typeof pr.catch==='function'){
-    pr.catch(err=>{
-      if(settled||ch!==bgmCh)return;
-      if(err&&err.name==='NotAllowedError'){
-        clearAutoUnlock();
-        bgmAutoUnlock=()=>{
-          clearAutoUnlock();
-          if(ch!==bgmCh||BGM_MUTED||!climaxOn)return;
-          a.play().catch(()=>finishClimax(true));
-        };
-        document.addEventListener('pointerdown',bgmAutoUnlock,true);
-      }else{
-        finishClimax(false);
-      }
+  const tryNext=()=>{
+    if(my!==clCh)return;
+    if(i>=list.length){
+      climaxOn=false;
+      if(!bgm&&G&&!G.dead&&!BGM_MUTED)startBgm();
+      return;
+    }
+    const src=list[i++];
+    const a=new Audio(src);
+    if(G)G.cl=a;
+    let started=false,settled=false;
+    a.addEventListener('playing',()=>{
+      if(my!==clCh||started)return;
+      started=true;
+      bgmTok++;bgmCh++;clearAutoUnlock();
+      clearTimeout(bgmTimer);bgmTimer=null;
+      disposeAudio(bgm);bgm=null;
     });
-  }
+    const finish=()=>{
+      if(settled||my!==clCh)return;
+      settled=true;
+      disposeAudio(a);
+      if(G&&G.cl===a)G.cl=null;
+      resumeBgm(CLIMAX_GAP);
+    };
+    a.onended=finish;
+    a.onerror=()=>{
+      if(settled||my!==clCh)return;
+      BGM_BAD[src]=1;
+      if(started){finish();return}
+      settled=true;
+      disposeAudio(a);
+      if(G&&G.cl===a)G.cl=null;
+      tryNext();
+    };
+    const pr=a.play();
+    if(pr&&typeof pr.catch==='function'){
+      pr.catch(err=>{
+        if(settled||my!==clCh)return;
+        if(err&&err.name==='NotAllowedError'){
+          const unlock=()=>{
+            document.removeEventListener('pointerdown',unlock,true);
+            if(settled||my!==clCh||BGM_MUTED)return;
+            a.play().catch(()=>{});
+          };
+          document.addEventListener('pointerdown',unlock,true);
+        }
+      });
+    }
+  };
+  tryNext();
 }
 
 function voice(id){
