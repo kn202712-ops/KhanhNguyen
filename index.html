@@ -18,13 +18,21 @@ button:active{transform:scale(.96)}
 button:disabled{opacity:.42;cursor:not-allowed}
 input,select,textarea{font:inherit;color:#fff;background:#3a0606;border:.4cqw solid var(--gold);border-radius:1.5cqw;padding:1.8cqw;width:100%}
 input::placeholder{color:#f5d59c99}
-h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-shadow:0 .6cqw 0 #5a0000,0 0 4cqw #ff2a2a,0 0 1cqw #000;margin:8cqh 0 3.5cqh;font-family:Georgia,"Times New Roman",serif;letter-spacing:.5cqw}
-.menu{display:flex;flex-direction:column;gap:2.3cqh;width:82%}
-.menu button{font-size:4.4cqw;padding:2.7cqh 2cqw}
+h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-shadow:0 .6cqw 0 #5a0000,0 0 4cqw #ff2a2a,0 0 1cqw #000;margin:5.5cqh 0 2.2cqh;font-family:Georgia,"Times New Roman",serif;letter-spacing:.5cqw}
+.menu{display:flex;flex-direction:column;gap:1.9cqh;width:82%}
+.menu button{font-size:4.2cqw;padding:2.3cqh 2cqw}
 .panel{width:100%;display:flex;flex-direction:column;gap:2cqw;overflow:auto;flex:1;padding-bottom:2cqw}
 .hd{display:flex;width:100%;align-items:center;gap:2cqw;margin-bottom:1.8cqw}
 .hd h2{flex:1;text-align:center;color:var(--gold2);font-size:4.8cqw}
 .small{font-size:2.7cqw;opacity:.88;line-height:1.35}
+
+/* Thanh trạng thái online & âm lượng ngoài giao diện chính */
+.menu-top-pill{display:inline-flex;align-items:center;gap:1cqw;background:rgba(24,2,2,.88);border:.35cqw solid rgba(232,185,48,.65);border-radius:999px;padding:.9cqw 2.4cqw;margin-bottom:2cqh;font-size:2.65cqw;font-weight:700;color:#84ffa1;box-shadow:0 .4cqw 1.4cqw #0009}
+.menu-vol-card{width:82%;margin-top:1.8cqh;background:rgba(28,3,3,.86);border:.38cqw solid rgba(232,185,48,.62);border-radius:2cqw;padding:1.6cqw 2.2cqw;display:flex;flex-direction:column;gap:1.2cqw}
+.vol-row{display:flex;align-items:center;gap:1.4cqw;font-size:2.55cqw;font-weight:700;color:#ffeeb8}
+.vol-row .vlbl{width:27cqw;white-space:nowrap}
+.vol-row input[type=range]{flex:1;padding:0;height:1.5cqw;accent-color:#ffd24a;background:#4a0909;border:none;border-radius:999px;cursor:pointer}
+.vol-row .vval{width:8.5cqw;text-align:right;color:#ffd24a;font-variant-numeric:tabular-nums}
 
 /* Nút cuộn lên/xuống giao diện đầu */
 #scrMenu{overflow-y:auto;scroll-behavior:smooth}
@@ -48,7 +56,7 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
 .deck-badge{background:linear-gradient(#ffd24a,#b67e10);color:#3f0404;font-weight:900;padding:.6cqw 2cqw;border-radius:999px;font-size:2.9cqw}
 .deck-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}
 .dslot{aspect-ratio:56/82;border:.35cqw dashed rgba(255,229,138,.55);border-radius:1.4cqw;background:rgba(12,1,1,.65);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer;overflow:hidden;padding:.6cqw;text-align:center}
-.dslot.filled{borderStyle:solid;border-color:#ffd24a;background:linear-gradient(160deg,#520909,#270303);box-shadow:0 0 1.4cqw rgba(255,210,74,.28)}
+.dslot.filled{border-style:solid;border-color:#ffd24a;background:linear-gradient(160deg,#520909,#270303);box-shadow:0 0 1.4cqw rgba(255,210,74,.28)}
 .dslot .em{font-size:5.2cqw;line-height:1}
 .dslot .nm{font-size:2.1cqw;font-weight:800;color:#fff0be;margin-top:.5cqw;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dslot .rm{position:absolute;top:.4cqw;right:.4cqw;width:4.2cqw;height:4.2cqw;border-radius:50%;background:#c21616;border:.25cqw solid #ffd24a;color:#fff;font-size:2.3cqw;display:flex;align-items:center;justify-content:center;font-weight:900}
@@ -169,19 +177,61 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
 .grid .gi .card.skin-empty{border:.4cqw dashed #b58a28;background:linear-gradient(145deg,#190606,#3b0909);display:flex;align-items:center;justify-content:center;color:#c49a3a;font-size:6cqw}
 .grid .gi .card.skin-active{border-color:#7fffd4;box-shadow:0 0 1.5cqw #36e6c0}
 .coinbadge{color:#ffd24a;font-size:3.6cqw;white-space:nowrap}
-#mic{position:absolute;left:1.5cqw;bottom:2cqw;z-index:7;display:flex;flex-direction:column;gap:1.4cqw;align-items:flex-start}
-#mic .mb{width:9cqw;height:9cqw;padding:0;border-radius:50%;font-size:4.4cqw;line-height:1;display:flex;align-items:center;justify-content:center;position:relative}
+#mic{position:absolute;left:1.5cqw;bottom:2cqw;z-index:7;display:flex;flex-direction:column;gap:1.1cqw;align-items:flex-start}
+#mic .mb{width:8.2cqw;height:8.2cqw;padding:0;border-radius:50%;font-size:4cqw;line-height:1;display:flex;align-items:center;justify-content:center;position:relative}
 #mic .mb.off{opacity:.65}
 #mic .mb.off::after{content:"";position:absolute;left:18%;right:18%;top:50%;height:.5cqw;background:#ff3030;transform:rotate(-45deg)}
 #mic .mb.live{background:radial-gradient(circle at 35% 30%,#b6ffc6,#22d64a);box-shadow:0 0 3cqw #2f4}
 #mic .mb.bgm-off{opacity:.65;filter:grayscale(.65)}
 #mic .mb.bgm-off::after{content:"";position:absolute;left:18%;right:18%;top:50%;height:.5cqw;background:#ff3030;transform:rotate(-45deg)}
+#mic .mb.has-mute{background:linear-gradient(#c21616,#750808);border-color:#ff7b7b;box-shadow:0 0 2cqw #ff2a2a}
+#muteBadge{position:absolute;right:-.8cqw;top:-.8cqw;min-width:3.8cqw;height:3.8cqw;padding:0 .6cqw;border-radius:999px;background:#ff2a1a;border:.25cqw solid #fff;color:#fff;font-size:1.9cqw;font-weight:900;display:none;align-items:center;justify-content:center;line-height:1}
+#muteBadge.on{display:flex}
 .seat.speaking .cwrap{box-shadow:0 0 0 .6cqw #22d64a,0 0 2.5cqw #22d64a;border-radius:1.2cqw}
 .voice-badge{font-size:2cqw;background:rgba(16,80,32,.9);border:.25cqw solid #4dff6a;color:#c8ffd4;border-radius:1cqw;padding:.15cqw 1cqw;margin-top:.2cqw;white-space:nowrap}
-#emoBar{position:absolute;left:11cqw;bottom:10.5cqw;display:none;gap:1cqw;background:#000c;border:.4cqw solid var(--gold);border-radius:3cqw;padding:1cqw 1.5cqw;flex-wrap:wrap;width:44cqw}
+.voice-badge.muted{background:rgba(95,12,12,.92);border-color:#ff6b6b;color:#ffd0d0}
+#emoBar{position:absolute;left:10.5cqw;bottom:10.5cqw;display:none;gap:1cqw;background:#000c;border:.4cqw solid var(--gold);border-radius:3cqw;padding:1cqw 1.5cqw;flex-wrap:wrap;width:44cqw}
 #emoBar.on{display:flex}
 #emoBar button{padding:.6cqw 1cqw;font-size:5.4cqw;background:none;border:none;box-shadow:none}
 .emo{position:absolute;top:-5cqw;left:50%;transform:translateX(-50%);font-size:8cqw;z-index:9;animation:pop .35s;filter:drop-shadow(0 0 1cqw #000);pointer-events:none}
+
+/* Online presence, danh sách phòng & khung chat */
+.on-status-bar{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw;background:rgba(28,3,3,.85);border:.35cqw solid rgba(232,185,48,.6);border-radius:1.8cqw;padding:1.4cqw 2cqw;font-size:2.6cqw}
+.on-pill{display:inline-flex;align-items:center;gap:.8cqw;font-weight:700;color:#7dff9b}
+.on-dot{width:2.1cqw;height:2.1cqw;border-radius:50%;background:#22d64a;box-shadow:0 0 1.4cqw #22d64a;flex:none;animation:pulseDot 1.6s infinite ease-in-out}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.78}}
+.room-list-box{background:rgba(24,2,2,.86);border:.4cqw solid var(--gold);border-radius:2cqw;padding:1.8cqw;display:flex;flex-direction:column;gap:1.2cqw;max-height:28cqh;overflow:auto}
+.room-list-hd{display:flex;align-items:center;justify-content:space-between;gap:1cqw;font-size:2.8cqw;color:var(--gold2);font-weight:800}
+.room-item{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw;background:rgba(68,8,8,.82);border:.3cqw solid rgba(232,185,48,.45);border-radius:1.5cqw;padding:1.3cqw 1.8cqw}
+.room-meta{display:flex;flex-direction:column;gap:.3cqw;min-width:0;flex:1}
+.room-title{font-size:2.9cqw;font-weight:800;color:#fff0be;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-sub{font-size:2.2cqw;color:#f5d59c;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-join-btn{padding:1cqw 2cqw;font-size:2.4cqw;border-radius:1.4cqw;flex:none}
+
+.chat-box{background:rgba(22,2,2,.88);border:.4cqw solid rgba(232,185,48,.75);border-radius:2cqw;padding:1.6cqw;display:flex;flex-direction:column;gap:1.1cqw}
+.chat-box.lobby-chat{max-height:26cqh}
+.chat-title{font-size:2.7cqw;font-weight:800;color:var(--gold2);display:flex;align-items:center;justify-content:space-between}
+.chat-msgs{display:flex;flex-direction:column;gap:.8cqw;overflow-y:auto;max-height:15cqh;padding-right:.5cqw}
+.chat-msg{font-size:2.45cqw;line-height:1.3;background:rgba(62,7,7,.72);border-radius:1.2cqw;padding:.8cqw 1.3cqw;word-break:break-word}
+.chat-msg b{color:#ffd24a}
+.chat-msg .ct{font-size:1.9cqw;opacity:.65;margin-left:.8cqw}
+.chat-form{display:flex;gap:1cqw;align-items:center}
+.chat-form input{flex:1;padding:1.3cqw 1.8cqw;font-size:2.6cqw;border-radius:1.4cqw}
+.chat-form button{padding:1.3cqw 2.4cqw;font-size:2.5cqw;border-radius:1.4cqw;flex:none}
+
+/* Khung chat nổi trong trận */
+#chatToggleBtn{position:relative}
+#chatBadge{position:absolute;right:-1cqw;top:-1cqw;min-width:4.4cqw;height:4.4cqw;padding:0 .8cqw;border-radius:999px;background:#ff2a1a;border:.3cqw solid #fff;color:#fff;font-size:2.1cqw;font-weight:900;display:none;align-items:center;justify-content:center;line-height:1}
+#chatBadge.on{display:flex}
+#gameChatDrawer{position:absolute;right:1.5cqw;bottom:2cqw;width:62cqw;max-height:42cqh;z-index:22;display:none;flex-direction:column;gap:1cqw;background:rgba(20,2,2,.94);border:.45cqw solid var(--gold);border-radius:2.2cqw;padding:1.8cqw;box-shadow:0 0 3cqw #000d}
+#gameChatDrawer.on{display:flex}
+#gameChatDrawer .chat-msgs{max-height:25cqh;flex:1}
+
+/* Danh sách chặn mic người chơi khác */
+.mute-row{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw;background:rgba(58,6,6,.88);border:.35cqw solid rgba(232,185,48,.5);border-radius:1.5cqw;padding:1.3cqw 1.8cqw;text-align:left}
+.mute-row .mname{font-size:2.9cqw;font-weight:800;color:#fff0be}
+.mute-row .mstate{font-size:2.2cqw;color:#f5d59c;opacity:.9}
+.mute-row button.muted-on{background:linear-gradient(#2c6e38,#15421e);border-color:#4dff6a}
 </style>
 </head>
 <body>
@@ -190,6 +240,10 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
 <!-- MENU -->
 <section class="scr on" id="scrMenu">
   <h1 class="title">GIAO ƯỚC<br>LINH HỒN</h1>
+  <div class="menu-top-pill" title="Số người đang trực tuyến theo thời gian thực">
+    <span class="on-dot"></span>
+    <span id="menuOnlineTxt">Đang kết nối online...</span>
+  </div>
   <div class="menu">
     <button data-go="scrOnline">🌐 CHẾ ĐỘ ONLINE</button>
     <button data-go="scrSolo">🤖 CHẾ ĐỘ SOLO (VỚI MÁY)</button>
@@ -199,11 +253,23 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
     <button data-go="scrSound">🔊 ÂM THANH</button>
     <button data-go="scrRules">📜 LUẬT CHƠI</button>
   </div>
+  <div class="menu-vol-card" aria-label="Điều chỉnh âm lượng nhanh">
+    <div class="vol-row">
+      <span class="vlbl">🎵 Âm lượng nhạc</span>
+      <input type="range" id="menuBgmVol" min="0" max="100" value="60">
+      <span class="vval" id="menuBgmVolVal">60%</span>
+    </div>
+    <div class="vol-row">
+      <span class="vlbl">🔔 Tiếng động</span>
+      <input type="range" id="menuSfxVol" min="0" max="100" value="85">
+      <span class="vval" id="menuSfxVolVal">85%</span>
+    </div>
+  </div>
   <div class="menu-scroll-pad" id="menuScrollPad" aria-label="Cuộn danh sách">
     <button type="button" id="btnMenuUp" title="Kéo lên">▲</button>
     <button type="button" id="btnMenuDown" title="Kéo xuống">▼</button>
   </div>
-  <div class="small" style="margin-top:auto">Board game · 4–8 người chơi · Tùy chọn nhân vật tự do</div>
+  <div class="small" style="margin-top:auto">Board game · 4–8 người chơi · Bot chủ phòng ẩn tự động</div>
 </section>
 
 <!-- ONLINE -->
@@ -220,15 +286,39 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
         <input id="joinCodeInput" maxlength="6" placeholder="Nhập mã phòng 6 số" style="flex:1">
         <button id="joinRoomBtn">🚪 VÀO PHÒNG</button>
       </div>
+      <div class="on-status-bar">
+        <span class="on-pill"><span class="on-dot"></span><span id="onlineCountTxt">Đang kiểm tra người online...</span></span>
+        <button type="button" id="refreshRoomsBtn" style="padding:.8cqw 1.6cqw;font-size:2.2cqw;border-radius:1.2cqw">🔄 Làm mới</button>
+      </div>
+      <div class="room-list-box">
+        <div class="room-list-hd"><span>🏯 DANH SÁCH PHÒNG ONLINE</span><span id="roomListCount" class="small">0 phòng</span></div>
+        <div id="onlineRoomList"><div class="small">Đang tải danh sách phòng...</div></div>
+      </div>
+      <div class="chat-box lobby-chat">
+        <div class="chat-title"><span>💬 KÊNH CHAT SẢNH ONLINE</span><span class="small">Trò chuyện & rủ vào phòng</span></div>
+        <div class="chat-msgs" id="lobbyChatMsgs"><div class="small">Chưa có tin nhắn nào. Hãy gửi lời chào!</div></div>
+        <div class="chat-form">
+          <input id="lobbyChatInput" maxlength="160" placeholder="Nhập tin nhắn sảnh...">
+          <button type="button" id="lobbyChatSend">Gửi</button>
+        </div>
+      </div>
       <div id="onDeckMount"></div>
     </div>
     <div id="roomBox" style="display:none;flex-direction:column;gap:2cqw">
       <div class="descbox" style="min-height:0;max-height:none;width:100%;text-align:center">Mã phòng<br><b id="roomCode" style="font-size:9cqw;color:#ffd24a;letter-spacing:1cqw"></b>
-      <div class="small" id="roomStatus">Đang đồng bộ Firebase Realtime Database... Ghế trống sẽ do máy lấp.</div></div>
+      <div class="small" id="roomStatus">Chủ phòng ẩn (Bot quan sát) đang điều hành phòng · Ghế trống sẽ do máy lấp.</div></div>
       <label>Số người chơi</label>
       <select id="onN"><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select>
       <div id="onRoomDeckMount"></div>
       <label style="display:none"><input type="checkbox" id="onDan" style="width:auto"> Phần còn lại chỉ là Dân làng</label>
+      <div class="chat-box">
+        <div class="chat-title"><span>💬 CHAT TRONG PHÒNG CHỜ</span></div>
+        <div class="chat-msgs" id="roomChatMsgs"><div class="small">Chưa có tin nhắn trong phòng.</div></div>
+        <div class="chat-form">
+          <input id="roomChatInput" maxlength="160" placeholder="Nhắn với người chơi trong phòng...">
+          <button type="button" id="roomChatSend">Gửi</button>
+        </div>
+      </div>
       <button id="onStart">⚔ BẮT ĐẦU TRẬN</button>
       <button id="leaveRoomBtn">⬅ RỜI PHÒNG</button>
     </div>
@@ -253,15 +343,15 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
   <div class="hd"><button data-go="scrMenu">⬅</button><h2>LUẬT CHƠI</h2></div>
   <div class="panel rules">
     <p>Trước khi bắt đầu trận, bạn có thể chọn sẵn <b>Bộ tướng 8 lá nhân vật</b> (mọi nhân vật đều có thể chọn tự do) để kết hợp đưa vào pool chia bài của trận đấu.</p>
-    <p>Số lá bài = số người + 2. Mỗi người nhận 1 lá nhân vật ẩn, 2 lá còn lại úp xuống <b>Mộ</b>. Người chơi có thể tùy chọn nhân vật đưa vào trận ngay trong <b>Gian hàng (Kho thẻ)</b> hoặc phòng chờ mà không bắt buộc phải có 4 nhân vật Oán Linh, Thầy Pháp, Vong Hồn và Linh Đăng Sư (có thể bật lại tùy chọn bắt buộc nếu muốn); phần còn lại lấy từ các nhân vật/Dân Làng khác. Các nhân vật khác xuất hiện cho máy hoặc khi người chơi dùng thẻ nhận từ Gacha/Quay skin sau trận (tối đa 5 thẻ giống nhau và tối đa 30 thẻ trong kho). Skin xuất hiện tự nhiên cho máy; người chơi muốn sở hữu phải quay skin. Người thắng chọn 3 hồn nhân thường hoặc quay ngẫu nhiên (70% hồn nhân thường, 30% lá có skin); người thua nhận 2 lá quay ngẫu nhiên chỉ là nhân vật thẻ mặc định. Mọi lá thẻ đều tiêu hao như bình thường sau khi dùng.</p>
+    <p>Số lá bài = số người + 2. Mỗi người nhận 1 lá nhân vật ẩn, 2 lá còn lại úp xuống <b>Mộ</b>. Người chơi có thể tùy chọn nhân vật đưa vào trận ngay trong <b>Gian hàng (Kho thẻ)</b> hoặc phòng chờ mà không bắt buộc phải có 4 nhân vật Oán Linh, Thầy Pháp, Vong Hồn và Linh Đăng Sư (có thể bật lại tùy chọn bắt buộc nếu muốn); phần còn lại lấy từ các nhân vật/Dân Làng khác.</p>
+    <p><b>Chế độ Online & Chủ phòng ẩn:</b> Khi vào phòng, quyền máy chủ được giao cho <b>Bot quan sát (Chủ phòng ẩn)</b> chạy ngầm để điều phối trận đấu mà không hiển thị trên bàn chơi. Nếu một người chơi thoát giữa chừng, phòng vẫn tiếp tục cho những người còn lại và chỉ tự hủy khi <b>người chơi thực cuối cùng</b> thoát phòng.</p>
     <p><b>Giai đoạn 1 – Chỉ Điểm Soi Hồn</b> (15s): kỹ năng điều tra, lật bài.</p>
     <p><b>Giai đoạn 2 – Hiến Tế Mê Muội</b> (30s): chạm chấm vàng trên thẻ để bầu 1 trong tất cả người còn sống (trừ bản thân); số phiếu hiển thị công khai ngay trên thẻ. Người cao phiếu nhất bị hiến tế (xoay ngang). Hòa thì bầu lại – vẫn được bầu bất kỳ người sống nào, trừ bản thân. Khi <b>Lão Dân Gian Xảo</b> kích hoạt: bỏ phiếu 2 đợt liên tiếp, hiến tế 2 người (đợt 2 không bầu được người đã bị hiến tế).</p>
     <p><b>Giai đoạn 3 – Trấn Oán Diệt Hồn</b> (15s): kỹ năng phong ấn, tấn công.</p>
     <p><b>Giai đoạn 4 – Giao Ước Linh Hồn</b> (15s): người bị hiến tế chọn 1 lá ẩn trong Mộ, lật ngửa và thực hiện. Nếu có nhiều người bị hiến tế, người <b>linh lực thấp nhất</b> ký trước. Sau đó bỏ bài vào Mộ (chết), trừ khi được hồi phục.</p>
-    <p>Còn ≤2 người sống: mỗi người sống +1 điểm sinh tồn, chia lại bài. Mọi người <b>vừa đạt đủ 5 điểm</b> (không tính người đã có 5 điểm từ trước và đã rút) đều được vào <b>Rút Quẻ Đổi Vận</b> (10s mỗi người): linh lực CAO rút trước, thấp rút sau; mỗi người chọn 1 trong các quẻ còn úp. Cả trận chỉ có <b>3 lá quẻ</b> (luôn có Lợi Sinh và 2 quẻ ngẫu nhiên); lá đã rút <b>nằm ngửa</b> trên bàn, không rút lại và không làm mới. Riêng <b>Lợi Sinh</b> sau khi kích hoạt sẽ úp lại và có thể được rút lại.</p>
+    <p>Còn ≤2 người sống: mỗi người sống +1 điểm sinh tồn, chia lại bài. Mọi người <b>vừa đạt đủ 5 điểm</b> đều được vào <b>Rút Quẻ Đổi Vận</b> (10s mỗi người): linh lực CAO rút trước, thấp rút sau; mỗi người chọn 1 trong các quẻ còn úp. Cả trận chỉ có <b>3 lá quẻ</b> (luôn có Lợi Sinh và 2 quẻ ngẫu nhiên); lá đã rút <b>nằm ngửa</b> trên bàn, không rút lại và không làm mới. Riêng <b>Lợi Sinh</b> sau khi kích hoạt sẽ úp lại và có thể được rút lại.</p>
     <p><b>Quay Gacha:</b> Giới hạn tối đa <b>3 thẻ / ngày</b> (tự động làm mới qua ngày mới).</p>
     <p><b>Linh lực</b> (ngọn lửa xanh): số nhỏ tung kỹ năng và ký giao ước trước, số lớn rút quẻ trước.</p>
-    <p class="small">Chạm lá bài để phóng to xem kỹ năng. Chạm giữa bàn (Mộ) để xem các lá đã lật. Nút 🗂 xem nhanh bộ tướng 8 lá đã mang vào trận.</p>
   </div>
 </section>
 
@@ -294,7 +384,25 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
     <div id="phname"></div><div id="timer"></div><div id="ticker"></div>
   </div>
   <div id="arena"></div><div id="vfeed"></div>
-  <div id="mic"><div id="emoBar"></div><button id="micBtn" class="mb off" title="Nói chuyện trực tiếp qua micro với cả phòng">🎤</button><button id="bgmBtn" class="mb" title="Tắt / bật nhạc nền để bàn luận">🎵</button><button id="emoBtn" class="mb" title="Gửi icon">😀</button><button id="rosterBtn" class="mb" title="Danh sách nhân vật có mặt trong trận">📜</button><button id="deckBtn" class="mb" title="Bộ tướng 8 lá đã mang vào trận">🗂</button><button id="cardBtn" class="mb" title="Thẻ nhân vật dự trữ">🎴</button></div>
+  <div id="mic">
+    <div id="emoBar"></div>
+    <button id="micBtn" class="mb off" title="Bật / tắt micro của bạn">🎤</button>
+    <button id="muteOthersBtn" class="mb" title="Chặn mic người chơi khác">🔇<span id="muteBadge">0</span></button>
+    <button id="bgmBtn" class="mb" title="Tắt / bật nhạc nền">🎵</button>
+    <button id="emoBtn" class="mb" title="Gửi icon">😀</button>
+    <button id="chatToggleBtn" class="mb" title="Khung chat online">💬<span id="chatBadge">0</span></button>
+    <button id="rosterBtn" class="mb" title="Danh sách nhân vật có mặt trong trận">📜</button>
+    <button id="deckBtn" class="mb" title="Bộ tướng 8 lá đã mang vào trận">🗂</button>
+    <button id="cardBtn" class="mb" title="Thẻ nhân vật dự trữ">🎴</button>
+  </div>
+  <div id="gameChatDrawer">
+    <div class="chat-title"><span>💬 CHAT TRỰC TUYẾN</span><button type="button" id="closeGameChatBtn" style="padding:.5cqw 1.4cqw;font-size:2.1cqw;border-radius:1cqw">✕</button></div>
+    <div class="chat-msgs" id="gameChatMsgs"><div class="small">Chưa có tin nhắn nào.</div></div>
+    <div class="chat-form">
+      <input id="gameChatInput" maxlength="160" placeholder="Nhập tin nhắn...">
+      <button type="button" id="gameChatSend">Gửi</button>
+    </div>
+  </div>
   <div id="exitbar"><b>Đồng ý thoát trận?</b><button id="exYes">✔ Đồng ý</button><button id="exNo">✖ Từ chối</button></div>
 </section>
 
@@ -324,6 +432,7 @@ const firebaseConfig = {
 
 let db=null, subsRoom=[], subsRt=[];
 const uid='u_'+Math.random().toString(36).slice(2,9);
+const HIDDEN_BOT_UID='bot_observer_host';
 try{
   const app=initializeApp(firebaseConfig);
   db=getDatabase(app);
@@ -333,14 +442,22 @@ const stopAll=a=>{a.forEach(f=>{try{f()}catch(e){}});a.length=0};
 
 window.FB={
   uid,
-  async createRoom(code,hostName,n,onlyDan,deck8){
+  HIDDEN_BOT_UID,
+  async createRoom(code,creatorName,n,onlyDan,deck8){
     if(!db)return false;
     await set(ref(db,'rooms/'+code),{
-      code,hostUid:uid,n,onlyDan,deck8:deck8||[],status:'lobby',createdAt:Date.now(),
-      players:{[uid]:{uid,name:hostName,joinedAt:Date.now()}}
+      code,
+      hostUid:uid,
+      observerBot:{uid:HIDDEN_BOT_UID,name:'Chủ Phòng Ẩn',hidden:true,active:true,createdAt:Date.now()},
+      creatorUid:uid,
+      n,
+      onlyDan,
+      deck8:deck8||[],
+      status:'lobby',
+      createdAt:Date.now(),
+      players:{[uid]:{uid,name:creatorName,joinedAt:Date.now()}}
     });
     onDisconnect(ref(db,`rooms/${code}/players/${uid}`)).remove().catch(()=>{});
-    onDisconnect(ref(db,`rooms/${code}/status`)).set('ended').catch(()=>{});
     return true;
   },
   async joinRoom(code,playerName){
@@ -367,13 +484,34 @@ window.FB={
     if(Array.isArray(deck8))patch.deck8=deck8;
     await update(ref(db,'rooms/'+code),patch).catch(()=>{});
   },
+  async claimObserverHost(code){
+    if(!db||!code)return;
+    await update(ref(db,'rooms/'+code),{
+      hostUid:uid,
+      observerBot:{uid:HIDDEN_BOT_UID,name:'Chủ Phòng Ẩn',hidden:true,active:true,runnerUid:uid,updatedAt:Date.now()}
+    }).catch(()=>{});
+  },
   async startOnlineRoom(code,n,onlyDan,seats,deck8){
     if(!db||!code)return;
     await remove(ref(db,`rooms/${code}/rt`));
-    await update(ref(db,'rooms/'+code),{status:'playing',startedAt:Date.now(),n,onlyDan,seats,deck8:deck8||[]});
+    await update(ref(db,'rooms/'+code),{
+      status:'playing',
+      startedAt:Date.now(),
+      hostUid:uid,
+      observerBot:{uid:HIDDEN_BOT_UID,name:'Chủ Phòng Ẩn',hidden:true,active:true,runnerUid:uid},
+      n,onlyDan,seats,deck8:deck8||[]
+    });
+  },
+  async destroyRoomCompletely(code){
+    if(!db||!code)return;
+    await update(ref(db,'rooms/'+code),{
+      status:'ended',
+      observerBot:null
+    }).catch(()=>{});
+    await remove(ref(db,'rooms/'+code)).catch(()=>{});
   },
   endRoom(code){
-    if(db&&code)update(ref(db,'rooms/'+code),{status:'ended'}).catch(()=>{});
+    if(db&&code)update(ref(db,'rooms/'+code),{status:'ended',observerBot:null}).catch(()=>{});
   },
   rt(code,path,val){
     if(!db||!code)return;
@@ -397,7 +535,7 @@ window.FB={
     if(!db||!code)return;
     const d={code};let pend=false;
     const fire=()=>{if(pend)return;pend=true;Promise.resolve().then(()=>{pend=false;cb(Object.assign({},d))})};
-    ['players','status','n','onlyDan','hostUid','startedAt','seats','deck8'].forEach(k=>{
+    ['players','status','n','onlyDan','hostUid','observerBot','startedAt','seats','deck8'].forEach(k=>{
       subsRoom.push(onValue(ref(db,`rooms/${code}/${k}`),s=>{d[k]=s.val();fire()}));
     });
   },
@@ -417,12 +555,50 @@ window.FB={
     if(!db||!code)return;
     remove(ref(db,`rooms/${code}/rt/rtc/${uid}`)).catch(()=>{});
   },
-  leaveRoom(code){
+  async leaveRoom(code){
     stopAll(subsRt);stopAll(subsRoom);
-    if(db&&code){
-      remove(ref(db,`rooms/${code}/rt/rtc/${uid}`)).catch(()=>{});
-      remove(ref(db,`rooms/${code}/players/${uid}`)).catch(()=>{});
-    }
+    if(!db||!code)return;
+    try{
+      await remove(ref(db,`rooms/${code}/rt/rtc/${uid}`)).catch(()=>{});
+      await remove(ref(db,`rooms/${code}/players/${uid}`)).catch(()=>{});
+      const snap=await get(ref(db,`rooms/${code}/players`));
+      const rem=snap.exists()?snap.val():null;
+      const realHumans=rem?Object.values(rem).filter(p=>p&&p.uid&&p.uid!==HIDDEN_BOT_UID):[];
+      if(!realHumans.length){
+        await update(ref(db,'rooms/'+code),{status:'ended',observerBot:null}).catch(()=>{});
+        await remove(ref(db,'rooms/'+code)).catch(()=>{});
+      }
+    }catch(e){}
+  },
+  setPresence(name,state='online',roomCode=''){
+    if(!db)return;
+    const pRef=ref(db,'presence/'+uid);
+    set(pRef,{uid,name:(name||'Người chơi').slice(0,20),state,roomCode:roomCode||'',ts:Date.now()}).catch(()=>{});
+    onDisconnect(pRef).remove().catch(()=>{});
+  },
+  clearPresence(){
+    if(db)remove(ref(db,'presence/'+uid)).catch(()=>{});
+  },
+  watchPresence(cb){
+    if(!db)return ()=>{};
+    return onValue(ref(db,'presence'),s=>cb(s.val()||{}));
+  },
+  watchRooms(cb){
+    if(!db)return ()=>{};
+    return onValue(ref(db,'rooms'),s=>cb(s.val()||{}));
+  },
+  sendChat(channel,msgObj){
+    if(!db||!channel||!msgObj)return;
+    const path=channel==='lobby'?'lobby_chat':`rooms/${channel}/rt/chat`;
+    set(push(ref(db,path)),Object.assign({ts:Date.now()},msgObj)).catch(()=>{});
+  },
+  listenChat(channel,cb){
+    if(!db||!channel)return ()=>{};
+    const path=channel==='lobby'?'lobby_chat':`rooms/${channel}/rt/chat`;
+    return onChildAdded(ref(db,path),s=>{
+      const v=s.val();
+      if(v)cb(Object.assign({_k:s.key},v));
+    });
   }
 };
 </script>
@@ -447,12 +623,8 @@ const REPO_ASSETS={
   extImg:'.png',
   extSnd:'.mp3'
 };
-function repoCharUrl(id){
-  return `${REPO_ASSETS.charDir}/${encodeURIComponent(id)}${REPO_ASSETS.extImg}`;
-}
-function repoQueUrl(id){
-  return `${REPO_ASSETS.queDir}/${encodeURIComponent(id)}${REPO_ASSETS.extImg}`;
-}
+function repoCharUrl(id){return `${REPO_ASSETS.charDir}/${encodeURIComponent(id)}${REPO_ASSETS.extImg}`}
+function repoQueUrl(id){return `${REPO_ASSETS.queDir}/${encodeURIComponent(id)}${REPO_ASSETS.extImg}`}
 function repoSndUrl(key){
   const clean=String(key||'').replace(/^snd:/,'').replace(/^voice:/,'voice_');
   return `${REPO_ASSETS.sndDir}/${encodeURIComponent(clean)}${REPO_ASSETS.extSnd}`;
@@ -492,7 +664,7 @@ async function shrinkImage(file){
 async function saveAsset(key,file){
   const data=file.type.startsWith('image/')?await shrinkImage(file):await readDataURL(file);
   U[key]=data;applyBg();
-  try{await Promise.race([DB.set(key,data),sleep(3000).then(()=>{throw 'timeout'})])}catch(e){toast('Dùng được trong phiên này nhưng chưa lưu được vào trình duyệt (hãy mở file bằng Chrome từ thư mục, không mở qua content://)')}
+  try{await Promise.race([DB.set(key,data),sleep(3000).then(()=>{throw 'timeout'})])}catch(e){toast('Dùng được trong phiên này nhưng chưa lưu được vào trình duyệt')}
 }
 async function saveText(key,t){U[key]=t;try{await DB.set(key,t)}catch(e){}}
 async function delAsset(key){try{await DB.del(key)}catch(e){}delete U[key];applyBg()}
@@ -501,14 +673,70 @@ function applyBg(){
   const bgUrl=getImg('img:bg');
   s.style.backgroundImage=bgUrl?`url("${bgUrl}"),radial-gradient(circle at 50% 30%,#a01010 0%,#5a0505 55%,#2a0202 100%)`:'';
 }
-async function persistAll(){let ok=false;try{ok=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false}catch(e){}toast(ok?'✔ Đã lưu vĩnh viễn trên thiết bị':'✔ Đã lưu (trình duyệt có thể xóa nếu thiếu dung lượng)')}
+async function persistAll(){let ok=false;try{ok=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false}catch(e){}toast(ok?'✔ Đã lưu vĩnh viễn trên thiết bị':'✔ Đã lưu trên trình duyệt')}
 
-/* ============ ÂM THANH (KHÓA KÊNH ĐƠN BGM_CH) ============ */
+/* ============ ÂM THANH & ĐIỀU CHỈNH ÂM LƯỢNG NHẠC / TIẾNG ĐỘNG ============ */
+const VOL_BGM_KEY='gul_vol_bgm_v1';
+const VOL_SFX_KEY='gul_vol_sfx_v1';
+let BGM_VOL=0.60;
+let SFX_VOL=0.85;
+try{
+  const vb=localStorage.getItem(VOL_BGM_KEY);
+  if(vb!==null&&!isNaN(+vb))BGM_VOL=Math.min(1,Math.max(0,+vb));
+  const vs=localStorage.getItem(VOL_SFX_KEY);
+  if(vs!==null&&!isNaN(+vs))SFX_VOL=Math.min(1,Math.max(0,+vs));
+}catch(e){}
+
+function setBgmVolume(val01){
+  BGM_VOL=Math.min(1,Math.max(0,val01));
+  try{localStorage.setItem(VOL_BGM_KEY,String(BGM_VOL))}catch(e){}
+  if(bgm)bgm.volume=BGM_MUTED?0:BGM_VOL;
+  if(G&&G.cl)G.cl.volume=BGM_MUTED?0:BGM_VOL;
+  syncVolumeControls();
+}
+function setSfxVolume(val01){
+  SFX_VOL=Math.min(1,Math.max(0,val01));
+  try{localStorage.setItem(VOL_SFX_KEY,String(SFX_VOL))}catch(e){}
+  syncVolumeControls();
+}
+function syncVolumeControls(){
+  const bp=Math.round(BGM_VOL*100), sp=Math.round(SFX_VOL*100);
+  const mb=$('#menuBgmVol'), mbv=$('#menuBgmVolVal');
+  const ms=$('#menuSfxVol'), msv=$('#menuSfxVolVal');
+  if(mb)mb.value=String(bp);
+  if(mbv)mbv.textContent=bp+'%';
+  if(ms)ms.value=String(sp);
+  if(msv)msv.textContent=sp+'%';
+  const sb=$('#sndBgmVol'), sbv=$('#sndBgmVolVal');
+  const ss=$('#sndSfxVol'), ssv=$('#sndSfxVolVal');
+  if(sb)sb.value=String(bp);
+  if(sbv)sbv.textContent=bp+'%';
+  if(ss)ss.value=String(sp);
+  if(ssv)ssv.textContent=sp+'%';
+}
+function initMenuVolumeSliders(){
+  const mb=$('#menuBgmVol'), ms=$('#menuSfxVol');
+  if(mb)mb.oninput=e=>setBgmVolume((+e.target.value||0)/100);
+  if(ms)ms.oninput=e=>setSfxVolume((+e.target.value||0)/100);
+  syncVolumeControls();
+}
+
 let AC;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}return AC}
-function beep(f,d,t){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}
+function beep(f,d,t){
+  if(SFX_VOL<=0.001)return;
+  const c=ac();if(!c)return;
+  const o=c.createOscillator(),g=c.createGain();
+  o.type=t||'sine';o.frequency.value=f;
+  const gain=Math.max(0.002,0.16*SFX_VOL);
+  g.gain.value=gain;
+  g.gain.exponentialRampToValueAtTime(.0008,c.currentTime+d);
+  o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d);
+}
 const DEFS={click:[660,.05],flip:[300,.12],phase:[520,.35],phase1:[480,.3],phase2:[540,.3],phase3:[600,.3],phase4:[660,.35],red:[110,.35,'sawtooth'],sac:[95,.42,'sawtooth'],yellow:[720,.15],green:[900,.2]};
 function playAudioSrc(src,onDone){
+  if(SFX_VOL<=0.001){if(onDone)onDone();return null}
   const a=new Audio(src);
+  a.volume=SFX_VOL;
   let finished=false;
   const done=()=>{if(finished)return;finished=true;if(onDone)onDone()};
   a.addEventListener('ended',done,{once:true});
@@ -517,13 +745,15 @@ function playAudioSrc(src,onDone){
   return a;
 }
 function sfx(k){
+  if(SFX_VOL<=0.001)return;
   const k1='snd:'+k;
   if(U[k1]){playAudioSrc(U[k1]);return}
   if(k&&k.startsWith('phase')&&U['snd:phase']){playAudioSrc(U['snd:phase']);return}
   const repoUrl=repoSndUrl(k1);
   if(repoUrl&&DEFS[k]){
     const probe=new Audio(repoUrl);
-    probe.addEventListener('canplaythrough',()=>{probe.play().catch(()=>beep(...DEFS[k]))},{once:true});
+    probe.volume=SFX_VOL;
+    probe.addEventListener('canplaythrough',()=>{probe.volume=SFX_VOL;probe.play().catch(()=>beep(...DEFS[k]))},{once:true});
     probe.addEventListener('error',()=>beep(...DEFS[k]),{once:true});
     return;
   }
@@ -586,7 +816,7 @@ function bgmList(){
 }
 function startBgm(){
   stopBgm();
-  if(BGM_MUTED)return;
+  if(BGM_MUTED||BGM_VOL<=0.001)return;
   const list=bgmList();
   if(!list.length)return;
   const tok=++bgmTok;
@@ -600,7 +830,7 @@ function startBgm(){
     idx++;
     const ch=++bgmCh;
     const a=new Audio(src);
-    a.volume=.6;
+    a.volume=BGM_VOL;
     bgm=a;
     let settled=false;
     const advance=(delayMs)=>{
@@ -626,6 +856,7 @@ function startBgm(){
           bgmAutoUnlock=()=>{
             clearAutoUnlock();
             if(tok!==bgmTok||ch!==bgmCh||BGM_MUTED||climaxOn||bgm!==a)return;
+            a.volume=BGM_VOL;
             a.play().catch(()=>advance(50));
           };
           document.addEventListener('pointerdown',bgmAutoUnlock,true);
@@ -640,7 +871,7 @@ function startBgm(){
 const CLIMAX_GAP=10000;
 let clCh=0;
 function climax(){
-  if(BGM_MUTED||climaxOn)return;
+  if(BGM_MUTED||BGM_VOL<=0.001||climaxOn)return;
   const list=['cl1','cl2','cl3'].map(k=>U['snd:'+k]||repoSndUrl('snd:'+k)).filter(src=>src&&!BGM_BAD[src]);
   if(!list.length)return;
   for(let j=list.length-1;j>0;j--){const r=Math.random()*(j+1)|0;[list[j],list[r]]=[list[r],list[j]]}
@@ -664,6 +895,7 @@ function climax(){
     }
     const src=list[i++];
     const a=new Audio(src);
+    a.volume=BGM_VOL;
     if(G)G.cl=a;
     let started=false,settled=false;
     a.addEventListener('playing',()=>{
@@ -698,6 +930,7 @@ function climax(){
           const unlock=()=>{
             document.removeEventListener('pointerdown',unlock,true);
             if(settled||my!==clCh||BGM_MUTED)return;
+            a.volume=BGM_VOL;
             a.play().catch(()=>{});
           };
           document.addEventListener('pointerdown',unlock,true);
@@ -709,15 +942,17 @@ function climax(){
 }
 
 function voice(id){
+  if(SFX_VOL<=0.001)return;
   const c=CHB[id]||QB[id];if(!c)return;
   const speakFallback=()=>{
-    try{const t=U['txt:'+id]||c.l;if(!t||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.rate=1;speechSynthesis.speak(u)}catch(e){}
+    try{const t=U['txt:'+id]||c.l;if(!t||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='vi-VN';u.rate=1;u.volume=SFX_VOL;speechSynthesis.speak(u)}catch(e){}
   };
   if(U['voice:'+id]){
-    const a=new Audio(U['voice:'+id]);a.onerror=speakFallback;a.play().catch(speakFallback);return;
+    const a=new Audio(U['voice:'+id]);a.volume=SFX_VOL;a.onerror=speakFallback;a.play().catch(speakFallback);return;
   }
   const repoV=repoSndUrl('voice:'+id);
   const a=new Audio(repoV);
+  a.volume=SFX_VOL;
   a.onerror=speakFallback;
   a.play().catch(speakFallback);
 }
@@ -780,7 +1015,7 @@ const CHD=[
 ['tinhcam','Tĩnh Cầm Lão Sư','🎼',3,'Chủ động – GĐ3: khi tích đủ 2 điểm sinh tồn, lộ diện để hồi phục kỹ năng cho Vong Hồn và Cầm Linh Sư Tỷ (trên sân hoặc trong Mộ) bằng cách úp bài lại. Nếu hồi phục được cho Vong Hồn, nhận thêm 1 điểm sinh tồn.','Tĩnh lặng cũng có thể hồi sinh.'],
 ['thietlang','Thiết Lang U Hồn','🐺',0,'Giao ước: được quyền ký thêm giao ước với 1 lá úp khác trong Mộ (1 lần) trước khi tấn công 1 mục tiêu ẩn còn sống. Nếu lá thứ hai là Thiết Ưng Phi Hồn: khi đòn đánh bị chặn sẽ chuyển sang mục tiêu ẩn khác. Nếu là Thiết Ngưu Vệ Hồn: đòn đánh chặn được phản công. Lá khác: không hiệu ứng đặc biệt, vẫn giữ đòn tấn công thường.','Sói sắt săn trong bóng tối.'],
 ['thietung','Thiết Ưng Phi Hồn','🦅',0,'Giao ước: được quyền ký thêm giao ước với 1 lá úp khác trong Mộ (1 lần) trước khi tấn công 1 mục tiêu ẩn còn sống. Nếu lá thứ hai là Thiết Lang U Hồn: đòn đánh xuyên giáp (bỏ qua chặn đòn). Nếu là Thiết Ngưu Vệ Hồn: đòn đánh chặn được phản công. Lá khác: không hiệu ứng đặc biệt, vẫn giữ đòn tấn công thường.','Ưng sắt xé màn đêm.'],
-['thietnguu','Thiết Ngưu Vệ Hồn','🐂',0,'Giao ước: được quyền ký thêm giao ước với 1 lá úp khác trong Mộ (1 lần) trước khi tấn công 1 mục tiêu ẩn còn sống. Nếu lá thứ hai là Thiết Ưng Phi Hồn: đòn đánh bị chặn sẽ chuyển sang mục tiêu ẩn khác. Nếu là Thiết Lang U Hồn: đòn đánh bỏ qua chặn đòn của mục tiêu. Lá khác: không hiệu ứng đặc biệt, vẫn giữ đòn tấn công thường.','Thiết ngưu nghiền nát phòng tuyến.'],
+['thietnguu','Thiết Ngưu Vệ Hồn','🐂',0,'Giao ước: được quyền ký thêm giao ước với 1 lá úp khác trong Mộ (1 lần) trước khi tấn công 1 mục tiêu ẩn còn sống. Nếu lá thứ hai là Thiết Ưng Phi Hồn: khi đòn đánh bị chặn sẽ chuyển sang mục tiêu ẩn khác. Nếu là Thiết Lang U Hồn: đòn đánh bỏ qua chặn đòn của mục tiêu. Lá khác: không hiệu ứng đặc biệt, vẫn giữ đòn tấn công thường.','Thiết ngưu nghiền nát phòng tuyến.'],
 ['thiendien','Thiết Diện Quỷ Tướng','👺',3,'Chủ động – GĐ3: lộ diện để lật ngửa 1 lá bài ẩn còn sống gần nhất bên cạnh (trái hoặc phải), sau đó tấn công lá bài đó. Nếu mục tiêu là Thầy Pháp, nhận thêm 1 điểm sinh tồn.','Mặt sắt không biết sợ, đao này không biết lùi!'],
 ['tanhhan','Tà Nhãn Tiên Nhân','👁️',3,'Chủ động – GĐ3: lật ngửa để xem 1 lá ẩn trên sân. Nếu là Luyện Linh Sư Tôn, lật ngửa và nhận +1 điểm. Nếu bị Luyện Linh Sư Tôn chọn làm mục tiêu, Sư Tôn có thể phục hồi kỹ năng của mình bằng cách lật úp lá mình.','Một mắt nhìn thấu thiên cơ.'],
 ['lingau','Linh Ngẫu Yêu Nữ','🪆',3,'Chủ động – khi có ít nhất 2 điểm sinh tồn: lật ngửa để lật ngửa 2 người chơi khác. Nếu họ không phải Dân Làng, mỗi người nhận 1 đòn tấn công. Nếu cả hai đều chết: +1 điểm.','Hai con rối, hai mạng người.']
@@ -915,7 +1150,7 @@ function renderDeckPickerHTML(){
     </div>
     <div class="small">Mọi nhân vật đều có thể chọn tự do để kết hợp vào ván đấu.</div>
     <div class="deck-slots">${slots}</div>
-    <input id="deckSearchInput" value="${DECK_QUERY.replace(/"/g,'&quot;')}" placeholder="🔍 Tìm nhân vật theo tên hoặc kỹ năng..." style="padding:1.3cqw 1.8cqw;font-size:2.7cqw">
+    <input id="deckSearchInput" value="${DECK_QUERY.replace(/"/g,'"')}" placeholder="🔍 Tìm nhân vật theo tên hoặc kỹ năng..." style="padding:1.3cqw 1.8cqw;font-size:2.7cqw">
     <div class="filter-bar">
       <button type="button" data-dfilt="all" class="${DECK_FILTER==='all'?'on':''}">Tất cả (${CH.length})</button>
       <button type="button" data-dfilt="active" class="${DECK_FILTER==='active'?'on':''}">Chủ động</button>
@@ -1045,17 +1280,6 @@ const countOf=id=>{
 };
 const ownedList=()=>Object.keys(ECO.owned).filter(k=>countOf(k)>0&&CHB[k]);
 const inventoryCount=()=>ownedList().reduce((sum,id)=>sum+countOf(id),0);
-function canBuy(id){
-  if(countOf(id)>=MAX_SAME_CARDS)return `Bạn đã đạt tối đa ${MAX_SAME_CARDS} thẻ giống nhau cho nhân vật này.`;
-  if(inventoryCount()>=MAX_TOTAL_CARDS)return `Kho đã đủ ${MAX_TOTAL_CARDS} thẻ. Hãy dùng thẻ trong trận trước.`;
-  return '';
-}
-function ecoBuy(id){
-  if(canBuy(id))return false;
-  ECO.owned[id]=countOf(id)+1;
-  ecoSave();
-  return true;
-}
 function ecoConsume(roles){
   roles.forEach(r=>{
     const cur=countOf(r);
@@ -1068,7 +1292,6 @@ function ecoConsume(roles){
   });
   ecoSave();
 }
-function updCoins(){}
 function skinNames(){return ['Huyết Ảnh','Thanh Linh','Dạ Nguyệt','Kim Diệm','Cổ Phong']}
 function grantCard(id,withSkin){
   if(!id||!CHB[id]||countOf(id)>=MAX_SAME_CARDS||inventoryCount()>=MAX_TOTAL_CARDS)return false;
@@ -1218,7 +1441,7 @@ function cardEl(kind,id,up,opt={}){
   const d=kind==='ch'?CHB[id]:QB[id];
   if(!up||!d){
     const backUrl=getImg('img:back');
-    return `<div class="card back" data-k="${kind}" data-up="0" ${backUrl?`style="background-image:url(&quot;${backUrl}&quot;)"`:''}>${backUrl?'':'☯'}</div>`;
+    return `<div class="card back" data-k="${kind}" data-up="0" ${backUrl?`style="background-image:url("${backUrl}")"`:''}>${backUrl?'':'☯'}</div>`;
   }
   const imgKey=`img:${kind==='ch'?'char':'que'}:${id}`;
   const baseImg=getImg(imgKey);
@@ -1242,7 +1465,7 @@ function cardEl(kind,id,up,opt={}){
   }
   const img=customSkin||baseImg;
   const tag=customSkin?' · ✦ SKIN':(skin?` · ✨ ${skinNames()[skin-1]}`:'');
-  const safeImg=img?img.replace(/"/g,'&quot;'):'';
+  const safeImg=img?img.replace(/"/g,'"'):'';
   const fallbackOnErr=`var o=this.dataset.o||this.getAttribute('src'),e=['.jpg','.jpeg','.webp'],i=+(this.dataset.i||0);this.dataset.o=o;if(i<e.length){this.dataset.i=i+1;var n=o.replace(/\.[a-z]+$/i,'')+e[i];IMGX[o]=n;this.src=n}else{IMGX[o]='';this.style.display='none'}`;
   const useImg=(safeImg&&IMGX[safeImg]!==undefined)?IMGX[safeImg]:safeImg;
   return `<div class="card face ${kind==='que'?'que':''} ${!customSkin&&skin?'skin-'+skin:''} ${customSkin?'custom-skin':''}" data-k="${kind}" data-id="${id}" data-up="1">${useImg?`<img src="${useImg}" data-o="${safeImg}" onerror="${fallbackOnErr}">`:''}<div class="em">${d.e}</div><div class="cn">${d.n}${tag}</div></div>`;
@@ -1251,14 +1474,14 @@ function showZoom(kind,id,up,note,editable,opt={}){
   const d=kind==='ch'?CHB[id]:QB[id];const z=$('#zoom');
   const own=U['txt:'+id];
   let h=`<div class="cardbig">${cardEl(kind,id,up,Object.assign({base:!!editable},opt))}</div>`;
-  if(up&&d){h+=`<div class="descbox"><h3>${d.e} ${d.n}</h3>${d.d}${note?`<br><i>${note}</i>`:''}${own?`<br><br><b>Ghi chú:</b> ${own.replace(/</g,'&lt;')}`:''}</div>`}
+  if(up&&d){h+=`<div class="descbox"><h3>${d.e} ${d.n}</h3>${d.d}${note?`<br><i>${note}</i>`:''}${own?`<br><br><b>Ghi chú:</b> ${own.replace(/</g,'<')}`:''}</div>`}
   else h+=`<div class="descbox"><h3>Lá bài úp</h3>${note||'Chưa ai biết vai trò của lá bài này.'}</div>`;
   const canEdit=!!editable&&adminUnlocked;
   if(editable&&!adminUnlocked)h+=`<div class="small">🔒 Chỉ xem – mở khóa quản trị bằng mật khẩu để tùy chỉnh.</div>`;
   if(canEdit){
     h+=`<div class="row"><button id="zImg">📷 Tải ảnh thẻ</button><button id="zImgDel">🗑 Xóa ảnh</button></div>`;
     if(kind==='ch')h+=`<div class="row"><button id="zVoice">🎙 Tải voice thoại</button><button id="zPlay">▶ Nghe</button><button id="zVoiceDel">🗑</button></div>`;
-    h+=`<textarea id="zTxt" rows="2" placeholder="Văn bản / câu thoại tùy chỉnh">${(U['txt:'+id]||'').replace(/</g,'&lt;')}</textarea>`;
+    h+=`<textarea id="zTxt" rows="2" placeholder="Văn bản / câu thoại tùy chỉnh">${(U['txt:'+id]||'').replace(/</g,'<')}</textarea>`;
   }
   h+=`<button id="zClose">ĐÓNG</button>`;
   z.innerHTML=h;z.classList.add('on');
@@ -1282,6 +1505,7 @@ $('#adminBtn').onclick=async()=>{const v=await modal(`<h3>🔐 MỞ KHÓA QUẢN
 function go(id){
   if((id==='scrGallery'||id==='scrSound')&&!adminUnlocked){toast('Chế độ chỉ xem. Hãy mở khóa quản trị để chỉnh sửa.')}
   $$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+  syncPresenceNow();
   if(id==='scrOnline'||id==='scrSolo')syncDeckMountUIs();
   if(id==='scrGallery'){renderGallery();$('#adminNotice').textContent=adminUnlocked?'Đã mở khóa: có thể chỉnh sửa ảnh, lời thoại và skin.':'Chế độ chỉ xem. Mở khóa quản trị bằng mật khẩu để tùy chỉnh ảnh, lời thoại và skin.'}
   if(id==='scrSound'){renderSound();$('#soundAdminNotice').textContent=adminUnlocked?'Đã mở khóa quản trị âm thanh.':'Chế độ chỉ xem. Mở khóa quản trị để tải/xóa âm thanh.'}
@@ -1294,36 +1518,41 @@ const nameOf=sel=>(($(sel).value||'').replace(/[<>&"'`]/g,'').trim()||'Bạn');
 let lastStart=null;
 const newCode=()=>String(Math.random()*1e6|0).padStart(6,'0');
 
-function exitLobby(){
-  if(window.FB&&onlineRoom)window.FB.leaveRoom(onlineRoom);
+async function exitLobby(){
+  if(window.FB&&onlineRoom)await window.FB.leaveRoom(onlineRoom);
   onlineRoom=null;RD=null;lastStart=null;
   $('#roomBox').style.display='none';$('#onTop').style.display='flex';
   syncDeckMountUIs();
+  syncPresenceNow();
 }
 function roomClosed(){
   if(G&&G.mirror&&!G.dead){
     const e=$('#end');
-    e.innerHTML='<h2>PHÒNG ĐÃ ĐÓNG</h2><div>Chủ phòng đã thoát.</div><div class="row"><button id="toMenu">🏠 Về menu</button></div>';
+    e.innerHTML='<h2>PHÒNG ĐÃ ĐÓNG</h2><div>Tất cả người chơi khác đã rời phòng.</div><div class="row"><button id="toMenu">🏠 Về menu</button></div>';
     e.classList.add('on');$('#toMenu').onclick=()=>leave();G.dead=true;stopBgm();
-  }else{toast('Chủ phòng đã đóng phòng');exitLobby()}
+  }else{toast('Phòng đã đóng');exitLobby()}
 }
 function onRoom(d){
   RD=d;
-  const me=FBU(),isHost=d.hostUid===me;
-  const pl=Object.values(d.players||{}).sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0));
-  if(d.hostUid){
-    $('#roomStatus').textContent=`Phòng ${d.code} · ${pl.length}/${d.n||6} người: ${pl.map(x=>x.name).join(', ')}`+(isHost?' · Ghế trống do máy lấp.':' · Chờ chủ phòng bắt đầu...');
-    $('#onStart').style.display=isHost?'':'none';
-    $('#onN').disabled=$('#onDan').disabled=!isHost;
-    if(!isHost&&d.n){$('#onN').value=String(d.n);$('#onDan').checked=!!d.onlyDan}
-    if(!isHost&&Array.isArray(d.deck8)&&d.deck8.length){
+  const me=FBU();
+  const pl=Object.values(d.players||{}).filter(x=>x&&x.uid&&x.uid!==HIDDEN_BOT_UID).sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0));
+  if(d.status==='lobby'&&pl.length&&d.hostUid&&!pl.some(x=>x.uid===d.hostUid)&&pl[0].uid===me&&window.FB){
+    window.FB.claimObserverHost(d.code);
+  }
+  const canControlLobby=!pl.length||pl[0].uid===me||d.hostUid===me;
+  if(d.code){
+    $('#roomStatus').textContent=`Phòng ${d.code} · Bot chủ phòng ẩn đang điều hành · ${pl.length}/${d.n||6} người: ${pl.map(x=>x.name).join(', ')}`;
+    $('#onStart').style.display=canControlLobby?'':'none';
+    $('#onN').disabled=$('#onDan').disabled=!canControlLobby;
+    if(!canControlLobby&&d.n){$('#onN').value=String(d.n);$('#onDan').checked=!!d.onlyDan}
+    if(!canControlLobby&&Array.isArray(d.deck8)&&d.deck8.length){
       DECK8=d.deck8.filter(id=>CHB[id]).slice(0,8);
       syncDeckMountUIs();
     }
   }
   onRoomUpdate(d);
-  if(d.status==='ended'&&!isHost&&!endedHandled){endedHandled=true;roomClosed();return}
-  if(d.status==='playing'&&!isHost&&d.startedAt&&d.startedAt!==lastStart&&d.seats&&d.seats[me]!==undefined){
+  if(d.status==='ended'&&!endedHandled){endedHandled=true;roomClosed();return}
+  if(d.status==='playing'&&d.hostUid!==me&&d.startedAt&&d.startedAt!==lastStart&&d.seats&&d.seats[me]!==undefined){
     lastStart=d.startedAt;
     startClient(d.code,+d.seats[me],+(d.n||6),!!d.onlyDan,d.deck8||DECK8);
   }
@@ -1339,10 +1568,10 @@ async function openRoomUI(code,n,onlyDan,statusMsg){
   if(statusMsg)$('#roomStatus').textContent=statusMsg;
   syncDeckMountUIs();
   if(window.FB)window.FB.watchRoom(code,onRoom);
+  attachRoomChat(code);
 }
-$('#leaveRoomBtn').onclick=()=>{
-  if(RD&&RD.hostUid===FBU()&&onlineRoom&&window.FB)window.FB.endRoom(onlineRoom);
-  exitLobby();
+$('#leaveRoomBtn').onclick=async()=>{
+  await exitLobby();
 };
 async function hostStart(code,n,onlyDan,nm){
   const me=FBU();
@@ -1350,7 +1579,7 @@ async function hostStart(code,n,onlyDan,nm){
   let pls=null;
   try{if(window.FB&&window.FB.getPlayers)pls=await T(window.FB.getPlayers(code))}catch(e){}
   if(!pls&&RD&&RD.code===code)pls=RD.players;
-  if(pls)list=list.concat(Object.values(pls).filter(x=>x&&x.uid!==me).sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0)));
+  if(pls)list=list.concat(Object.values(pls).filter(x=>x&&x.uid&&x.uid!==me&&x.uid!==HIDDEN_BOT_UID).sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0)));
   list=list.slice(0,n);
   const seats={};list.forEach((x,i)=>{seats[x.uid]=i});
   const activeDeck=DECK8.slice(0,8);
@@ -1364,8 +1593,8 @@ $('#mkRoom').onclick=async()=>{
   const code=newCode();
   let ok=false,err='';
   try{if(window.FB)ok=await T(window.FB.createRoom(code,nm,n,onlyDan,DECK8.slice(0,8)))}catch(e){err=e.message||String(e)}
-  await openRoomUI(code,n,onlyDan,ok?'Đã tạo phòng! Gửi mã phòng cho bạn bè rồi bấm Bắt đầu trận.':'Không ghi được Firebase ('+err+') – kiểm tra Rules/databaseURL.');
-  toast(ok?'✔ Đã tạo phòng '+code:'⚠ Phòng chưa đồng bộ Firebase');
+  await openRoomUI(code,n,onlyDan,ok?'Đã tạo phòng! Quyền máy chủ đã nhường cho Bot chủ phòng ẩn.':'Không ghi được Firebase ('+err+') – kiểm tra kết nối.');
+  toast(ok?'✔ Đã tạo phòng '+code+' (Chủ phòng ẩn đã sẵn sàng)':'⚠ Phòng chưa đồng bộ Firebase');
 };
 $('#quickPlay').onclick=async()=>{
   const nm=nameOf('#onName');
@@ -1388,7 +1617,7 @@ $('#joinRoomBtn').onclick=async()=>{
     DECK8=res.data.deck8.filter(id=>CHB[id]).slice(0,8);
   }
   toast('✔ Đã vào phòng '+code);
-  await openRoomUI(code,res.data.n||6,!!res.data.onlyDan,`Đã vào phòng ${code}. Đang chờ chủ phòng bắt đầu...`);
+  await openRoomUI(code,res.data.n||6,!!res.data.onlyDan,`Đã vào phòng ${code} (Bot chủ phòng ẩn đang trực). Đang chờ bắt đầu...`);
 };
 $('#onN').onchange=()=>{if(onlineRoom&&window.FB)window.FB.syncSettings(onlineRoom,+$('#onN').value,$('#onDan').checked,DECK8.slice(0,8))};
 $('#onDan').onchange=()=>{if(onlineRoom&&window.FB)window.FB.syncSettings(onlineRoom,+$('#onN').value,$('#onDan').checked,DECK8.slice(0,8))};
@@ -1431,7 +1660,7 @@ function showSkinZoom(i){
   h+=`<div class="descbox">`;
   h+=`<h3>🎴 THẺ SKIN #${i+1}</h3>`;
   if(c){
-    h+=`<b>Nhân vật & Kỹ năng gắn kết:</b> ${c.e} ${c.n}<br>${c.d}<br><br><b>Lời thoại gốc:</b> “${(U['txt:'+c.id]||c.l).replace(/</g,'&lt;')}”`;
+    h+=`<b>Nhân vật & Kỹ năng gắn kết:</b> ${c.e} ${c.n}<br>${c.d}<br><br><b>Lời thoại gốc:</b> “${(U['txt:'+c.id]||c.l).replace(/</g,'<')}”`;
     if(isActive) h+=`<br><br><b style="color:#4dff6a">✔ Đang gắn cho nhân vật này (hiện cho máy hoặc khi quay trúng skin)</b>`;
   }else{
     h+=`Ô thẻ trống. Tải ảnh lên, sau đó chọn nhân vật trùng khớp để kế thừa toàn bộ kỹ năng và lời thoại.`;
@@ -1524,6 +1753,7 @@ function renderGallery(){
 
 /* ============ ÂM THANH UI ============ */
 function renderSound(){
+  const bp=Math.round(BGM_VOL*100), sp=Math.round(SFX_VOL*100);
   const rows=[
   ['sec','Nhạc'],
   ['bgm','🎵 Nhạc nền 1 (chạy trước)'],
@@ -1545,12 +1775,19 @@ function renderSound(){
   ['click','Âm click chọn'],
   ['flip','Âm lật bài']
   ];
-  $('#sndList').innerHTML=`<div class="small">Nhạc nền 1 hết → nghỉ 10 giây → nhạc nền 2 → nghỉ 10 giây → lặp lại. Nhạc cao trào tự phát ngẫu nhiên khi có người đầu tiên đạt 4 điểm sinh tồn; hết bài + 5 giây thì nhạc nền quay lại. Voice và văn bản từng nhân vật: vào Kho Ảnh → chạm thẻ nhân vật.</div>`+
+  $('#sndList').innerHTML=`<div class="menu-vol-card" style="width:100%;margin-top:0">
+    <div class="vol-row"><span class="vlbl">🎵 Âm lượng nhạc</span><input type="range" id="sndBgmVol" min="0" max="100" value="${bp}"><span class="vval" id="sndBgmVolVal">${bp}%</span></div>
+    <div class="vol-row"><span class="vlbl">🔔 Tiếng động</span><input type="range" id="sndSfxVol" min="0" max="100" value="${sp}"><span class="vval" id="sndSfxVolVal">${sp}%</span></div>
+  </div>
+  <div class="small">Nhạc nền 1 hết → nghỉ 10 giây → nhạc nền 2 → nghỉ 10 giây → lặp lại. Nhạc cao trào tự phát ngẫu nhiên khi có người đầu tiên đạt 4 điểm sinh tồn.</div>`+
   rows.map(r=>r[0]==='sec'?`<div class="sec">${r[1]}</div>`:`<div class="srow" data-k="${r[0]}"><span>${r[1]}${U['snd:'+r[0]]?' ✔':''}</span><button data-a="up">Tải</button><button data-a="pl">▶</button><button data-a="del">✕</button></div>`).join('')+`<button id="saveAll3" style="margin-top:2cqw">💾 LƯU VĨNH VIỄN</button>`;
+  const sb=$('#sndBgmVol'), ss=$('#sndSfxVol');
+  if(sb)sb.oninput=e=>setBgmVolume((+e.target.value||0)/100);
+  if(ss)ss.oninput=e=>setSfxVolume((+e.target.value||0)/100);
   $('#saveAll3').onclick=()=>adminUnlocked?persistAll():toast('Cần mật khẩu quản trị');
   $$('#sndList .srow').forEach(r=>{const k=r.dataset.k;
     r.querySelector('[data-a=up]').onclick=()=>{if(!adminUnlocked){toast('Cần mật khẩu quản trị');return}pick('audio/*',async f=>{await saveAsset('snd:'+k,f);renderSound();if(k==='bgm'||k==='bgm2')toast('Đã tải nhạc nền')})};
-    r.querySelector('[data-a=pl]').onclick=()=>{if(['bgm','bgm2','cl1','cl2','cl3'].includes(k)){const src=getSnd('snd:'+k);if(src){const a=new Audio(src);a.play().catch(()=>{});setTimeout(()=>{try{a.pause()}catch(e){}},6000)}}else sfx(k)};
+    r.querySelector('[data-a=pl]').onclick=()=>{if(['bgm','bgm2','cl1','cl2','cl3'].includes(k)){const src=getSnd('snd:'+k);if(src){const a=new Audio(src);a.volume=BGM_VOL;a.play().catch(()=>{});setTimeout(()=>{try{a.pause()}catch(e){}},6000)}}else sfx(k)};
     r.querySelector('[data-a=del]').onclick=async()=>{if(!adminUnlocked){toast('Cần mật khẩu quản trị');return}await delAsset('snd:'+k);renderSound()};
   });
 }
@@ -1586,11 +1823,12 @@ function startGame(name,n,onlyDan,opt={}){
   const names=shuffle(['Hắc Y','Bạch Vân','Mộc Lan','Thanh Phong','Hồng Liên','Ám Dạ','Tử Vi','Lam Điệp','Kim Sa','Huyền Nhi']);
   const deck8=(Array.isArray(opt.deck8)?opt.deck8:DECK8).filter(id=>CHB[id]).slice(0,8);
   ME=0;
-  G={que:newQuePool(),soc:{},cardsUsed:[],inv:{},deck8,gen:Date.now(),dead:false,n,onlyDan,mode:opt.mode||'solo',roomCode:opt.code||null,host:!!opt.host,log:[],phase:0,round:0,mx:Promise.resolve(),
+  G={que:newQuePool(),soc:{},cardsUsed:[],inv:{},deck8,gen:Date.now(),dead:false,n,onlyDan,mode:opt.mode||'solo',roomCode:opt.code||null,host:!!opt.host,observerBot:{uid:HIDDEN_BOT_UID,name:'Chủ Phòng Ẩn',hidden:true},log:[],phase:0,round:0,mx:Promise.resolve(),
      pl:Array.from({length:n},(_,i)=>{const t=seats[i];return{id:i,name:t?t.name:names[i],human:!!t,uid:t?t.uid:null,pts:0,drew:false,alive:true,up:false,sacrificed:false,role:null,botSkin:0,linh:0}})};
   go('scrGame');$('#end').classList.remove('on');$('#skipBtn').style.display='';
   stopBgm();startBgm();resetSocialUI();
   if(G.host)setupHost();
+  attachGameChat(G.roomCode);
   const g=G;gameLoop().catch(e=>{if(e!==ABORT)console.error(e)});
 }
 function newQuePool(){return shuffle(['loisinh',...shuffle(QUE.map(q=>q.id).filter(i=>i!=='loisinh')).slice(0,2)]).map(id=>({id,up:false}))}
@@ -1936,7 +2174,7 @@ async function bigHtml(html,ms,opt={}){
 }
 async function big(kind,id,sub,opt={}){
   const c=kind==='ch'?CHB[id]:QB[id];
-  await bigHtml(`<div class="cardbig">${cardEl(kind,id,true,opt)}</div><div class="bl">“${(U['txt:'+id]||c.l).replace(/</g,'&lt;')}”</div><div class="bn">${sub||''}</div>`,2300,{vid:id});
+  await bigHtml(`<div class="cardbig">${cardEl(kind,id,true,opt)}</div><div class="bl">“${(U['txt:'+id]||c.l).replace(/</g,'<')}”</div><div class="bn">${sub||''}</div>`,2300,{vid:id});
 }
 async function reveal(p){p.up=true;sfx('flip');render();await big('ch',p.role,`${p.name} lộ diện – ${CHB[p.role].n}`,{botSkin:p.botSkin,noSkin:p.human&&!(ECO.skins&&ECO.skins[p.role])})}
 async function runSkill(p){
@@ -2059,801 +2297,624 @@ const SK={
  async langnhan(p){const pool=shuffle(others(p,q=>!q.up));const chosen=pool.slice(0,2);for(const t of chosen){t.up=true;render();await big('ch',t.role,`${t.name} bị Lãng Nhân lật ngửa`,{botSkin:t.botSkin,noSkin:t.human&&!(ECO.skins&&ECO.skins[t.role])})}p.markedTargets=chosen.map(q=>q.id);const tn=G.pl.find(q=>q.alive&&q.role==='thinu'&&!q.up);if(tn&&p.markedTargets.length===2){let yes=!tn.human||((await askP(tn,'<h3>Thi Nữ Trấn Linh</h3><div>Lật ngửa để tấn công một trong hai mục tiêu vừa bị Lãng Nhân lật?</div><div class="opts"><button data-v="1">Tấn công</button><button data-v="0">Bỏ qua</button></div>',8000))==='1');if(yes){tn.up=true;const targets=p.markedTargets.map(i=>G.pl[i]).filter(q=>q&&q.alive);const t=await pickP(tn,targets,'Thi Nữ chọn mục tiêu');if(t){const isMage=t.role==='thayphap';const dead=await attack(tn,t);if(dead&&isMage){addPts(p,1);addPts(tn,1)}}}}},
  async ['nguu-khiem'](p){const t=await pickP(p,others(p,q=>q.up),'⚔️ Chọn nhân vật đã lộ diện để tiêu diệt');if(t){const bonus=t.role==='tatam';await attack(p,t,{noRedirect:1});if(bonus)addPts(p,1)}},
  async phuvuong(p){const i=G.grave.findIndex(x=>x.role==='amduong'&&x.up);const dead=G.pl.filter(q=>!q.alive);if(i<0||!dead.length)return;const t=await pickP(p,dead,'Chọn người chơi đã chết nhận vai trò Âm Dương Thần Y');if(!t)return;G.grave.splice(i,1);t.alive=true;t.role='amduong';t.up=false;t.sacrificed=false;t.botSkin=!t.human?(1+(Math.random()*5|0)):0;render();log(`${t.name} được triệu hồi trở lại với vai trò Âm Dương Thần Y.`)},
- async thisu(p){if(G.grave.length<alive().length)return;for(const t of alive().filter(q=>q!==p)){kill(t,`${t.name} bị Thi Sư Lão Bà tiêu diệt.`)}if(p.alive)addPts(p,1)},
- async thulinh(p){const t=await pickP(p,others(p),'🌳 Chọn mục tiêu bị Tà Đao tấn công');if(t)await attack(p,t,{noCounter:1,noRedirect:1})},
- async tientri(p){const i=await pickGrave(p,x=>true,'🔮 Bí mật xem 1 lá trong Mộ');if(i<0)return;const x=G.grave[i];await privateView(p,{name:'Lá trong Mộ',role:x.role,human:true});if(x.role==='nganlinh'){x.up=true;addPts(p,1);render();log('Tiên Tri lật Ngân Linh Quỷ Tướng và nhận 1 điểm.')}},
- async mauhau(p){const t=G.pl.find(q=>q.alive&&q.role==='amduong'&&q.up);if(!t)return;t.up=false;render();log('Âm Dương Thần Y được phục hồi kỹ năng.');for(const id of ['mauhau','phuvuong']){const q=G.pl.find(x=>x.alive&&x.role===id&&x.up);if(q)addPts(q,1)}},
- async tanhhan(p){const t=await pickP(p,others(p,q=>!q.up),'👁️ Xem 1 lá ẩn trên sân');if(!t)return;await privateView(p,t);if(t.role==='luyenlinh'){t.up=true;addPts(p,1);render()}},
- async lingau(p){const pool=shuffle(others(p));const chosen=pool.slice(0,2);for(const t of chosen){t.up=true;render();await big('ch',t.role,`${t.name} bị Linh Ngẫu lật ngửa`,{botSkin:t.botSkin,noSkin:t.human&&!(ECO.skins&&ECO.skins[t.role])});if(!isDan(t.role))await attack(p,t)}if(chosen.length===2&&chosen.every(t=>!t.alive))addPts(p,1)},
- async thienluong(p){if(G.vt){G.vt.votes={};G.vt.on=false;updateVoteHint()}p.sacrificed=true;G.forced=p;log(`${p.name} xóa toàn bộ phiếu và tự nguyện hiến tế.`);render()},
- async giaohiep(p){log('Giao Hiệp Tư Lễ đã cường hóa kỹ năng Thầy Pháp trong lượt này.');},
+ async thisu(p){if(G.grave.length<alive().length)return;for(const t of alive().filter(q=>q!==p)){kill(t,`${t.name} bị Thi Sư Lão Bà tiêu diệt!`);}if(p.alive)addPts(p,1)},
+ async thienluong(p){if(G.vt&&G.vt.votes)G.vt.votes={};p.asThienLuong=true;G.forced=p;log(`${p.name} xóa toàn bộ phiếu và tự nhận hiến tế!`);updateVoteHint();render();if(p.human)closeSheet(null)},
+ async thulinh(p){const t=await pickP(p,others(p),'🌳 Chọn mục tiêu tấn công (không thể phản công)');if(t)await attack(p,t,{noRedirect:1,pierce:1})},
+ async tinhcam(p){
+   if(p.pts<2)return;
+   let gotVong=false;
+   G.pl.forEach(q=>{if(q.alive&&q.up&&(q.role==='vonghon'||q.role==='camlinh')){q.up=false;if(q.role==='vonghon')gotVong=true}});
+   G.grave.forEach(x=>{if(x.up&&(x.role==='vonghon'||x.role==='camlinh')){x.up=false;x.sealed=false;if(x.role==='vonghon')gotVong=true}});
+   if(gotVong)addPts(p,1);
+   render();log(`${p.name} đánh đàn hồi phục kỹ năng cho Vong Hồn và Cầm Linh Sư Tỷ.`);
+ },
  async thiendien(p){
-   const hid=adjacentHiddenTargets(p);
-   if(!hid.length){log('Không có lá bài ẩn còn sống gần nhất bên cạnh.');return}
-   const t=await pickP(p,hid,'👺 Chọn 1 lá ẩn còn sống gần nhất bên cạnh để lật ngửa và tấn công');
-   if(!t)return;
-   t.up=true;sfx('flip');render();
-   await big('ch',t.role,`${t.name} bị Thiết Diện Quỷ Tướng lật ngửa!`,{botSkin:t.botSkin,noSkin:t.human&&!(ECO.skins&&ECO.skins[t.role])});
+   const cand=adjacentHiddenTargets(p);if(!cand.length)return;
+   const t=await pickP(p,cand,'👺 Chọn lá ẩn bên cạnh để lật và tấn công');if(!t)return;
+   t.up=true;sfx('flip');render();await big('ch',t.role,`${t.name} bị Thiết Diện lật ngửa!`,{botSkin:t.botSkin,noSkin:t.human&&!(ECO.skins&&ECO.skins[t.role])});
    const isMage=t.role==='thayphap';
    await attack(p,t);
    if(isMage)addPts(p,1);
  },
- async tinhcam(p){
-   let restoredVongHon=false;
-   const restoredNames=[];
-   G.pl.forEach(q=>{
-     if(q.alive&&q.up&&(q.role==='vonghon'||q.role==='camlinh')){
-       q.up=false;
-       if(q.role==='vonghon')restoredVongHon=true;
-       if(!restoredNames.includes(CHB[q.role].n))restoredNames.push(CHB[q.role].n);
-     }
-   });
-   G.grave.forEach(x=>{
-     if(x.up&&(x.role==='vonghon'||x.role==='camlinh')){
-       x.up=false;
-       if(x.role==='vonghon')restoredVongHon=true;
-       if(!restoredNames.includes(CHB[x.role].n))restoredNames.push(CHB[x.role].n);
-     }
-   });
-   render();
-   if(restoredNames.length){
-     log(`${p.name} úp lại bài, hồi phục kỹ năng cho ${restoredNames.join(' và ')}!`);
+ async tanhhan(p){
+   const t=await pickP(p,others(p,q=>!q.up),'👁️ Chọn 1 lá ẩn để soi');if(!t)return;
+   flash(t,'green');await privateView(p,t);
+   if(t.role==='luyenlinh'){t.up=true;sfx('flip');render();await big('ch',t.role,`${t.name} bị Tà Nhãn lật ngửa!`,{botSkin:t.botSkin,noSkin:t.human&&!(ECO.skins&&ECO.skins[t.role])});addPts(p,1)}
+ },
+ async lingau(p){
+   if(p.pts<2)return;
+   const pool=shuffle(others(p));const chosen=pool.slice(0,2);if(!chosen.length)return;
+   const targets=[];
+   for(const t of chosen){
+     if(!t.up){t.up=true;sfx('flip');render();await big('ch',t.role,`${t.name} bị Linh Ngẫu lật ngửa!`,{botSkin:t.botSkin,noSkin:t.human&&!(ECO.skins&&ECO.skins[t.role])})}
+     if(!isDan(t.role))targets.push(t);
    }
-   if(restoredVongHon){
-     addPts(p,1);
-     log(`${p.name} hồi phục cho Vong Hồn nên nhận thêm 1 điểm sinh tồn!`);
-   }
+   let deadCnt=0;
+   for(const t of targets){if(await attack(p,t))deadCnt++}
+   if(targets.length>=2&&deadCnt>=2)addPts(p,1);
+ },
+ async giaohiep(p){p.asGiaoHiep=true;log(`${p.name} cường hóa kỹ năng Thầy Pháp (phong ấn 2 lá trong Mộ).`)},
+ async mauhau(p){
+   const t=G.pl.find(q=>q.alive&&q.role==='amduong'&&q.up);if(!t)return;
+   t.up=false;sfx('flip');render();log(`${p.name} phục hồi kỹ năng cho ${t.name} (Âm Dương Thần Y).`);
+   addPts(p,1);
+   const pv=G.pl.find(q=>q.alive&&q.up&&q.role==='phuvuong');if(pv)addPts(pv,1);
+ },
+ async tientri(p){
+   if(!G.grave.length)return;
+   const i=await pickGrave(p,()=>true,'🔮 Chọn 1 lá trong Mộ để xem');if(i<0)return;
+   const x=G.grave[i];
+   if(p.human)await askP(p,`<h3>🔮 Tiên Tri Thái Hậu</h3><div class="opts"><div class="gcard" style="--cw:28cqw;width:28cqw">${cardEl('ch',x.role,true,{noSkin:true})}</div></div><div>Lá trong Mộ: <b>${CHB[x.role].n}</b></div><button data-v="ok">ĐÓNG</button>`,12000);
+   if(x.role==='nganlinh'){x.up=true;sfx('flip');render();await big('ch',x.role,'Ngân Linh Quỷ Tướng trong Mộ bị lật ngửa!',{noSkin:true});addPts(p,1)}
  }
 };
-async function rival(p,other){const q=G.pl.find(x=>x.alive&&x.up&&x.role===other);if(!q)return;const w=await duel(p,q);addPts(w,1);log(`${w.name} thắng thách đấu.`)}
 
-/* --- Giao ước (lá trong Mộ) --- */
+async function rival(p,enemyRole){
+  const e=G.pl.find(q=>q.alive&&q.up&&q.role===enemyRole);if(!e)return;
+  const w=await duel(p,e);
+  addPts(w,1);log(`${w.name} thắng thách đấu xí ngầu trước ${w===p?e.name:p.name} (+1 điểm)!`);
+}
+
+async function beastCov(s,myRole){
+  const hidden=G.grave.map((x,i)=>[x,i]).filter(([x])=>!x.up&&!x.sealed);
+  let secondRole=null;
+  if(hidden.length){
+    let idx;
+    if(s.human){
+      const r=await askP(s,`<h3>🐾 Ký thêm 1 lá úp trong Mộ?</h3><div class="opts">${hidden.map(([x,i])=>`<div class="gcard" data-v="${i}">${cardEl('ch',x.role,false)}</div>`).join('')}</div><div class="opts"><button data-v="no">Bỏ qua</button></div>`,12000);
+      if(r!==null&&r!=='no')idx=+r;
+    }else if(Math.random()<.75){idx=rnd(hidden)[1]}
+    if(idx!==undefined&&G.grave[idx]){
+      const c2=G.grave[idx];c2.up=true;secondRole=c2.role;sfx('flip');render();
+      await big('ch',secondRole,`${s.name} ký thêm ${CHB[secondRole].n}`,{noSkin:true});
+    }
+  }
+  const pair=new Set([myRole,secondRole]);
+  const pierce=pair.has('thietlang')&&pair.has('thietung');
+  const reroute=pair.has('thietung')&&pair.has('thietnguu');
+  const counter=pair.has('thietlang')&&pair.has('thietnguu');
+  const t=await pickP(s,others(s,q=>!q.up),'🐾 Chọn mục tiêu ẩn còn sống để tấn công');
+  if(!t)return;
+  if(counter&&['tatam','linhhuong'].includes(t.role)&&!t.up){
+    t.up=true;render();log(`${t.name} chặn đòn nhưng bị Thiết Ngưu phản công!`);
+    await attack(s,t,{noRedirect:1,pierce:1});return;
+  }
+  await attack(s,t,{pierce,reroute});
+}
+
 const COV={
- async vonghon(s,card){
-  const qm=G.pl.find(q=>q.alive&&q.role==='quymao'&&!q.up);if(qm){let yes=!qm.human||((await askP(qm,`<h3>Quỷ Mạo Mưu Sĩ</h3><div>Lật ngửa để bảo vệ kỹ năng Vong Hồn?</div><div class="opts"><button data-v="1">Bảo vệ</button><button data-v="0">Bỏ qua</button></div>`,8000))==='1');if(yes){qm.up=true;render();log('Quỷ Mạo Mưu Sĩ bảo vệ kỹ năng Vong Hồn khỏi vô hiệu hóa.');await vongSwap(s,'vonghon');return}}
-  const nm=G.pl.find(q=>q.alive&&q.role==='ngaoman'&&!q.up);
-  if(nm){let yes=false;
-    if(nm.human)yes=(await askP(nm,`<h3>${s.name} ký giao ước Vong Hồn!</h3><div>Lật Ngạo Mạn Tinh Âm để vô hiệu hóa kỹ năng này?</div><div class="opts"><button data-v="1">Lật bài</button><button data-v="0">Bỏ qua</button></div>`,8000))==='1';
-    else yes=Math.random()<.6;
-    if(yes){nm.up=true;sfx('flip');render();await big('ch','ngaoman','Ngạo Mạn Tinh Âm lộ diện',{botSkin:nm.botSkin,noSkin:nm.human&&!(ECO.skins&&ECO.skins[nm.role])});log('Ngạo Mạn Tinh Âm lật bài – phong ấn kỹ năng Vong Hồn ngay!');return}
-  }
-  await vongSwap(s,'vonghon');
-  const tn=G.pl.find(q=>q.alive&&q!==s&&q.role==='trinhnu'&&!q.up);
-  if(tn){
-    let yes=false;
-    if(tn.human)yes=(await askP(tn,'<h3>👰 Vong Linh Trinh Nữ</h3><div>Lá bài Vong Hồn vừa kích hoạt! Lật ngửa để bỏ lá bài của mình vào Mộ, cướp lá nhân vật của kẻ địch và hoán đổi điểm sinh tồn với họ?</div><div class="opts"><button data-v="1">Lật bài kích hoạt</button><button data-v="0">Bỏ qua</button></div>',8000))==='1';
-    else yes=Math.random()<.6;
-    if(yes){
-      tn.up=true;sfx('flip');render();
-      await big('ch','trinhnu','Vong Linh Trinh Nữ lộ diện',{botSkin:tn.botSkin,noSkin:tn.human&&!(ECO.skins&&ECO.skins[tn.role])});
-      await vongSwap(tn,'trinhnu');
-    }
-  }
- },
- async oanlinh(s,card){
-  const md=G.pl.find(q=>q.alive&&q.role==='madao'&&!q.up&&q.pts>=2);
-  if(md){
-    let yes=false;
-    if(md.human)yes=(await askP(md,`<h3>🗡 Ma Đao Độc Hành</h3><div>${s.name} đang kích hoạt kỹ năng Oán Linh từ Mộ! Bạn đã có ${md.pts} điểm sinh tồn – lật bài ngửa để phong ấn kỹ năng Oán Linh và đổ xí ngầu giao đấu?</div><div class="opts"><button data-v="1">Lật bài giao đấu</button><button data-v="0">Bỏ qua</button></div>`,8000))==='1';
-    else yes=true;
-    if(yes){
-      md.up=true;sfx('flip');render();
-      await big('ch','madao','Ma Đao Độc Hành lộ diện!',{botSkin:md.botSkin,noSkin:md.human&&!(ECO.skins&&ECO.skins[md.role])});
-      if(card)card.sealed=true;
-      log(`${md.name} (Ma Đao Độc Hành) lật bài ngửa, phong ấn kỹ năng của Oán Linh và bắt đầu giao đấu xí ngầu!`);
-      const w=await duel(md,{name:'Oán Linh'});
-      if(w===md){
-        addPts(md,1);
-        log(`${md.name} thắng giao đấu xí ngầu trước Oán Linh, nhận +1 điểm sinh tồn!`);
-      }else{
-        log(`${md.name} thua giao đấu xí ngầu trước Oán Linh (không nhận thêm điểm).`);
-      }
-      return;
-    }
-  }
-  const t=await pickP(s,others(s,q=>!q.up),'😡 Tấn công lá ẩn nào?');if(t)await attack(s,t);
- },
- async laoong(s){s.sacrificed=false;s.keep=true;log(`${s.name} được hồi phục, giữ lại lá bài.`);render()},
- async linhvuong(s){const n=G.grave.length;const l=shuffle(others(s));log(`Linh Vương Vô Thủ tấn công ${Math.min(n,l.length)} người!`);for(const t of l.slice(0,n)){await attack(s,t);if(G.roundOver)break}if(s.alive){s.sacrificed=false;s.keep=true}render()},
- async camlinh(s){G.grave.forEach(x=>{if(x.role==='vonghon'||x.role==='oanlinh')x.up=false});render();log('Vong Hồn và Oán Linh trong Mộ được úp lại.');
-   const i=await pickGrave(s,x=>true,'🎶 Xem 1 lá trong Mộ');if(i<0)return;const x=G.grave[i];
-   if(s.human)await askP(s,`<h3>Bí mật – chỉ bạn thấy</h3><div class="opts"><div class="gcard" style="--cw:30cqw;width:30cqw">${cardEl('ch',x.role,true,{noSkin:true})}</div></div><button data-v="ok">ĐÃ XEM</button>`,10000);
-   if(x.role==='ngaoman'){x.up=true;render();log('Ngạo Mạn Tinh Âm bị lật ngửa!')}},
- async tamakiem(s){const t=await pickP(s,others(s,q=>!q.up),'⚔ Tấn công người ẩn nào? (không thể chuyển hướng)');if(t)await attack(s,t,{noRedirect:1})},
- async daxoa(s){if(s.pts===0)addPts(s,1);else if(s.pts===3)addPts(s,-1);log(`${s.name} có ${s.pts} điểm sinh tồn.`)},
- async nganlinh(s){let pool=others(s);const pri=pool.filter(q=>q.up&&['thayphap','phuvuong'].includes(q.role));if(pri.length)pool=pri;const t=await pickP(s,pool,'🛡 Tấn công ai? (không thể phản đòn)');if(t)await attack(s,t,{noCounter:1,noRedirect:1})},
- async ['amti-ve'](s){const t=await pickP(s,others(s),'Âm Ti Vệ Tướng: chọn mục tiêu tấn công');if(t)await attack(Object.assign({},s,{role:'amti-ve'}),t)},
- async amduong(s){const pool=G.pl.filter(q=>q.alive&&q.up).concat(G.grave.filter(x=>x.up).map(x=>({role:x.role,grave:x})));if(!pool.length)return;const names=pool.map((x,i)=>`${i}: ${CHB[x.role].n}`);const r=await modal(`<h3>⚕️ Chọn lá cần phục hồi</h3><div class="opts">${names.map((n,i)=>`<button data-v="${i}">${n}</button>`).join('')}</div>`);const t=pool[+r];if(!t)return;if(t.grave){t.grave.up=false}else t.up=false;if(t.role==='amtithai'&&!t.grave)addPts(t,1);render();log(`${CHB[t.role].n} được phục hồi kỹ năng.`)},
- async hoanghau(s){const x=G.grave.find(q=>q.role==='hoangthuong'&&q.up);if(x){x.up=false;render();log('U Linh Hoàng Thượng được Hoàng Hậu gọi về.')}},
- async hoangthuong(s){const t=await pickP(s,others(s),'U Linh Hoàng Thượng: chọn lá trên sân để lật ngửa');if(!t)return;t.up=true;render();if(t.role==='tatam')await attack({name:'Người chơi đã chết',alive:false},t,{noRedirect:1});},
- async cuongcam(s){const x=G.grave.find(q=>q.role==='vonghon'&&q.up);if(x){x.up=false;render();log('Vong Hồn được Cuồng Cầm Lão Sư phục hồi.')}},
- async thietlang(s,c){await steelPact(s,'thietlang',c)},async thietung(s,c){await steelPact(s,'thietung',c)},async thietnguu(s,c){await steelPact(s,'thietnguu',c)},
- async thienluong(s){if(s.role==='vonghon')addPts(s,1)}
-};
-async function steelPact(s,role,card){
- const opts=G.grave.map((x,i)=>[x,i]).filter(([x])=>x!==card&&!x.up&&!x.sealed);
- let second=null;
- if(opts.length){
-  let idx=-1;
-  if(s.human){
-   const r=await askP(s,`<h3>📜 Ký thêm giao ước?</h3><div>Được ký thêm 1 lần với 1 lá úp khác trong Mộ trước khi tấn công.</div><div class="opts">${opts.map(([x,i])=>`<div class="gcard" data-v="${i}">${cardEl('ch',x.role,false)}</div>`).join('')}</div><div class="opts"><button data-v="no">Không ký thêm</button></div>`,12000);
-   idx=(r===null||r==='no')?-1:+r;
-  }else idx=Math.random()<.7?rnd(opts)[1]:-1;
-  if(idx>=0&&G.grave[idx]){second=G.grave[idx];second.up=true;sfx('flip');render();log(`${s.name} ký thêm giao ước với ${CHB[second.role].n}`);await big('ch',second.role,`${s.name} ký thêm giao ước`,{noSkin:true})}
- }
- const t=await pickP(s,others(s,q=>!q.up),'Chọn mục tiêu ẩn để tấn công');if(!t)return;
- const r2=second&&second.role;
- const o={pierce:r2==='thietlang',reroute:r2==='thietung',noCounter:r2==='thietnguu'};
- if(o.pierce)log('Đòn đánh xuyên giáp – bỏ qua chặn đòn!');
- if(o.reroute)log('Nếu đòn đánh bị chặn sẽ chuyển sang mục tiêu ẩn khác.');
- if(o.noCounter)log('Đòn đánh không thể bị phản công.');
- await attack(s,t,o);
-}
-
-async function vongSwap(s,src){
-  let pool=others(s);
-  let t=await pickP(s,pool,src==='trinhnu'?'👰 Vong Linh Trinh Nữ: cướp nhân vật & hoán đổi điểm với ai?':'👻 Vong Hồn: cướp nhân vật & tráo đổi điểm với ai?');
-  if(!t)return;
-  t=await retarget(s,t,pool);
-  if(!t)return;
-  flash(t,'green');
-  if(t.alive&&t.role==='acba'&&src!=='trinhnu'&&!t.up){
-    let yes=false;
-    if(t.human)yes=(await askP(t,`<h3>${s.name} chọn bạn làm mục tiêu của Vong Hồn!</h3><div>Lật Thôn Linh Ác Bá để +1 điểm và phong ấn Vong Hồn?</div><div class="opts"><button data-v="1">Lật bài</button><button data-v="0">Bỏ qua</button></div>`,8000))==='1';
-    else yes=Math.random()<.65;
-    if(yes){
-      t.up=true;render();
-      await big('ch','acba','Thôn Linh Ác Bá lộ diện',{botSkin:t.botSkin,noSkin:t.human&&!(ECO.skins&&ECO.skins[t.role])});
-      addPts(t,1);log('Vong Hồn bị phong ấn!');return;
-    }
-  }
-  const oldRole=s.role;
-  const oldUp=s.up;
-  const stolenRole=t.role;
-  const stolenUp=t.up;
-  const stolenSkin=t.botSkin;
-
-  if(oldRole){
-    G.grave.push({role:oldRole,up:oldUp,sealed:false});
-  }
-  s.role=stolenRole;
-  s.up=stolenUp;
-  s.botSkin=stolenSkin;
-  s.sacrificed=false;
-  s.keep=true;
-
-  [s.pts,t.pts]=[t.pts,s.pts];
-
-  t.role=null;
-  t.alive=false;
-  t.sacrificed=false;
-
-  log(`${s.name} bỏ ${CHB[oldRole]?.n||'lá bài'} vào Mộ, cướp ${CHB[stolenRole]?.n||'nhân vật'} của ${t.name} và hoán đổi điểm sinh tồn (giữ nguyên linh lực)!`);
-  render();
-  if(alive().length<=2)G.roundOver=true;
-  await gs(900);
-}
-
-/* ============ RÚT QUẺ ============ */
-const QEFF={
- async temenh(p){p.pts=0;p.drew=false;p.again=true;render();log(`${p.name} xóa toàn bộ điểm sinh tồn và được rút thêm 1 lá quẻ còn úp!`)},
- async phuckhi(p){p.again=true;log(`${p.name} giữ nguyên điểm sinh tồn và được bốc thêm 1 lá quẻ còn úp!`)},
- async xichlinh(p){p.up=true;addPts(p,-2);render()},
- async tailoc(p){if(isDan(p.role))G.winners=[p]},
- async dongsinh(p){G.winners=G.pl.filter(q=>q.pts===3)},
- async loisinh(p){G.winners=G.pl.filter(q=>q.pts===5)},
- async kietque(p){p.pts=1;p.drew=false;render()},
- async satsinh(p){G.winners=[p]},
- async truyenvan(p){const c=G.pl.filter(q=>q!==p&&q.pts<5);let n=0;for(const t of shuffle(c).slice(0,2)){if(p.pts>0){addPts(p,-1);addPts(t,1);n++}}log(`${p.name} truyền vận cho ${n} người.`)},
- async tranhmenh(p){for(const q of G.pl){if(q!==p&&q.pts<p.pts&&p.pts>0&&q.pts<5){addPts(p,-1);addPts(q,1);log(`${q.name} cướp 1 điểm của ${p.name}.`)}}},
- async tranghiep(p){p.pts=0;p.drew=false;render()},
- async nghichmenh(p){
-   const z=G.pl.filter(q=>q.pts===0);
-   if(z.length){
-     G.winners=z;
-   }else{
-     log('Không có ai đủ 0 điểm sinh tồn để thắng – ván chơi vẫn tiếp tục!');
+ async vonghon(s){
+   const nm=G.pl.find(q=>q.alive&&q.role==='ngaoman'&&!q.up);
+   if(nm){
+     const yes=!nm.human||((await askP(nm,'<h3>💃 Ngạo Mạn Tinh Âm</h3><div>Lật ngửa để phong ấn kỹ năng Vong Hồn?</div><div class="opts"><button data-v="1">Phong ấn</button><button data-v="0">Bỏ qua</button></div>',8000))==='1');
+     if(yes){
+       nm.up=true;sfx('flip');render();await big('ch','ngaoman','Ngạo Mạn Tinh Âm lộ diện!',{botSkin:nm.botSkin,noSkin:nm.human&&!(ECO.skins&&ECO.skins.ngaoman)});
+       const qm=G.pl.find(q=>q.alive&&q.role==='quymao'&&!q.up);
+       if(qm){
+         const prot=!qm.human||((await askP(qm,'<h3>🎭 Quỷ Mạo Mưu Sĩ</h3><div>Lật ngửa để bảo vệ kỹ năng Vong Hồn?</div><div class="opts"><button data-v="1">Bảo vệ</button><button data-v="0">Bỏ qua</button></div>',8000))==='1');
+         if(prot){qm.up=true;sfx('flip');render();log('Quỷ Mạo Mưu Sĩ bảo vệ thành công kỹ năng Vong Hồn!')}
+         else{log('Kỹ năng Vong Hồn bị Ngạo Mạn Tinh Âm vô hiệu hóa!');return}
+       }else{log('Kỹ năng Vong Hồn bị Ngạo Mạn Tinh Âm vô hiệu hóa!');return}
+     }
    }
- }
+   let t=await pickP(s,others(s),'👻 Chọn người chơi để cướp vai trò & hoán đổi điểm');if(!t)return;
+   t=await retarget(s,t,others(s));if(!t)return;
+   if(t.role==='acba'&&!t.up){
+     t.up=true;sfx('flip');render();await big('ch','acba','Thôn Linh Ác Bá lộ diện!',{botSkin:t.botSkin,noSkin:t.human&&!(ECO.skins&&ECO.skins.acba)});
+     addPts(t,1);log(`${t.name} phong ấn Vong Hồn và nhận +1 điểm!`);return;
+   }
+   const tn=G.pl.find(q=>q.alive&&q.role==='trinhnu'&&!q.up&&q!==s);
+   if(tn){
+     const useTn=!tn.human||((await askP(tn,'<h3>👰 Vong Linh Trinh Nữ</h3><div>Lật ngửa để cướp lá bài và tráo điểm với mục tiêu?</div><div class="opts"><button data-v="1">Kích hoạt</button><button data-v="0">Bỏ qua</button></div>',8000))==='1');
+     if(useTn){
+       tn.up=true;sfx('flip');render();await big('ch','trinhnu','Vong Linh Trinh Nữ lộ diện!',{botSkin:tn.botSkin,noSkin:tn.human&&!(ECO.skins&&ECO.skins.trinhnu)});
+       if(t.role==='acba'){log('Thôn Linh Ác Bá vô hiệu hóa Vong Linh Trinh Nữ!');return}
+       G.grave.push({role:tn.role,up:true,sealed:false});
+       tn.role=t.role;tn.up=t.up;tn.botSkin=t.botSkin;
+       [tn.pts,t.pts]=[t.pts,tn.pts];
+       t.alive=false;t.sacrificed=false;t.role=null;
+       render();log(`${tn.name} cướp vai trò và hoán đổi điểm với ${t.name}!`);return;
+     }
+   }
+   G.grave.push({role:s.role,up:s.up,sealed:false});
+   s.role=t.role;s.up=t.up;s.botSkin=t.botSkin;s.sacrificed=false;
+   [s.pts,t.pts]=[t.pts,s.pts];
+   t.alive=false;t.sacrificed=false;t.role=null;
+   render();log(`${s.name} cướp vai trò của ${t.name} và hoán đổi điểm sinh tồn!`);
+ },
+ async oanlinh(s){
+   const dl=G.pl.find(q=>q.alive&&q.role==='diet'&&!q.up&&q.pts>=4);
+   if(dl){
+     const yes=!dl.human||((await askP(dl,'<h3>☠ Diệt Linh Sát Thủ</h3><div>Lộ diện vô hiệu hóa Oán Linh và nhận +1 điểm?</div><div class="opts"><button data-v="1">Diệt oán linh</button><button data-v="0">Bỏ qua</button></div>',8000))==='1');
+     if(yes){dl.up=true;sfx('flip');render();await big('ch','diet','Diệt Linh Sát Thủ lộ diện!',{botSkin:dl.botSkin,noSkin:dl.human&&!(ECO.skins&&ECO.skins.diet)});addPts(dl,1);log('Oán Linh bị Diệt Linh Sát Thủ vô hiệu hóa!');return}
+   }
+   const md=G.pl.find(q=>q.alive&&q.role==='madao'&&!q.up&&q.pts>=2);
+   if(md){
+     const yes=!md.human||((await askP(md,'<h3>🗡 Ma Đao Độc Hành</h3><div>Lật ngửa giao đấu xí ngầu với Oán Linh?</div><div class="opts"><button data-v="1">Giao đấu</button><button data-v="0">Bỏ qua</button></div>',8000))==='1');
+     if(yes){
+       md.up=true;sfx('flip');render();await big('ch','madao','Ma Đao Độc Hành lộ diện!',{botSkin:md.botSkin,noSkin:md.human&&!(ECO.skins&&ECO.skins.madao)});
+       const w=await duel(md,s);
+       if(w===md){addPts(md,1);log(`${md.name} thắng xí ngầu, phong ấn Oán Linh và nhận +1 điểm!`);return}
+       log(`${s.name} thắng xí ngầu trước Ma Đao!`);
+     }
+   }
+   const t=await pickP(s,others(s,q=>!q.up),'😡 Chọn 1 lá ẩn còn sống để tấn công');
+   if(t)await attack(s,t);
+ },
+ async laoong(s){s.sacrificed=false;s.up=false;render();log(`${s.name} được Linh Thiện Lão Ông xóa trạng thái hiến tế!`)},
+ async linhvuong(s){
+   const cnt=G.grave.length;s.sacrificed=false;s.up=false;render();
+   log(`Linh Vương Vô Thủ tấn công ${cnt} mục tiêu!`);
+   for(let k=0;k<cnt;k++){
+     const pool=others(s);if(!pool.length)break;
+     const t=await pickP(s,pool,`👹 Đòn ${k+1}/${cnt} – chọn mục tiêu`);
+     if(t)await attack(s,t);
+   }
+ },
+ async camlinh(s){
+   G.grave.forEach(x=>{if(x.role==='vonghon'||x.role==='oanlinh'){x.up=false;x.sealed=false}});
+   render();log('Cầm Linh Sư Tỷ hồi phục Vong Hồn và Oán Linh trong Mộ.');
+   const t=await pickP(s,others(s),'🎶 Chọn 1 người chơi để xem lá bài');
+   if(t){await privateView(s,t);if(t.role==='ngaoman'&&!t.up){t.up=true;sfx('flip');render();await big('ch','ngaoman','Ngạo Mạn Tinh Âm bị lật ngửa!',{botSkin:t.botSkin,noSkin:t.human&&!(ECO.skins&&ECO.skins.ngaoman)})}}
+ },
+ async tamakiem(s){const t=await pickP(s,others(s,q=>!q.up),'⚔ Chọn 1 người ẩn để tấn công (không thể chuyển hướng)');if(t)await attack(s,t,{noRedirect:1})},
+ async daxoa(s){
+   if(s.pts===0){addPts(s,1);log(`${s.name} có 0 điểm nên nhận +1 điểm sinh tồn.`)}
+   else if(s.pts===3){addPts(s,-1);log(`${s.name} có 3 điểm nên bị trừ 1 điểm sinh tồn.`)}
+ },
+ async nganlinh(s){
+   const pri=others(s,q=>q.up&&(q.role==='thayphap'||q.role==='phuvuong'));
+   const t=pri.length?await pickP(s,pri,'🛡 Ưu tiên tấn công Thầy Pháp / Phụ Vương'):await pickP(s,others(s),'🛡 Chọn mục tiêu tấn công');
+   if(t)await attack(s,t,{noRedirect:1,pierce:1});
+ },
+ async ['amti-ve'](s){const t=await pickP(s,others(s),'🛡️ Chọn 1 mục tiêu còn sống để tấn công');if(t)await attack(s,t)},
+ async amduong(s){
+   const onField=G.pl.filter(q=>q.alive&&q.up);
+   const inGrave=G.grave.map((x,i)=>[x,i]).filter(([x])=>x.up);
+   if(!onField.length&&!inGrave.length){log('Không có lá ngửa nào để phục hồi.');return}
+   const opts=[...onField.map(q=>`<button data-v="p:${q.id}">${q.name} (${CHB[q.role].n})</button>`),...inGrave.map(([x,i])=>`<button data-v="g:${i}">Mộ: ${CHB[x.role].n}</button>`)];
+   let pickVal=null;
+   if(s.human)pickVal=await askP(s,`<h3>⚕️ Chọn lá ngửa để phục hồi (úp lại)</h3><div class="opts">${opts.join('')}</div>`,15000);
+   if(!pickVal)pickVal=onField.length?'p:'+rnd(onField).id:'g:'+rnd(inGrave)[1];
+   if(pickVal.startsWith('p:')){
+     const t=G.pl[+pickVal.slice(2)];if(t){t.up=false;t.immortalUsed=false;if(t.role==='amtithai')addPts(t,1);log(`${s.name} phục hồi kỹ năng cho ${t.name}.`)}
+   }else{
+     const x=G.grave[+pickVal.slice(2)];if(x){x.up=false;x.sealed=false;log(`${s.name} lật úp phục hồi ${CHB[x.role].n} trong Mộ.`)}
+   }
+   render();
+ },
+ async hoanghau(s){
+   const x=G.grave.find(g=>g.role==='hoangthuong'&&g.up);
+   if(x){x.up=false;x.sealed=false;render();log('U Linh Hoàng Hậu phục hồi U Linh Hoàng Thượng trong Mộ!')}
+ },
+ async hoangthuong(s){
+   const t=await pickP(s,others(s),'🤴 Chọn 1 lá trên sân để lật ngửa');if(!t)return;
+   if(!t.up){t.up=true;sfx('flip');render();await big('ch',t.role,`${t.name} bị Hoàng Thượng lật ngửa!`,{botSkin:t.botSkin,noSkin:t.human&&!(ECO.skins&&ECO.skins.hoangthuong)})}
+   if(t.role==='tatam')await attack(s,t,{noRedirect:1,pierce:1});
+ },
+ async cuongcam(s){
+   const x=G.grave.find(g=>g.role==='vonghon'&&g.up);
+   if(x){x.up=false;x.sealed=false;render();log('Cuồng Cầm Lão Sư phục hồi Vong Hồn trong Mộ!')}
+ },
+ async thietlang(s){return beastCov(s,'thietlang')},
+ async thietung(s){return beastCov(s,'thietung')},
+ async thietnguu(s){return beastCov(s,'thietnguu')}
 };
-function hideQue(k){
-  G.que[k].up=false;
-  const idx=G.que.map((q,i)=>i).filter(i=>!G.que[i].up),ids=shuffle(idx.map(i=>G.que[i].id));
-  idx.forEach((i,j)=>G.que[i].id=ids[j]);
-}
+
+/* ============ RÚT QUẺ ĐỔI VẬN & KẾT THÚC ============ */
 async function queSession(drawers){
-  drawers=drawers.slice().sort((a,b)=>b.linh-a.linh);
-  log('Thứ tự rút quẻ: '+drawers.map(p=>`${p.name}(${p.linh})`).join(' → '));
-  await bigHtml(`<div class="bl">Thứ tự rút quẻ (linh lực cao → thấp)</div>${drawers.map(p=>`<div class="bn">🔥 ${p.linh} – ${p.name}</div>`).join('')}`,2600);
   for(const p of drawers){
-    if(p.pts<5){log(`${p.name} không còn đủ 5 điểm nên mất quyền rút quẻ.`);continue}
-    let again=true;
-    while(again){
-      again=false;p.again=false;
-      const avail=G.que.map((q,i)=>i).filter(i=>!G.que[i].up);
-      if(!avail.length){log('Không còn lá quẻ úp nào để rút.');return}
-      startTimer(10);$('#phname').textContent=`RÚT QUẺ: ${p.name}`;render();
-      let k;
-      if(p.human){
-        const r=await askP(p,`<h3>🔮 RÚT QUẺ ĐỔI VẬN – chọn 1 trong ${avail.length} lá còn úp</h3><div class="opts">${G.que.map((q,i)=>q.up?`<div class="gcard used">${cardEl('que',q.id,true)}<div class="small">Đã rút</div></div>`:`<div class="gcard" data-v="${i}">${cardEl('que',q.id,false)}</div>`).join('')}</div><div class="small">10 giây – hết giờ sẽ rút ngẫu nhiên.</div>`,10000);
-        k=(r===null||!avail.includes(+r))?rnd(avail):+r;
-      }else{await gs(1500);k=rnd(avail)}
-      const id=G.que[k].id;
-      G.que[k].up=true;
-      sfx('flip');p.drew=true;render();
-      await big('que',id,`${p.name} rút quẻ ${QB[id].n}`);
-      await QEFF[id](p);log(`${p.name} rút quẻ ${QB[id].n}.`);render();await gs(500);
-      if(id==='loisinh'){hideQue(k);log('Quẻ Lợi Sinh đã úp lại, có thể được rút lại.');render();await gs(500)}
-      if(G.winners&&G.winners.length)return;
-      G.winners=null;
-      if(p.again)again=true;
-    }
+    if(G.winners&&G.winners.length)break;
+    const avail=G.que.map((q,i)=>[q,i]).filter(([q])=>!q.up);
+    if(!avail.length)break;
+    p.drew=true;startTimer(10);
+    let idx;
+    if(p.human){
+      const r=await askP(p,`<h3>☯ ${p.name} RÚT QUẺ ĐỔI VẬN</h3><div class="opts">${avail.map(([q,i])=>`<div class="gcard" data-v="${i}">${cardEl('que',q.id,false)}</div>`).join('')}</div>`,10000);
+      idx=r===null?rnd(avail)[1]:+r;
+    }else{await gs(1200);idx=rnd(avail)[1]}
+    await resolveQue(p,idx,new Set([idx]));
   }
 }
+async function resolveQue(p,idx,seen){
+  const q=G.que[idx];if(!q)return;
+  q.up=true;sfx('flip');render();
+  log(`${p.name} rút được quẻ ${QB[q.id].n}!`);
+  await big('que',q.id,`${p.name} rút quẻ ${QB[q.id].n}`);
+  const extraDraw=async()=>{
+    const rem=G.que.map((x,i)=>[x,i]).filter(([x,i])=>!x.up&&!seen.has(i));
+    if(!rem.length)return;
+    let ni;
+    if(p.human){
+      const r=await askP(p,`<h3>☯ Rút thêm 1 quẻ còn úp</h3><div class="opts">${rem.map(([x,i])=>`<div class="gcard" data-v="${i}">${cardEl('que',x.id,false)}</div>`).join('')}</div>`,10000);
+      ni=r===null?rnd(rem)[1]:+r;
+    }else{await gs(900);ni=rnd(rem)[1]}
+    seen.add(ni);
+    await resolveQue(p,ni,seen);
+  };
+  switch(q.id){
+    case'temenh':p.pts=0;render();await extraDraw();break;
+    case'phuckhi':await extraDraw();break;
+    case'xichlinh':p.up=true;addPts(p,-2);break;
+    case'tailoc':if(isDan(p.role))G.winners=[p];break;
+    case'dongsinh':{const w=G.pl.filter(x=>x.pts===3);if(w.length)G.winners=w;break}
+    case'loisinh':{
+      const w=G.pl.filter(x=>x.pts===5);
+      q.up=false;
+      const hiddenIdx=G.que.map((x,i)=>!x.up?i:-1).filter(i=>i>=0);
+      const shuffled=shuffle(hiddenIdx.map(i=>G.que[i]));
+      hiddenIdx.forEach((pos,k)=>{G.que[pos]=shuffled[k]});
+      render();
+      if(w.length)G.winners=w;
+      break;
+    }
+    case'kietque':p.pts=1;render();break;
+    case'satsinh':G.winners=[p];break;
+    case'truyenvan':{
+      const cand=G.pl.filter(x=>x!==p&&x.pts<5);
+      const picks=shuffle(cand).slice(0,2);
+      picks.forEach(x=>addPts(x,1));
+      log(`${p.name} truyền vận cho ${picks.map(x=>x.name).join(', ')||'không ai'}.`);
+      break;
+    }
+    case'tranhmenh':{
+      const lower=G.pl.filter(x=>x!==p&&x.pts<p.pts);
+      for(const x of lower){if(p.pts<=0)break;addPts(p,-1);addPts(x,1)}
+      break;
+    }
+    case'tranghiep':p.pts=0;render();break;
+    case'nghichmenh':{const w=G.pl.filter(x=>x.pts===0);if(w.length)G.winners=w;break}
+  }
+}
+
 function endGame(){
-  G.winners=G.winners||[];G.over=true;consumeCards();
-  try{publish()}catch(e){}
-  showEnd(G.winners.map(p=>p.id));
-  G.dead=true;stopBgm();
-}
-function playAgain(){
-  const n=G.n,d=G.onlyDan,nm=G.pl[0].name,m=G.mode,c=G.roomCode,dk=(G.deck8||DECK8).slice(0,8);
-  if(m==='online'&&c)hostStart(c,n,d,nm);else startGame(nm,n,d,{mode:m,code:c,deck8:dk});
-}
-function leave(){
-  if(G){
-    if(G.roomCode&&window.FB){if(G.host)window.FB.endRoom(G.roomCode);window.FB.leaveRoom(G.roomCode)}
-    G.dead=true;
-  }
-  closeModal(null);closeSheet(null);clearInterval(timerI);timerI=null;stopBgm();
-  $('#end').classList.remove('on');$('#big').classList.remove('on');$('#exitbar').classList.remove('on');
-  clearTimeout(PUBT);PUBT=null;
-  onlineRoom=null;lastStart=null;RD=null;
-  $('#roomBox').style.display='none';$('#onTop').style.display='flex';
-  G=null;go('scrMenu')
-}
-
-/* ============ VẼ SÂN CHƠI ============ */
-const FLAME='<svg viewBox="0 0 40 50"><path d="M20 2C22 14 36 20 34 34C33 44 26 48 20 48C12 48 6 43 6 34C6 26 12 22 14 14C16 18 18 20 20 2Z" fill="#2fe05a" stroke="#0a7a22" stroke-width="2"/><path d="M20 22C21 28 27 31 26 38C25 43 22 45 20 45C16 45 13 42 14 38C15 34 19 32 20 22Z" fill="#aaffbd"/></svg>';
-function render(){
-  if(!G||G.dead&&!G.pl)return;
-  const A=$('#arena');const n=G.n;const h=G.pl[ME];
-  G.pl.forEach(p=>{if(p.pts<5)p.drew=false});
-  let html=`<div id="grave" data-act="grave"><div class="gc"></div><div class="gc"></div><div class="gc"></div><b>MỘ</b><i>${G.grave.length}</i></div>`;
-  html+=`<div id="queRow">${(G.que||[]).map((q,i)=>`<div class="qslot ${q.up?'open':''}" data-act="que" data-i="${i}">${cardEl('que',q.id,q.up)}</div>`).join('')}</div>`;
-  G.pl.forEach((p,i)=>{
-    const ang=(90+(i-ME)*360/n)*Math.PI/180;
-    const x=50+37*Math.cos(ang),y=46+38*Math.sin(ang);
-    const cw=p.id===ME?'15cqw':(n>=7?'10.5cqw':'12cqw');
-    const showUp=p.up&&p.role;const soc=(G.soc&&G.soc[i])||{};const isSpk=!!soc.speaking;
-    let vdot='';
-    if(G.vt&&p.alive){
-      const c=voteCount(i),can=G.vt.on&&h&&h.alive&&!h.skipVote&&p!==h&&!immune(p)&&!p.sacrificed&&!G.forced,mine=(G.vt.votes[ME]||[]).includes(i);
-      if(can||c)vdot=`<div class="vdot ${can?'act':''} ${mine?'mine':''} ${c?'':'zero'}" data-act="${can?'vote':'vc'}" data-i="${i}">${c}</div>`;
-    }
-    const role=!p.alive?'☠ đã chết':p.id===ME?(CHB[p.role]?CHB[p.role].n:'?'):(p.up&&CHB[p.role]?CHB[p.role].n:'???');
-    const cOpt={botSkin:p.botSkin,noSkin:p.human&&!(ECO.skins&&ECO.skins[p.role])};
-    html+=`<div class="seat ${p.alive?'':'dead'} ${isSpk?'speaking':''}" style="left:${x}%;top:${y}%;--cw:${cw}">
-      ${soc.emo&&soc.until>Date.now()?`<div class="emo">${soc.emo}</div>`:''}
-      <div class="cwrap ${p.sacrificed?'rot':''}" data-act="card" data-i="${i}">
-        ${p.alive?`<div class="flame">${FLAME}<b>${p.linh}</b></div>${cardEl('ch',p.role,showUp,cOpt)}${p.sacrificed?'<div class="sac">HIẾN TẾ</div>':''}${p.flash?`<div class="dot ${p.flash}"></div>`:''}${vdot}`:`<div class="card back" style="opacity:.3">☠</div>`}
-      </div>
-      ${p.alive?`<div class="rolechip" data-act="role" data-i="${i}">${p.id===ME?'👁 ':''}${role}</div>`:''}
-      ${p.id===ME&&p.alive?`<button class="sk ${canUseUI()?'glow':''}" data-act="skill">⚡ Kỹ năng</button>`:''}
-      <div class="pname">${isSpk?'🔊 ':soc.mic?'🎙 ':''}${p.name}${p.id===ME?' (bạn)':''}</div>
-      ${isSpk?'<div class="voice-badge">Đang nói</div>':''}
-      <div class="pts">(${p.pts}/5)</div>
-    </div>`;
-  });
-  A.innerHTML=html;pubSoon();
-}
-$('#arena').addEventListener('click',e=>{
-  if(!G||!G.pl)return;const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act,i=+b.dataset.i;
-  if(act==='skill'||act==='vote'||act==='vc')return;
-  if(act==='grave'){graveView();return}
-  if(act==='que'){const q=G.que&&G.que[i];if(q)showZoom('que',q.id,q.up,q.up?'Lá quẻ đã rút – nằm ngửa đến hết trận.':'Lá quẻ chưa được rút.',false);return}
-  const p=G.pl[i];if(!p||!p.alive)return;
-  if(act==='card'||act==='role'){
-    const cOpt={botSkin:p.botSkin,noSkin:p.human&&!(ECO.skins&&ECO.skins[p.role])};
-    if(p.up&&p.role)showZoom('ch',p.role,true,`${p.name} – đã lộ diện`,false,cOpt);
-    else if(p.id===ME)showZoom('ch',p.role,true,'Chỉ bạn nhìn thấy lá này.',false,cOpt);
-    else showZoom('ch',null,false,`${p.name} – lá bài ẩn.`);
-  }
-});
-$('#arena').addEventListener('pointerdown',e=>{
-  if(!G||!G.pl)return;
-  const vb=e.target.closest('[data-act="vote"]');
-  if(vb){e.preventDefault();humanToggleVote(+vb.dataset.i);return}
-  if(!e.target.closest('[data-act="skill"]'))return;
-  const h=G.pl[ME];
-  if(!canUseUI()){toast(h&&h.up?'Lá đã ngửa – cần được úp lại mới dùng tiếp':'Chưa thể dùng kỹ năng lúc này');return}
-  if(G.mirror){sendCmd({t:'skill'});return}
-  if(G.busy)toast('Đang chờ hiệu ứng trước xong...');
-  exclusive(()=>runSkill(h));
-});
-async function graveView(){
-  if(!G)return;
-  const ups=G.grave.filter(x=>x.up);
-  let html=`<h3>⚰ MỘ (${G.grave.length} lá)</h3><div class="small">Lá đã lật ngửa: ${ups.length}</div><div class="opts">${G.grave.map(x=>`<div class="gcard" data-v="x">${cardEl('ch',x.role,x.up,{noSkin:true})}</div>`).join('')}</div><div class="opts"><button data-v="close">Đóng</button></div>`;
-  await modal(html);
-}
-$('#skipBtn').onclick=()=>{if(G)G.skip=true};
-$('#exitBtn').onclick=()=>$('#exitbar').classList.add('on');
-$('#exNo').onclick=()=>$('#exitbar').classList.remove('on');
-$('#exYes').onclick=()=>leave();
-document.addEventListener('click',e=>{const gc=e.target.closest('#modal .gcard');if(gc&&gc.dataset.v==='x'){const idx=[...gc.parentNode.children].indexOf(gc);const x=G&&G.grave[idx];if(x&&x.up){closeModal('x');showZoom('ch',x.role,true,'Lá trong Mộ',false,{noSkin:true})}}});
-
-/* ============ THẺ ĐÃ MUA TRONG TRẬN ============ */
-const vals=o=>o?(Array.isArray(o)?o:Object.values(o)):[];
-const inPlay=r=>G.pl.some(q=>q.role===r)||G.grave.some(x=>x.role===r)||(G.cardsUsed||[]).some(u=>u.role===r);
-function myInv(p){return (p.id===ME&&!G.mirror)?ownedList():vals(G.inv&&p.uid&&G.inv[p.uid])}
-function cardNote(p,text){
-  if(p.id===ME&&!G.mirror){toast(text);return}
-  p.note={id:Math.random().toString(36).slice(2),text};pubSoon();
-}
-function cardUsed(p,role){(G.cardsUsed||(G.cardsUsed=[])).push({uid:p.uid||null,seat:p.id,role})}
-function fieldSwap(p,role){
-  const c=CHB[role];
-  if(!c)return 'Thẻ không hợp lệ.';
-  if(COV[role])return 'Thẻ này dùng khi ký giao ước ở Giai đoạn 4.';
-  if(!p.alive||p.sacrificed)return 'Bạn không thể dùng thẻ lúc này.';
-  if(!isDan(p.role)||p.up)return 'Chỉ đổi được khi lá của bạn đang là Dân úp.';
-  if(!myInv(p).includes(role))return 'Bạn không sở hữu thẻ này.';
-  if(G.phase<1)return 'Chờ bắt đầu giai đoạn.';
-  if(c.ph>0&&G.phase>c.ph)return 'Đã quá giai đoạn dùng kỹ năng của nhân vật này.';
-  if(inPlay(role))return `${c.n} đã xuất hiện trong ván – không thể dùng thẻ này.`;
-  p.role=role;p.up=false;cardUsed(p,role);
-  cardNote(p,`🎴 Lá Dân của bạn đã đổi thành ${c.n}!`);
-  render();return true;
-}
-function consumeCards(){
-  if(!G||G.mirror)return;
-  const used=G.cardsUsed||[];if(!used.length)return;G.cardsUsed=[];
-  const remote={};
-  used.forEach(u=>{
-    if(u.seat===ME)ecoConsume([u.role]);
-    else if(u.uid)(remote[u.uid]=remote[u.uid]||[]).push(u.role);
-  });
-  for(const uid in remote)if(window.FB&&G.roomCode)window.FB.rt(G.roomCode,'consume/'+uid,{id:Math.random().toString(36).slice(2),roles:remote[uid]});
-  if(used.some(u=>u.seat===ME))toast('🎴 Thẻ đã dùng – tiêu hao sau ván');
-}
-function writeInv(){if(window.FB&&G&&G.roomCode&&G.mirror)window.FB.rt(G.roomCode,'inv/'+FBU(),ownedList())}
-$('#cardBtn').onclick=async()=>{
-  if(!G||!G.pl||G.dead)return;
-  const h=G.pl[ME];if(!h||!h.alive){toast('Bạn đã rời cuộc chơi');return}
-  const inv=ownedList();
-  if(!inv.length){toast('Bạn chưa có thẻ nào – nhận Gacha hoặc quay skin');return}
-  const r=await modal(`<h3>🎴 THẺ CỦA BẠN (${inventoryCount()}/${MAX_TOTAL_CARDS})</h3><div class="small">Thẻ có kỹ năng khi còn sống: chạm để đổi ngay lá Dân của bạn. Thẻ giao ước: tự hỏi bạn khi bạn bị hiến tế ở Giai đoạn 4. (Mọi thẻ đều tiêu hao 1 lá sau khi dùng)</div><div class="opts">${inv.map(x=>`<div class="gcard" data-v="${x}"><div class="cnt-badge">×${countOf(x)}</div>${cardEl('ch',x,true)}</div>`).join('')}</div><div class="opts"><button data-v="x">Đóng</button></div>`);
-  if(!r||r==='x')return;
-  if(COV[r]){toast('Thẻ giao ước: sẽ được hỏi khi bạn ký giao ước ở Giai đoạn 4');return}
-  if(G.mirror){sendCmd({t:'card',role:r});return}
-  const res=fieldSwap(h,r);if(res!==true)toast(res);
-};
-
-/* ============ MIC TRỰC TUYẾN (WEBRTC) & NHẠC NỀN ============ */
-const EMOS=['👍','😂','😡','😭','🤔','👏','😱','🙏'];
-let MIC=false, localStream=null, vadTimer=null, lastSpeaking=false;
-const peers=new Map();
-const remoteAudios=new Map();
-const RTC_CFG={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]};
-
-$('#emoBar').innerHTML=EMOS.map(e=>`<button data-e="${e}">${e}</button>`).join('');
-syncBgmBtn();
-$('#bgmBtn').onclick=()=>setBgmMuted(!BGM_MUTED);
-
-function stopVoiceChat(){
-  MIC=false;
-  lastSpeaking=false;
-  clearInterval(vadTimer);vadTimer=null;
-  if(localStream){
-    try{localStream.getTracks().forEach(t=>t.stop())}catch(e){}
-    localStream=null;
-  }
-  peers.forEach((pc,uid)=>{
-    try{pc.close()}catch(e){}
-    const au=remoteAudios.get(uid);
-    if(au){try{au.srcObject=null;au.remove()}catch(e){}}
-  });
-  peers.clear();
-  remoteAudios.clear();
-  if(window.FB&&G&&G.roomCode){
-    window.FB.clearSignal(G.roomCode);
-    window.FB.rt(G.roomCode,'soc/'+FBU(),{mic:false,speaking:false,n:Date.now()+Math.random()});
-  }
-}
-
-function resetSocialUI(){
-  stopVoiceChat();
-  const b=$('#micBtn');
-  if(b){b.classList.add('off');b.classList.remove('live');b.textContent='🎤'}
-  syncBgmBtn();
-  $('#emoBar').classList.remove('on');
-}
-
-function applySoc(seat,v){
-  if(!G||!G.pl)return;
-  const s=(G.soc||(G.soc={}))[seat]||(G.soc[seat]={});
-  if('mic' in v)s.mic=!!v.mic;
-  if('speaking' in v)s.speaking=!!v.speaking;
-  if(v.emo){s.emo=v.emo;s.until=Date.now()+2800;setTimeout(()=>{if(G)render()},2900)}
-  render();
-}
-
-function sendSoc(o){
-  applySoc(ME,o);
-  if(window.FB&&G&&G.roomCode){
-    const s=(G.soc&&G.soc[ME])||{};
-    window.FB.rt(G.roomCode,'soc/'+FBU(),Object.assign({mic:!!MIC,speaking:!!s.speaking,n:Date.now()+Math.random()},o.emo?{emo:o.emo}:{}));
-  }
-}
-
-function ensurePeer(remoteUid,isInitiator){
-  if(!remoteUid||remoteUid===FBU()||!G||!G.roomCode||!window.FB)return null;
-  if(peers.has(remoteUid))return peers.get(remoteUid);
-  const pc=new RTCPeerConnection(RTC_CFG);
-  peers.set(remoteUid,pc);
-  if(localStream){
-    localStream.getTracks().forEach(tr=>{
-      try{pc.addTrack(tr,localStream)}catch(e){}
-    });
-  }
-  pc.onicecandidate=ev=>{
-    if(ev.candidate&&G&&G.roomCode){
-      window.FB.sendSignal(G.roomCode,remoteUid,{type:'ice',candidate:ev.candidate.toJSON()});
-    }
-  };
-  pc.ontrack=ev=>{
-    const stream=ev.streams&&ev.streams[0];
-    if(!stream)return;
-    let au=remoteAudios.get(remoteUid);
-    if(!au){
-      au=document.createElement('audio');
-      au.autoplay=true;
-      au.playsInline=true;
-      au.style.display='none';
-      document.body.appendChild(au);
-      remoteAudios.set(remoteUid,au);
-    }
-    au.srcObject=stream;
-    au.play().catch(()=>{});
-  };
-  pc.onconnectionstatechange=()=>{
-    if(pc.connectionState==='failed'||pc.connectionState==='closed'){
-      try{pc.close()}catch(e){}
-      peers.delete(remoteUid);
-    }
-  };
-  if(isInitiator){
-    pc.createOffer().then(off=>pc.setLocalDescription(off).then(()=>{
-      if(G&&G.roomCode)window.FB.sendSignal(G.roomCode,remoteUid,{type:'offer',sdp:pc.localDescription});
-    })).catch(()=>{});
-  }
-  return pc;
-}
-
-async function handleRtcSignal(msg){
-  if(!G||!G.roomCode||!window.FB||!msg||!msg.from||msg.from===FBU())return;
-  const fromUid=msg.from;
-  if(msg.type==='offer'){
-    const pc=ensurePeer(fromUid,false);
-    if(!pc)return;
-    try{
-      await pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
-      const ans=await pc.createAnswer();
-      await pc.setLocalDescription(ans);
-      window.FB.sendSignal(G.roomCode,fromUid,{type:'answer',sdp:pc.localDescription});
-    }catch(e){}
-  }else if(msg.type==='answer'){
-    const pc=peers.get(fromUid);
-    if(!pc)return;
-    try{await pc.setRemoteDescription(new RTCSessionDescription(msg.sdp))}catch(e){}
-  }else if(msg.type==='ice'&&msg.candidate){
-    const pc=peers.get(fromUid)||ensurePeer(fromUid,false);
-    if(!pc)return;
-    try{await pc.addIceCandidate(new RTCIceCandidate(msg.candidate))}catch(e){}
-  }
-}
-
-function connectPeersForVoice(){
-  if(!G||!G.pl||!G.roomCode||!window.FB)return;
-  const me=FBU();
-  G.pl.forEach(p=>{
-    if(p.human&&p.uid&&p.uid!==me){
-      const shouldInitiate=me<p.uid;
-      const pc=ensurePeer(p.uid,shouldInitiate);
-      if(pc&&localStream){
-        const senders=pc.getSenders();
-        localStream.getTracks().forEach(tr=>{
-          if(!senders.some(s=>s.track&&s.track.kind===tr.kind)){
-            try{pc.addTrack(tr,localStream)}catch(e){}
-          }
-        });
-      }
-    }
-  });
-}
-
-function startVadMonitor(){
-  clearInterval(vadTimer);vadTimer=null;
-  if(!localStream)return;
-  try{
-    const AudioCtx=window.AudioContext||window.webkitAudioContext;
-    if(!AudioCtx)return;
-    const ctx=new AudioCtx();
-    const src=ctx.createMediaStreamSource(localStream);
-    const analyser=ctx.createAnalyser();
-    analyser.fftSize=256;
-    src.connect(analyser);
-    const data=new Uint8Array(analyser.frequencyBinCount);
-    vadTimer=setInterval(()=>{
-      if(!MIC||!localStream||!G||G.dead){
-        clearInterval(vadTimer);vadTimer=null;
-        try{ctx.close()}catch(e){}
-        return;
-      }
-      analyser.getByteFrequencyData(data);
-      let sum=0;
-      for(let i=0;i<data.length;i++)sum+=data[i];
-      const avg=sum/data.length;
-      const spk=avg>14;
-      if(spk!==lastSpeaking){
-        lastSpeaking=spk;
-        applySoc(ME,{speaking:spk});
-        if(window.FB&&G.roomCode){
-          window.FB.rt(G.roomCode,'soc/'+FBU(),{mic:true,speaking:spk,n:Date.now()+Math.random()});
-        }
-      }
-    },180);
-  }catch(e){}
-}
-
-async function enableMic(){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    toast('Trình duyệt không hỗ trợ truy cập micro');
-    return false;
-  }
-  try{
-    localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
-    MIC=true;
-    const b=$('#micBtn');
-    b.classList.remove('off');b.classList.add('live');b.textContent='🎙';
-    if(G&&G.roomCode&&window.FB){
-      connectPeersForVoice();
-      startVadMonitor();
-      toast('🎙 Đã bật mic – bạn có thể nói chuyện trực tiếp với người chơi online trong phòng');
-    }else{
-      startVadMonitor();
-      toast('🎙 Đã bật mic (chế độ Solo – chỉ hiển thị trạng thái mic của bạn)');
-    }
-    sendSoc({mic:true,speaking:false});
-    return true;
-  }catch(err){
-    toast('Không bật được mic: hãy cấp quyền Microphone cho trình duyệt');
-    return false;
-  }
-}
-
-function disableMic(){
-  MIC=false;
-  lastSpeaking=false;
-  clearInterval(vadTimer);vadTimer=null;
-  if(localStream){
-    try{localStream.getTracks().forEach(t=>t.stop())}catch(e){}
-    localStream=null;
-  }
-  peers.forEach(pc=>{
-    pc.getSenders().forEach(s=>{
-      if(s.track&&s.track.kind==='audio'){
-        try{pc.removeTrack(s)}catch(e){}
-      }
-    });
-  });
-  const b=$('#micBtn');
-  b.classList.add('off');b.classList.remove('live');b.textContent='🎤';
-  applySoc(ME,{mic:false,speaking:false});
-  if(window.FB&&G&&G.roomCode){
-    window.FB.rt(G.roomCode,'soc/'+FBU(),{mic:false,speaking:false,n:Date.now()+Math.random()});
-  }
-  toast('Đã tắt mic');
-}
-
-function listenSoc(g){
-  const seen={},base={};let first=true;
-  const handle=map=>{
-    if(G!==g)return;
-    for(const uid in (map||{})){
-      const v=map[uid];if(!v||uid===FBU())continue;
-      const p=g.pl.find(q=>q.uid===uid);if(!p)continue;
-      if(MIC&&p.human)ensurePeer(uid,FBU()<uid);
-      if(seen[uid]===v.n)continue;seen[uid]=v.n;
-      applySoc(p.id,base[uid]===v.n?{mic:v.mic,speaking:!!v.speaking}:{mic:v.mic,speaking:!!v.speaking,emo:v.emo});
-    }
-  };
-  g.reSoc=()=>handle(g.socMap);
-  window.FB.listenRt(g.roomCode,'soc',map=>{
-    g.socMap=map;
-    if(first){first=false;for(const uid in (map||{}))if(map[uid])base[uid]=map[uid].n}
-    handle(map);
-  });
-  window.FB.listenSignal(g.roomCode,msg=>{
-    if(G===g)handleRtcSignal(msg);
-  });
-}
-
-$('#micBtn').onclick=async()=>{
-  if(!MIC)await enableMic();
-  else disableMic();
-};
-$('#emoBtn').onclick=()=>$('#emoBar').classList.toggle('on');
-$('#emoBar').onclick=e=>{const b=e.target.closest('[data-e]');if(!b)return;$('#emoBar').classList.remove('on');sendSoc({emo:b.dataset.e})};
-
-/* ============ ONLINE: CHỦ PHÒNG & MÁY KHÁCH ============ */
-const FBU=()=>window.FB&&window.FB.uid;
-const stripImgs=h=>h.replace(/<img src="[^"]*">/g,'').replace(/ style="background-image:url\([^)]*\)"/g,'');
-function hydrate(root){root.querySelectorAll('.card[data-k]').forEach(c=>{c.outerHTML=cardEl(c.dataset.k,c.dataset.id,c.dataset.up==='1')})}
-const isOnlineHost=()=>!!(G&&G.host&&G.roomCode&&window.FB);
-function bcast(ev){if(!isOnlineHost())return;window.FB.rt(G.roomCode,'ev',Object.assign({n:Date.now()+Math.random()},ev))}
-const sendCmd=o=>{if(window.FB&&G&&G.roomCode)window.FB.sendCmd(G.roomCode,Object.assign({uid:FBU()},o))};
-const canUseUI=()=>G.mirror?!!G.can:canUse(G.pl[ME],G.phase);
-function teardownRt(){stopVoiceChat();if(window.FB)window.FB.stopRt();clearTimeout(PUBT);PUBT=null;PUBC={};for(const k in PEND)delete PEND[k]}
-
-const PEND={};
-async function askP(p,html,timeout){
-  if(!p||!p.human)return null;
-  if(p.id===ME)return modalG(html,timeout);
-  if(!isOnlineHost()||!p.uid)return null;
-  const g=G,id=Math.random().toString(36).slice(2),ms=(timeout||20000)+1500;
-  window.FB.rt(g.roomCode,'prompts/'+p.uid,{id,html:stripImgs(html),timeout:timeout||0});
-  const ans=await new Promise(res=>{
-    PEND[id]=res;const t0=Date.now();
-    const iv=setInterval(()=>{
-      if(!PEND[id]){clearInterval(iv);return}
-      if(Date.now()-t0>ms||!p.human||G!==g||g.dead){clearInterval(iv);delete PEND[id];res(null)}
-    },400);
-  });
-  if(G===g)window.FB.rt(g.roomCode,'prompts/'+p.uid,null);
-  chk(g);return ans;
-}
-
-/* --- chủ phòng --- */
-let PUBT=null,PUBC={};
-function setupHost(){
-  const code=G.roomCode,g=G;PUBC={};
-  window.FB.listenRt(code,'ans',v=>{
-    for(const u in (v||{})){const a=v[u];if(a&&PEND[a.id]){const f=PEND[a.id];delete PEND[a.id];f(a.v===undefined?null:a.v)}}
-  });
-  window.FB.listenRt(code,'inv',v=>{if(G===g)g.inv=v||{}});
-  listenSoc(g);
-  window.FB.onCmd(code,c=>{
-    if(!G||G!==g||g.dead||!c||!c.uid)return;
-    const p=g.pl.find(q=>q.uid===c.uid&&q.human);if(!p)return;
-    if(c.t==='vote')humanToggleVote(+c.tid,p.id);
-    else if(c.t==='skill'&&canUse(p,g.phase))exclusive(()=>runSkill(p));
-    else if(c.t==='card'){const r=fieldSwap(p,c.role);if(r!==true)cardNote(p,r)}
-  });
-  pubSoon();
-}
-function pubSoon(){if(!isOnlineHost()||PUBT)return;PUBT=setTimeout(()=>{PUBT=null;publish()},150)}
-function put(path,val){const j=JSON.stringify(val);if(PUBC[path]===j)return;PUBC[path]=j;window.FB.rt(G.roomCode,path,val)}
-function publish(){
-  if(!G||!G.host||!G.roomCode||!window.FB)return;
-  const g=G;
-  const snap=JSON.parse(JSON.stringify({
-    n:g.n,phase:g.phase,rem:Math.max(0,(g.pEnd||0)-Date.now()),phtxt:$('#phname').textContent||'',
-    tick:g.log[g.log.length-1]||'',deck8:g.deck8||[],
-    pl:g.pl.map(p=>({id:p.id,uid:p.uid||'',name:p.name,human:!!p.human,pts:p.pts,alive:!!p.alive,up:!!(p.up&&p.role),sac:!!p.sacrificed,linh:p.linh,flash:p.flash||'',skip:!!p.skipVote,botSkin:p.botSkin||0,role:(p.up&&p.role)?p.role:''})),
-    grave:g.grave.map(x=>({up:!!x.up,role:x.up?x.role:''})),roster:rosterOf(g),
-    que:(g.que||[]).map(q=>({up:!!q.up,id:q.up?q.id:''})),
-    vt:g.vt?{on:!!g.vt.on,votes:g.vt.votes||{},feed:g.vt.feed||[]}:null,
-    forced:g.forced?g.forced.id:-1,dbl:!!g.double,over:!!g.over,win:g.winners?g.winners.map(p=>p.id):[]
-  }));
-  window.FB.rt(g.roomCode,'snap',snap);
-  g.pl.forEach(p=>{if(p.human&&p.id!==ME&&p.uid)put('priv/'+p.uid,{seat:p.id,note:p.note||null,role:p.role||'',can:!!(p.alive&&canUse(p,g.phase)),alive:!!p.alive})});
-}
-function onRoomUpdate(d){
-  if(!G||!G.host||G.dead||!('players' in d))return;
-  const pl=d.players||{};
-  G.pl.forEach(p=>{
-    if(p.human&&p.id!==ME&&p.uid&&!pl[p.uid]){p.human=false;log(`${p.name} mất kết nối – máy thay thế.`);render()}
-  });
-}
-
-/* --- máy khách --- */
-function startClient(code,seat,n,onlyDan,deck8){
-  ac();teardownRt();ME=seat;
-  G={mirror:true,gen:Date.now(),dead:false,n,onlyDan,deck8:(deck8||DECK8).slice(0,8),mode:'online',roomCode:code,host:false,log:[],phase:0,round:0,pl:[],grave:[],vt:null,forced:null,double:false,can:false,myRole:null,evSeen:false,ended:false,soc:{}};
-  resetSocialUI();
-  closeModal(null);closeSheet(null);
-  go('scrGame');$('#end').classList.remove('on');$('#big').classList.remove('on');$('#vfeed').innerHTML='';$('#ticker').textContent='';
-  $('#skipBtn').style.display='none';
-  stopBgm();startBgm();
-  const g=G,me=FBU();
-  window.FB.listenRt(code,'snap',s=>{if(G===g&&s)applySnap(s)});
-  listenSoc(g);writeInv();
-  window.FB.listenRt(code,'consume/'+me,v=>{if(G!==g||!v||v.id===g.lastConsume)return;g.lastConsume=v.id;ecoConsume(vals(v.roles));writeInv();toast('🎴 Thẻ đã dùng – tiêu hao sau ván')});
-  window.FB.listenRt(code,'priv/'+me,v=>{
-    if(G!==g||!v)return;
-    if(v.seat!==undefined&&+v.seat!==ME)ME=+v.seat;
-    g.myRole=v.role||null;g.can=!!v.can;
-    if(v.note&&v.note.id!==g.lastNote){g.lastNote=v.note.id;toast(v.note.text)}
-    const mp=g.pl[ME];if(mp&&mp.alive&&!mp.up)mp.role=g.myRole;
-    render();
-  });
-  window.FB.listenRt(code,'prompts/'+me,v=>{if(G!==g||!v||v.id===g.lastPrompt)return;g.lastPrompt=v.id;clientPrompt(v)});
-  window.FB.listenRt(code,'ev',v=>{
-    if(G!==g)return;
-    if(!g.evSeen){g.evSeen=true;g.lastEv=v?v.n:null;return}
-    if(!v||v.n===g.lastEv)return;g.lastEv=v.n;clientEvent(v);
-  });
-}
-function applySnap(s){
-  const g=G;
-  g.n=s.n;g.phase=s.phase;
-  if(Array.isArray(s.deck8)&&s.deck8.length)g.deck8=s.deck8;
-  g.pl=(s.pl||[]).map(p=>({id:p.id,uid:p.uid||null,name:p.name,human:!!p.human,pts:p.pts||0,alive:!!p.alive,up:!!p.up,sacrificed:!!p.sac,linh:p.linh,flash:p.flash||null,skipVote:!!p.skip,botSkin:p.botSkin||0,role:p.role||(p.id===ME&&p.alive?g.myRole:null)||null}));
-  g.grave=(s.grave||[]).map(x=>({up:!!x.up,role:x.role||null}));
-  g.que=(s.que||[]).map(q=>({up:!!q.up,id:q.id||''}));
-  g.vt=s.vt?{on:!!s.vt.on,votes:s.vt.votes||{},feed:s.vt.feed||[]}:null;
-  g.forced=(s.forced>=0&&g.pl[s.forced])?g.pl[s.forced]:null;
-  g.double=!!s.dbl;g.roster=s.roster||g.roster||null;
-  $$('.coin').forEach(c=>c.classList.toggle('on',+c.dataset.p===s.phase));
-  $('#phname').textContent=s.phtxt||'';
-  g.pEnd=Date.now()+(s.rem||0);ensureTimer();if(g.reSoc)g.reSoc();
-  if(g.vt){updateVoteHint();if(!g.vt.on)$('#ticker').textContent=s.tick||''}
-  else{$('#vfeed').innerHTML='';$('#ticker').textContent=s.tick||''}
-  render();
-  if(s.over&&!g.ended){g.ended=true;showEnd(s.win||[])}
-}
-async function clientPrompt(v){
-  const g=G;
-  const pr=modal(v.html,v.timeout||15000);hydrate($('#modal'));
-  const r=await pr;if(G!==g)return;
-  window.FB.rt(g.roomCode,'ans/'+FBU(),r===null?{id:v.id}:{id:v.id,v:String(r)});
-}
-function clientEvent(v){
-  if(v.t==='banner'){bannerLocal(v.text);sfx(v.snd||'phase')}
-  else if(v.t==='big'){
-    const b=$('#big');b.innerHTML=v.html;hydrate(b);b.classList.add('on');
-    if(v.vid)voice(v.vid);if(v.sfx)sfx(v.sfx);
-    setTimeout(()=>b.classList.remove('on'),v.ms||2000);
-  }
-  else if(v.t==='sfx')sfx(v.k);
-  else if(v.t==='climax')climax();
-}
-function showEnd(w){
-  const me=w.includes(ME),g=G;
-  if(!G.rewarded){
-    G.rewarded=true;G.rewardClaimed=false;
-    $('#end').classList.remove('on');
-    claimReward(me).catch(()=>{}).then(()=>renderEnd(w,me));
-  }else renderEnd(w,me);
-}
-function renderEnd(w,me){
-  if(!G)return;
-  const names=w.map(i=>G.pl[i]&&G.pl[i].name).filter(Boolean),e=$('#end');
-  e.innerHTML=`<h2>${w.length?(me?'BẠN CHIẾN THẮNG!':'KẾT THÚC'):'KHÔNG AI THẮNG'}</h2><div style="font-size:4.5cqw">${w.length?'Người chiến thắng: <b style="color:#ffd24a">'+names.join(', ')+'</b>':''}</div><div class="small">Kho thẻ ${inventoryCount()}/${MAX_TOTAL_CARDS} (tối đa ${MAX_SAME_CARDS} thẻ giống nhau)</div><div class="row">${G.mirror?'<div class="small">Chờ chủ phòng chơi lại...</div>':'<button id="again">🔁 Chơi lại</button>'}<button id="toMenu">🏠 Về menu</button></div>`;
+  if(!G||G.dead)return;
+  G.dead=true;stopBgm();setPhase(0);
+  const ws=G.winners||[];
+  const me=G.pl[ME];
+  const won=!!(me&&ws.includes(me));
+  bcast({t:'end',winners:ws.map(w=>w.id)});
+  const e=$('#end');
+  e.innerHTML=`<h2>${won?'CHIẾN THẮNG!':'TRẬN ĐẤU KẾT THÚC'}</h2><div>Người thắng: <b>${ws.map(w=>w.name).join(', ')||'Không có'}</b></div><div class="row"><button id="btnReward">🎁 Nhận thưởng</button><button id="toMenu">🏠 Về menu</button></div>`;
   e.classList.add('on');
-  if(!G.mirror)$('#again').onclick=()=>playAgain();
+  $('#btnReward').onclick=()=>claimReward(won);
   $('#toMenu').onclick=()=>leave();
 }
 
-function initMenuScrollControls(){
-  const scr=$('#scrMenu'), up=$('#btnMenuUp'), dn=$('#btnMenuDown');
-  if(!scr||!up||!dn)return;
-  const updateBtns=()=>{
-    const canScroll=scr.scrollHeight>scr.clientHeight+4;
-    up.disabled=!canScroll||scr.scrollTop<=2;
-    dn.disabled=!canScroll||scr.scrollTop+scr.clientHeight>=scr.scrollHeight-2;
-  };
-  up.onclick=()=>scr.scrollBy({top:-Math.max(140,scr.clientHeight*0.42),behavior:'smooth'});
-  dn.onclick=()=>scr.scrollBy({top:Math.max(140,scr.clientHeight*0.42),behavior:'smooth'});
-  scr.addEventListener('scroll',updateBtns,{passive:true});
-  window.addEventListener('resize',updateBtns);
-  setTimeout(updateBtns,60);
+/* ============ THẺ DỰ TRỮ TRONG TRẬN ============ */
+function myInv(p){return p&&p.id===ME?ownedList():(G.inv&&G.inv[p.id])||[]}
+function inPlay(r){return G.pl.some(q=>q.role===r)||G.grave.some(x=>x.role===r)}
+function cardUsed(p,r){
+  if(p&&p.id===ME){ecoConsume([r]);G.cardsUsed.push(r);writeInv()}
+  else if(G.inv&&G.inv[p.id]){const i=G.inv[p.id].indexOf(r);if(i>=0)G.inv[p.id].splice(i,1)}
 }
-initMenuScrollControls();
-syncDeckMountUIs();
-loadAll();
+function cardNote(p,msg){if(p&&p.id===ME)toast(msg);else log(msg)}
+function consumeCards(){if(G&&G.cardsUsed&&G.cardsUsed.length){G.cardsUsed=[]}}
+function writeInv(){if(G&&G.mirror&&window.FB&&G.roomCode)sendCmd({t:'inv',list:ownedList()})}
+$('#cardBtn').onclick=async()=>{
+  if(!G||G.dead)return;
+  const list=ownedList();
+  const r=await modal(`<h3>🎴 THẺ NHÂN VẬT DỰ TRỮ (${inventoryCount()}/${MAX_TOTAL_CARDS})</h3><div class="small">Dùng trong Giai đoạn 4 khi bạn bị hiến tế để đổi 1 lá Dân úp dưới Mộ.</div><div class="opts">${list.length?list.map(id=>`<div class="gcard" data-v="${id}"><div class="cnt-badge">×${countOf(id)}</div>${cardEl('ch',id,true)}</div>`).join(''):'<div class="small">Kho thẻ trống.</div>'}</div><div class="opts"><button data-v="x">Đóng</button></div>`);
+  if(r&&r!=='x'&&CHB[r])showZoom('ch',r,true,'Thẻ dự trữ trong kho',false);
+};
+
+/* ============ RENDER BÀN CHƠI ============ */
+function seatPos(i,n){
+  const idx=(i-ME+n)%n;
+  if(idx===0)return[50,86];
+  const ang=Math.PI/2+(2*Math.PI*idx)/n;
+  return[50+39*Math.cos(ang),46+38*Math.sin(ang)];
+}
+function render(){
+  if(!G)return;
+  const ar=$('#arena');if(!ar)return;
+  const me=G.pl[ME];
+  const skBtn=$('#skipBtn');
+  if(skBtn)skBtn.style.display=(G.phase===1||G.phase===2||G.phase===3)?'':'none';
+  let h=`<div id="grave" title="Mộ bài (${G.grave.length} lá)"><div class="gc"></div><div class="gc"></div><b>☯</b><i>${G.grave.length}</i></div>`;
+  h+=`<div id="queRow">${(G.que||[]).map((q,i)=>`<div class="qslot" data-qi="${i}">${cardEl('que',q.id,q.up,{noSkin:true})}</div>`).join('')}</div>`;
+  G.pl.forEach((p,i)=>{
+    const[x,y]=seatPos(i,G.n);
+    const isMe=i===ME;
+    const showFace=p.up||isMe;
+    const cw=isMe?'16cqw':'13.5cqw';
+    const myVotes=(G.vt&&G.vt.votes&&G.vt.votes[ME])||[];
+    const canVote=G.vt&&G.vt.on&&me&&me.alive&&!me.skipVote&&!G.forced&&votable(p,me);
+    const vc=G.vt?voteCount(p.id):0;
+    const votedByMe=myVotes.includes(p.id);
+    let badge='';
+    if(p.flash)badge+=`<div class="dot ${p.flash}"></div>`;
+    else if(G.vt&&G.vt.on&&(canVote||vc>0))badge+=`<div class="vdot ${vc===0?'zero':''} ${canVote?'act':''} ${votedByMe?'mine':''}" data-vid="${p.id}">${vc}</div>`;
+    const roleLabel=!p.alive?'Đã rời trận':(showFace&&p.role?CHB[p.role].n:'Vai trò ẩn');
+    const usable=isMe&&canUse(p,G.phase);
+    h+=`<div class="seat ${p.alive?'':'dead'}" data-pid="${p.id}" style="left:${x}%;top:${y}%">
+      <div class="cwrap ${p.sacrificed?'rot':''}" style="--cw:${cw}">
+        ${cardEl('ch',p.role,showFace,{botSkin:p.botSkin,noSkin:p.human&&!(ECO.skins&&ECO.skins[p.role])})}
+        ${p.sacrificed?'<div class="sac">HIẾN TẾ</div>':''}
+        <div class="flame"><svg viewBox="0 0 32 36"><path fill="#22d64a" d="M16 1C12 9 5 13 5 22a11 11 0 0 0 22 0c0-8-6-12-8-18-1 4-4 5-3-3z"/></svg><b>${p.linh||0}</b></div>
+        ${badge}
+      </div>
+      <div class="rolechip">${roleLabel}</div>
+      <div class="pname">${p.name}${isMe?' (Bạn)':''}</div>
+      <div class="pts">★ ${p.pts}/5</div>
+      ${isMe&&p.alive&&p.role&&CHB[p.role].ph?`<button class="sk ${usable?'glow':''}" data-sk="1" ${usable?'':'disabled'}>⚡ Kỹ năng</button>`:''}
+    </div>`;
+  });
+  ar.innerHTML=h;
+  ar.querySelectorAll('[data-vid]').forEach(el=>el.onclick=e=>{e.stopPropagation();humanToggleVote(+el.dataset.vid)});
+  ar.querySelectorAll('.seat').forEach(el=>{
+    const pid=+el.dataset.pid,p=G.pl[pid];
+    el.querySelector('.cwrap').onclick=()=>{if(!p)return;const show=p.up||pid===ME;showZoom('ch',p.role,show,pid===ME?'Lá bài của bạn':'',false,{botSkin:p.botSkin,noSkin:p.human&&!(ECO.skins&&ECO.skins[p.role])})};
+    el.querySelector('.rolechip').onclick=()=>{if(!p)return;const show=p.up||pid===ME;showZoom('ch',p.role,show,'',false,{botSkin:p.botSkin,noSkin:p.human&&!(ECO.skins&&ECO.skins[p.role])})};
+    const sb=el.querySelector('[data-sk]');
+    if(sb)sb.onclick=e=>{e.stopPropagation();if(G.mirror)sendCmd({t:'skill'});else exclusive(()=>runSkill(G.pl[ME]))};
+  });
+  ar.querySelectorAll('[data-qi]').forEach(el=>el.onclick=()=>{const q=G.que[+el.dataset.qi];if(q)showZoom('que',q.id,q.up,'Quẻ của trận đấu',false,{noSkin:true})});
+  const gr=$('#grave');
+  if(gr)gr.onclick=async()=>{
+    const upList=G.grave.filter(x=>x.up);
+    await modal(`<h3>⚰ MỘ BÀI (${G.grave.length} lá)</h3><div class="small">Có ${upList.length} lá đã lật ngửa và ${G.grave.length-upList.length} lá đang úp.</div><div class="opts">${upList.map(x=>`<div class="gcard">${cardEl('ch',x.role,true,{noSkin:true})}</div>`).join('')}</div><div class="opts"><button data-v="x">Đóng</button></div>`);
+  };
+}
+
+$('#skipBtn').onclick=()=>{if(!G||G.dead)return;if(G.mirror)sendCmd({t:'skip'});else G.skip=true;toast('Đã bấm xong giai đoạn')};
+$('#exitBtn').onclick=()=>$('#exitbar').classList.add('on');
+$('#exNo').onclick=()=>$('#exitbar').classList.remove('on');
+$('#exYes').onclick=()=>{$('#exitbar').classList.remove('on');leave()};
+
+async function leave(){
+  if(G){G.dead=true;stopBgm()}
+  closeModal(null);closeSheet(null);
+  $('#end').classList.remove('on');$('#zoom').classList.remove('on');$('#big').classList.remove('on');
+  teardownRt();
+  if(onlineRoom){await exitLobby()}
+  go('scrMenu');
+}
+
+/* ============ ĐỒNG BỘ ONLINE, CHAT & PRESENCE ============ */
+const FBU=()=>(window.FB&&window.FB.uid)||uid;
+function stripImgs(html){return String(html||'').replace(/<img[^>]*>/gi,'')}
+function bcast(msg){
+  if(!G||!G.host||!G.roomCode||!window.FB)return;
+  if(msg.t==='state')window.FB.rt(G.roomCode,'state',msg);
+  else window.FB.rt(G.roomCode,'ev',Object.assign({id:Math.random()},msg));
+}
+function sendCmd(obj){if(G&&G.roomCode&&window.FB)window.FB.sendCmd(G.roomCode,Object.assign({from:FBU(),seat:ME},obj))}
+function askP(p,html,timeout){
+  if(!p||!p.human)return Promise.resolve(null);
+  if(p.id===ME)return sheet(html,v=>closeSheet(v));
+  if(!G||!G.host||!G.roomCode||!window.FB)return Promise.resolve(null);
+  const qid='q_'+Math.random().toString(36).slice(2,8);
+  window.FB.rt(G.roomCode,'ask/'+p.id,{qid,html:stripImgs(html),ts:Date.now()});
+  return new Promise(res=>{
+    let done=false;
+    const fin=v=>{if(done)return;done=true;clearTimeout(tm);window.FB.rt(G.roomCode,'ask/'+p.id,null);res(v)};
+    const tm=setTimeout(()=>fin(null),timeout||12000);
+    window.FB.listenRt(G.roomCode,'ans/'+p.id,d=>{if(d&&d.qid===qid)fin(d.v)});
+  });
+}
+function setupHost(){
+  if(!G||!G.host||!G.roomCode||!window.FB)return;
+  const code=G.roomCode;
+  writeInv();
+  const pushState=()=>{
+    if(!G||G.dead||!G.host)return;
+    window.FB.rt(code,'state',{
+      phase:G.phase,pEnd:G.pEnd||0,round:G.round,
+      pl:G.pl.map(p=>({id:p.id,name:p.name,human:p.human,uid:p.uid,pts:p.pts,alive:p.alive,up:p.up,sacrificed:p.sacrificed,role:p.role,botSkin:p.botSkin,linh:p.linh,skipVote:p.skipVote})),
+      grave:(G.grave||[]).map(x=>({role:x.up?x.role:null,up:x.up,sealed:x.sealed})),
+      que:(G.que||[]).map(q=>({id:q.up?q.id:null,up:q.up})),
+      vt:G.vt?{on:G.vt.on,votes:G.vt.votes,feed:G.vt.feed}:null,
+      roster:rosterOf(G),
+      log:G.log.slice(-5)
+    });
+  };
+  G.stateTimer=setInterval(pushState,450);pushState();
+  window.FB.onCmd(code,c=>{
+    if(!c||!G||G.dead)return;
+    const seat=+c.seat;const p=G.pl[seat];if(!p)return;
+    if(c.t==='vote')humanToggleVote(+c.tid,seat);
+    else if(c.t==='skill')exclusive(()=>runSkill(p));
+    else if(c.t==='skip')G.skip=true;
+    else if(c.t==='inv'&&Array.isArray(c.list))G.inv[seat]=c.list;
+    else if(c.t==='emo'){showEmo(seat,c.e);bcast({t:'emo',seat,e:c.e})}
+  });
+}
+function startClient(code,seat,n,onlyDan,deck8){
+  teardownRt();
+  ME=seat;
+  G={que:newQuePool(),soc:{},cardsUsed:[],inv:{},deck8:deck8||[],gen:Date.now(),dead:false,mirror:true,roomCode:code,n,onlyDan,log:[],phase:0,round:0,
+     pl:Array.from({length:n},(_,i)=>({id:i,name:'Người chơi '+(i+1),human:true,pts:0,alive:true,up:false,sacrificed:false,role:null,botSkin:0,linh:0})),grave:[]};
+  go('scrGame');$('#end').classList.remove('on');stopBgm();startBgm();resetSocialUI();writeInv();attachGameChat(code);
+  window.FB.listenRt(code,'state',st=>{
+    if(!st||!G||!G.mirror)return;
+    G.phase=st.phase;G.pEnd=st.pEnd;G.round=st.round;G.roster=st.roster||[];
+    if(Array.isArray(st.pl))st.pl.forEach((sp,i)=>{if(G.pl[i])Object.assign(G.pl[i],sp)});
+    G.grave=st.grave||[];G.que=st.que||[];G.vt=st.vt||null;
+    setPhase(G.phase);ensureTimer();updateVoteHint();render();
+    if(Array.isArray(st.log)&&st.log.length&&!(G.vt&&G.vt.on))$('#ticker').textContent=st.log[st.log.length-1];
+  });
+  let lastEv=null;
+  window.FB.listenRt(code,'ev',ev=>{
+    if(!ev||ev.id===lastEv||!G||!G.mirror)return;lastEv=ev.id;
+    if(ev.t==='banner'){bannerLocal(ev.text);if(ev.snd)sfx(ev.snd)}
+    else if(ev.t==='sfx')sfx(ev.k);
+    else if(ev.t==='climax')climax();
+    else if(ev.t==='big')bigHtml(ev.html,ev.ms||2000,{vid:ev.vid,sfx:ev.sfx});
+    else if(ev.t==='emo')showEmo(ev.seat,ev.e);
+    else if(ev.t==='end'){G.winners=(ev.winners||[]).map(i=>G.pl[i]).filter(Boolean);endGame()}
+  });
+  let lastQ=null;
+  window.FB.listenRt(code,'ask/'+ME,q=>{
+    if(!q||q.qid===lastQ)return;lastQ=q.qid;
+    sheet(q.html,v=>{closeSheet(v);window.FB.rt(code,'ans/'+ME,{qid:q.qid,v})});
+  });
+}
+function teardownRt(){
+  if(G&&G.stateTimer){clearInterval(G.stateTimer);G.stateTimer=null}
+  if(window.FB)window.FB.stopRt();
+  if(gameChatUnsub){try{gameChatUnsub()}catch(e){}gameChatUnsub=null}
+  if(roomChatUnsub){try{roomChatUnsub()}catch(e){}roomChatUnsub=null}
+}
+function onRoomUpdate(d){
+  if(!G||!d||!d.players)return;
+  const uids=new Set(Object.keys(d.players));
+  const left=G.pl.filter(p=>p.human&&p.uid&&!uids.has(p.uid)&&p.uid!==FBU());
+  left.forEach(p=>{p.human=false;log(`${p.name} đã rời phòng – máy tiếp quản.`)});
+  if(G.mirror&&d.hostUid===FBU()&&window.FB){
+    window.FB.claimObserverHost(d.code);
+  }
+}
+
+/* ============ BIỂU CẢM, MICRO & CHAT ============ */
+const EMOS=['😀','😂','😱','😡','🤔','👍','👏','💀'];
+function showEmo(seat,e){
+  const el=document.querySelector(`.seat[data-pid="${seat}"]`);if(!el)return;
+  el.querySelectorAll('.emo').forEach(x=>x.remove());
+  const d=document.createElement('div');d.className='emo';d.textContent=e;el.appendChild(d);
+  setTimeout(()=>d.remove(),2200);
+}
+$('#emoBar').innerHTML=EMOS.map(e=>`<button type="button" data-e="${e}">${e}</button>`).join('');
+$('#emoBtn').onclick=()=>$('#emoBar').classList.toggle('on');
+$('#emoBar').onclick=ev=>{
+  const b=ev.target.closest('[data-e]');if(!b||!G)return;
+  $('#emoBar').classList.remove('on');
+  showEmo(ME,b.dataset.e);
+  if(G.mirror)sendCmd({t:'emo',e:b.dataset.e});else bcast({t:'emo',seat:ME,e:b.dataset.e});
+};
+$('#bgmBtn').onclick=()=>setBgmMuted(!BGM_MUTED);
+let micStream=null,mutedSeats=new Set();
+$('#micBtn').onclick=async()=>{
+  const b=$('#micBtn');
+  if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;b.classList.add('off');b.classList.remove('live');toast('Đã tắt micro');return}
+  try{
+    micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    b.classList.remove('off');b.classList.add('live');toast('Đã bật micro');
+  }catch(e){toast('Không truy cập được micro')}
+};
+$('#muteOthersBtn').onclick=async()=>{
+  if(!G)return;
+  const othersList=G.pl.filter(p=>p.id!==ME);
+  await modal(`<h3>🔇 QUẢN LÝ MICRO NGƯỜI CHƠI</h3><div style="display:flex;flex-direction:column;gap:1cqw">${othersList.map(p=>`<div class="mute-row"><div><div class="mname">${p.name}</div><div class="mstate">${mutedSeats.has(p.id)?'Đang chặn tiếng':'Đang nghe'}</div></div><button data-mt="${p.id}" class="${mutedSeats.has(p.id)?'muted-on':''}">${mutedSeats.has(p.id)?'Bỏ chặn':'Chặn mic'}</button></div>`).join('')}</div><button data-v="x">Đóng</button>`);
+};
+$('#modal').addEventListener('click',e=>{
+  const b=e.target.closest('[data-mt]');if(!b)return;
+  const id=+b.dataset.mt;
+  if(mutedSeats.has(id))mutedSeats.delete(id);else mutedSeats.add(id);
+  const bd=$('#muteBadge');bd.textContent=mutedSeats.size;bd.classList.toggle('on',mutedSeats.size>0);
+  $('#muteOthersBtn').classList.toggle('has-mute',mutedSeats.size>0);
+  closeModal('x');
+});
+function resetSocialUI(){
+  mutedSeats.clear();
+  $('#muteBadge').classList.remove('on');$('#muteOthersBtn').classList.remove('has-mute');
+  $('#gameChatDrawer').classList.remove('on');$('#chatBadge').classList.remove('on');$('#chatBadge').textContent='0';
+  syncBgmBtn();
+}
+
+let unreadChat=0,gameChatUnsub=null,roomChatUnsub=null;
+function fmtTime(ts){const d=new Date(ts||Date.now());return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function appendChat(boxSel,m){
+  const box=$(boxSel);if(!box)return;
+  if(box.firstElementChild&&box.firstElementChild.classList.contains('small'))box.innerHTML='';
+  const row=document.createElement('div');row.className='chat-msg';
+  row.innerHTML=`<b>${String(m.name||'Ẩn danh').replace(/</g,'&lt;')}</b><span class="ct">${fmtTime(m.ts)}</span><div>${String(m.text||'').replace(/</g,'&lt;')}</div>`;
+  box.appendChild(row);
+  while(box.children.length>40)box.firstElementChild.remove();
+  box.scrollTop=box.scrollHeight;
+}
+function attachRoomChat(code){
+  if(roomChatUnsub){try{roomChatUnsub()}catch(e){}roomChatUnsub=null}
+  $('#roomChatMsgs').innerHTML='<div class="small">Chưa có tin nhắn trong phòng.</div>';
+  if(window.FB&&code)roomChatUnsub=window.FB.listenChat(code,m=>appendChat('#roomChatMsgs',m));
+}
+function attachGameChat(code){
+  if(gameChatUnsub){try{gameChatUnsub()}catch(e){}gameChatUnsub=null}
+  $('#gameChatMsgs').innerHTML='<div class="small">Chưa có tin nhắn nào.</div>';
+  unreadChat=0;$('#chatBadge').classList.remove('on');
+  if(window.FB&&code){
+    gameChatUnsub=window.FB.listenChat(code,m=>{
+      appendChat('#gameChatMsgs',m);
+      if(!$('#gameChatDrawer').classList.contains('on')){
+        unreadChat++;$('#chatBadge').textContent=unreadChat;$('#chatBadge').classList.add('on');
+      }
+    });
+  }
+}
+$('#chatToggleBtn').onclick=()=>{
+  const dr=$('#gameChatDrawer');dr.classList.toggle('on');
+  if(dr.classList.contains('on')){unreadChat=0;$('#chatBadge').classList.remove('on')}
+};
+$('#closeGameChatBtn').onclick=()=>$('#gameChatDrawer').classList.remove('on');
+function bindChatSend(inpSel,btnSel,getChan,getName,localBox){
+  const send=()=>{
+    const inp=$(inpSel);const txt=(inp.value||'').trim();if(!txt)return;
+    inp.value='';
+    const msg={uid:FBU(),name:getName(),text:txt,ts:Date.now()};
+    const ch=getChan();
+    if(ch&&window.FB)window.FB.sendChat(ch,msg);
+    else if(localBox)appendChat(localBox,msg);
+  };
+  $(btnSel).onclick=send;
+  $(inpSel).onkeydown=e=>{if(e.key==='Enter')send()};
+}
+bindChatSend('#lobbyChatInput','#lobbyChatSend',()=>'lobby',()=>nameOf('#onName'),'#lobbyChatMsgs');
+bindChatSend('#roomChatInput','#roomChatSend',()=>onlineRoom,()=>nameOf('#onName'),'#roomChatMsgs');
+bindChatSend('#gameChatInput','#gameChatSend',()=>G&&G.roomCode,()=>(G&&G.pl[ME]?G.pl[ME].name:nameOf('#onName')),'#gameChatMsgs');
+
+function syncPresenceNow(){
+  if(!window.FB)return;
+  const nm=nameOf('#onName');
+  const st=G&&!G.dead?'playing':(onlineRoom?'lobby':'online');
+  window.FB.setPresence(nm,st,onlineRoom||(G&&G.roomCode)||'');
+}
+function renderRoomList(roomsObj){
+  const box=$('#onlineRoomList'),cntEl=$('#roomListCount');if(!box)return;
+  const list=Object.values(roomsObj||{}).filter(r=>r&&r.code&&r.status==='lobby');
+  if(cntEl)cntEl.textContent=`${list.length} phòng`;
+  if(!list.length){box.innerHTML='<div class="small">Hiện chưa có phòng chờ nào. Hãy tạo phòng mới!</div>';return}
+  box.innerHTML=list.map(r=>{
+    const pls=Object.values(r.players||{}).filter(x=>x&&x.uid&&x.uid!==HIDDEN_BOT_UID);
+    return `<div class="room-item"><div class="room-meta"><div class="room-title">Phòng #${r.code} (${pls.length}/${r.n||6})</div><div class="room-sub">${pls.map(x=>x.name).join(', ')||'Chờ người chơi'}</div></div><button class="room-join-btn" data-jcode="${r.code}">Vào</button></div>`;
+  }).join('');
+  box.querySelectorAll('[data-jcode]').forEach(b=>b.onclick=()=>{$('#joinCodeInput').value=b.dataset.jcode;$('#joinRoomBtn').click()});
+}
+$('#refreshRoomsBtn').onclick=()=>{syncPresenceNow();toast('Đã làm mới danh sách')};
+
+/* ============ CUỘN MENU & KHỞI TẠO ============ */
+const scrMenu=$('#scrMenu');
+$('#btnMenuUp').onclick=()=>{scrMenu.scrollTop-=180};
+$('#btnMenuDown').onclick=()=>{scrMenu.scrollTop+=180};
+function updateMenuPad(){
+  $('#btnMenuUp').disabled=scrMenu.scrollTop<=4;
+  $('#btnMenuDown').disabled=scrMenu.scrollTop+scrMenu.clientHeight>=scrMenu.scrollHeight-4;
+}
+scrMenu.addEventListener('scroll',updateMenuPad);
+window.addEventListener('resize',updateMenuPad);
+
+(async()=>{
+  await loadAll();
+  initMenuVolumeSliders();
+  syncBgmBtn();
+  syncDeckMountUIs();
+  updateMenuPad();
+  if(window.FB){
+    syncPresenceNow();
+    setInterval(syncPresenceNow,25000);
+    window.FB.watchPresence(p=>{
+      const now=Date.now();
+      const active=Object.values(p||{}).filter(x=>x&&now-(x.ts||0)<70000);
+      const n=Math.max(1,active.length);
+      $('#menuOnlineTxt').textContent=`${n} người đang online`;
+      $('#onlineCountTxt').textContent=`${n} người đang trực tuyến`;
+    });
+    window.FB.watchRooms(renderRoomList);
+    window.FB.listenChat('lobby',m=>appendChat('#lobbyChatMsgs',m));
+  }else{
+    $('#menuOnlineTxt').textContent='Chế độ Offline (Local)';
+    $('#onlineCountTxt').textContent='Chưa kết nối máy chủ';
+  }
+})();
 </script>
 </body>
 </html>
