@@ -250,6 +250,23 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
 
 .empty-rooms-card{background:rgba(22,2,2,.78);border:.35cqw dashed rgba(255,229,138,.45);border-radius:1.6cqw;padding:1.8cqw;text-align:center;display:flex;flex-direction:column;gap:1cqw;align-items:center}
 .empty-rooms-card .pulse-icon{font-size:4.6cqw;animation:pulseTag 1.7s infinite}
+
+/* Hệ thống 6 Map Địa Hình luân chuyển 7 phút */
+.map-strip{width:82%;margin:0 auto 1.8cqh;background:linear-gradient(155deg,rgba(48,5,5,.92),rgba(18,2,2,.95));border:.4cqw solid var(--gold);border-radius:2cqw;padding:1.4cqw 1.8cqw;display:flex;align-items:center;gap:1.5cqw;cursor:pointer;box-shadow:0 .4cqw 1.6cqw #000b,inset 0 0 2cqw rgba(232,185,48,.18);transition:transform .14s ease,border-color .2s ease}
+.map-strip:hover{border-color:#fff099;transform:translateY(-.2cqw)}
+.map-strip-thumb{width:11cqw;height:11cqw;border-radius:1.4cqw;border:.35cqw solid var(--gold);background:#2a0404 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:5.6cqw;flex:none;overflow:hidden;position:relative}
+.map-strip-thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.map-strip-info{flex:1;min-width:0;text-align:left;display:flex;flex-direction:column;gap:.35cqw}
+.map-strip-top{display:flex;align-items:center;justify-content:space-between;gap:1cqw}
+.map-strip-tag{font-size:2.05cqw;background:rgba(255,210,74,.18);border:.25cqw solid var(--gold);color:var(--gold2);padding:.15cqw 1cqw;border-radius:999px;font-weight:800;white-space:nowrap}
+.map-strip-name{font-size:3.1cqw;font-weight:900;color:#ffd24a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-strip-desc{font-size:2.25cqw;color:#ffe6b0;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+#gameMapBtn{position:absolute;right:1.5cqw;top:8.2cqw;z-index:7;padding:.9cqw 1.6cqw;font-size:2.4cqw;border-radius:1.6cqw;display:flex;align-items:center;gap:.8cqw;background:linear-gradient(160deg,rgba(78,10,10,.92),rgba(32,3,3,.95));border:.35cqw solid var(--gold);box-shadow:0 .3cqw 1.2cqw #000b;max-width:34cqw}
+#gameMapBtn .gm-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:800;color:var(--gold2)}
+.map-preview-box{width:100%;aspect-ratio:16/9;border:.45cqw solid var(--gold);border-radius:2cqw;background:#1c0202 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:12cqw;position:relative;overflow:hidden}
+.map-preview-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
 </style>
 </head>
 <body>
@@ -275,6 +292,7 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
     </form>
   </div>
   <h1 class="title">GIAO ƯỚC<br>LINH HỒN</h1>
+  <div id="menuMapStrip" class="map-strip" title="Bấm để xem chức năng địa hình hiện tại"></div>
   <div class="menu">
     <button data-go="scrOnline">🌐 CHẾ ĐỘ ONLINE</button>
     <button data-go="scrSolo">🤖 CHẾ ĐỘ SOLO (VỚI MÁY)</button>
@@ -354,7 +372,7 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
 <!-- GALLERY -->
 <section class="scr" id="scrGallery">
   <div class="hd"><button data-go="scrMenu">⬅</button><h2>KHO ẢNH</h2><button id="saveAll">💾</button></div><div id="adminNotice" class="small">Chế độ chỉ xem. Mở khóa quản trị để chỉnh sửa ảnh.</div>
-  <div class="tabs"><button id="tabCh" class="on">Thẻ Nhân Vật</button><button id="tabQue">Thẻ Quẻ</button><button id="tabSkin">Thẻ Skin (100)</button></div>
+  <div class="tabs"><button id="tabCh" class="on">Thẻ Nhân Vật</button><button id="tabQue">Thẻ Quẻ</button><button id="tabSkin">Thẻ Skin (100)</button><button id="tabMap">Map (6)</button></div>
   <div class="row" style="margin:2cqw 0"><button id="upBg">🖼 Tải ảnh nền</button><button id="upBack">🂠 Tải mặt sau lá bài</button><button id="clrBg" class="small">Xóa nền/mặt sau</button></div>
   <div class="grid" id="gal"></div>
 </section>
@@ -379,6 +397,7 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
     <div id="coins"><div class="coin" data-p="1">1</div><div class="coin" data-p="2">2</div><div class="coin" data-p="3">3</div><div class="coin" data-p="4">4</div></div>
     <div id="phname"></div><div id="timer"></div><div id="ticker"></div>
   </div>
+  <button type="button" id="gameMapBtn" title="Xem hiệu ứng map địa hình của ván đấu"></button>
   <div id="arena"></div><div id="vfeed"></div>
   <div id="mic"><div id="emoBar"></div><button id="micBtn" class="mb off" title="Nói chuyện trực tiếp qua micro với cả phòng">🎤</button><button id="bgmBtn" class="mb" title="Tắt / bật nhạc nền để bàn luận">🎵</button><button id="emoBtn" class="mb" title="Gửi icon">😀</button><button id="rosterBtn" class="mb" title="Danh sách nhân vật có mặt trong trận">📜</button><button id="deckBtn" class="mb" title="Bộ tướng 8 lá đã mang vào trận">🗂</button><button id="cardBtn" class="mb" title="Thẻ nhân vật dự trữ">🎴</button></div>
   <div id="exitbar"><b>Đồng ý thoát trận?</b><button id="exYes">✔ Đồng ý</button><button id="exNo">✖ Từ chối</button></div>
@@ -452,10 +471,10 @@ window.FB={
     if(Array.isArray(deck8))patch.deck8=deck8;
     await update(ref(db,'rooms/'+code),patch).catch(()=>{});
   },
-  async startOnlineRoom(code,n,onlyDan,seats,deck8){
+  async startOnlineRoom(code,n,onlyDan,seats,deck8,mapId){
     if(!db||!code)return;
     await remove(ref(db,`rooms/${code}/rt`));
-    await update(ref(db,'rooms/'+code),{status:'playing',startedAt:Date.now(),n,onlyDan,seats,deck8:deck8||[]});
+    await update(ref(db,'rooms/'+code),{status:'playing',startedAt:Date.now(),n,onlyDan,seats,deck8:deck8||[],mapId:mapId||''});
   },
   endRoom(code){
     if(db&&code)update(ref(db,'rooms/'+code),{status:'ended'}).catch(()=>{});
@@ -482,7 +501,7 @@ window.FB={
     if(!db||!code)return;
     const d={code};let pend=false;
     const fire=()=>{if(pend)return;pend=true;Promise.resolve().then(()=>{pend=false;cb(Object.assign({},d))})};
-    ['players','status','n','onlyDan','hostUid','startedAt','seats','deck8'].forEach(k=>{
+    ['players','status','n','onlyDan','hostUid','startedAt','seats','deck8','mapId'].forEach(k=>{
       subsRoom.push(onValue(ref(db,`rooms/${code}/${k}`),s=>{d[k]=s.val();fire()}));
     });
   },
@@ -624,6 +643,184 @@ function getSnd(key){
   return repoSndUrl(key);
 }
 
+
+/* ============ HỆ THỐNG 6 MAP ĐỊA HÌNH LUÂN CHUYỂN 7 PHÚT ============ */
+const MAPS=[
+  {
+    id:'huyet_nguyet_tai_uong',
+    file:'Huyết Nguyệt Tai Ương',
+    n:'Huyết Nguyệt Tai Ương',
+    e:'🌑',
+    d:'Mỗi người chơi tấn công hạ được mục tiêu sẽ nhận 1 điểm sinh tồn (không giới hạn nhận nếu hạ nhiều mục tiêu liên tục và cùng lúc).'
+  },
+  {
+    id:'thon_linh_u_am',
+    file:'Thôn Linh U Ám',
+    n:'Thôn Linh U Ám',
+    e:'🏚️',
+    d:'Mỗi khi qua giai đoạn 1, tất cả người chơi ẩn danh (úp bài còn sống trên sân) nhận 1 điểm sinh tồn.'
+  },
+  {
+    id:'quy_mon_khai_quan',
+    file:'Quỷ Môn Khai Quan',
+    n:'Quỷ Môn Khai Quan',
+    e:'⚰️',
+    d:'Mỗi khi có người giao ước thành công với 1 linh hồn trong mộ không phải lá dân, họ nhận 1 điểm sinh tồn.'
+  },
+  {
+    id:'binh_an_kinh',
+    file:'Bình An Kinh',
+    n:'Bình An Kinh',
+    e:'🏯',
+    d:'Mỗi khi những người chơi sống sót qua giai đoạn 4 nhận về 1 điểm sinh tồn.'
+  },
+  {
+    id:'am_duong_tran',
+    file:'Âm Dương Trấn',
+    n:'Âm Dương Trấn',
+    e:'☯️',
+    d:'Người chơi bị hiến tế nhận 2 điểm sinh tồn.'
+  },
+  {
+    id:'te_dan_giao_uoc',
+    file:'Tế đàn giao ước',
+    n:'Tế đàn giao ước',
+    e:'🕯️',
+    d:'Tất cả người chơi loại thành công 1 người chơi sẽ nhận 1 điểm sinh tồn.'
+  }
+];
+const MAPB=Object.fromEntries(MAPS.map(m=>[m.id,m]));
+const MAP_CYCLE_MS=7*60*1000;
+const MAP_STATE_KEY='gul_lobby_map_cycle_v1';
+let MAP_AUDIO=null, MAP_AUDIO_ID=null;
+
+function mapImgUrl(m){
+  if(!m)return '';
+  if(U['img:map:'+m.id])return U['img:map:'+m.id];
+  return `./${encodeURIComponent(m.file)}.png`;
+}
+function mapSndUrl(m){
+  if(!m)return '';
+  if(U['snd:map:'+m.id])return U['snd:map:'+m.id];
+  return `./${encodeURIComponent(m.file)}.mp3`;
+}
+function stopMapAudio(){
+  if(MAP_AUDIO){
+    try{MAP_AUDIO.pause();MAP_AUDIO.currentTime=0;MAP_AUDIO.src=''}catch(e){}
+    MAP_AUDIO=null;
+  }
+  MAP_AUDIO_ID=null;
+}
+function playMapAudio(m){
+  if(!m)return;
+  if(BGM_MUTED||VOL.bgm<=0.01){stopMapAudio();return}
+  if(MAP_AUDIO&&MAP_AUDIO_ID===m.id&&!MAP_AUDIO.paused)return;
+  stopMapAudio();
+  const src=mapSndUrl(m);
+  if(!src)return;
+  const a=new Audio(src);
+  a.loop=true;
+  a.volume=VOL.bgm;
+  MAP_AUDIO=a;
+  MAP_AUDIO_ID=m.id;
+  a.play().catch(()=>{
+    const unlock=()=>{
+      document.removeEventListener('pointerdown',unlock,true);
+      if(MAP_AUDIO===a&&!BGM_MUTED&&G&&!G.dead)a.play().catch(()=>{});
+    };
+    document.addEventListener('pointerdown',unlock,true);
+  });
+}
+
+function getLobbyMapState(){
+  const now=Date.now();
+  let st=null;
+  try{st=JSON.parse(localStorage.getItem(MAP_STATE_KEY)||'null')}catch(e){}
+  if(!st||!MAPB[st.mapId]||typeof st.expiresAt!=='number'){
+    const pickM=rnd(MAPS);
+    st={mapId:pickM.id,expiresAt:now+MAP_CYCLE_MS,history:[pickM.id]};
+    try{localStorage.setItem(MAP_STATE_KEY,JSON.stringify(st))}catch(e){}
+    return st;
+  }
+  if(now>=st.expiresAt){
+    const elapsedCycles=Math.floor((now-st.expiresAt)/MAP_CYCLE_MS)+1;
+    let curId=st.mapId;
+    for(let k=0;k<elapsedCycles;k++){
+      const cands=MAPS.filter(x=>x.id!==curId);
+      curId=(cands.length?rnd(cands):rnd(MAPS)).id;
+    }
+    st={mapId:curId,expiresAt:st.expiresAt+elapsedCycles*MAP_CYCLE_MS,history:(st.history||[]).concat(curId).slice(-6)};
+    try{localStorage.setItem(MAP_STATE_KEY,JSON.stringify(st))}catch(e){}
+  }
+  return st;
+}
+function currentLobbyMap(){
+  const st=getLobbyMapState();
+  return MAPB[st.mapId]||MAPS[0];
+}
+function formatRemainMs(ms){
+  const sec=Math.max(0,Math.ceil(ms/1000));
+  const mm=String(Math.floor(sec/60)).padStart(2,'0');
+  const ss=String(sec%60).padStart(2,'0');
+  return `${mm}:${ss}`;
+}
+
+function applyMatchMapVisual(m){
+  const stg=$('#stage');
+  if(!stg)return;
+  if(!m){applyBg();return}
+  const url=mapImgUrl(m);
+  const fallbackBg=getImg('img:bg');
+  const layers=[];
+  if(url)layers.push(`url("${url}")`);
+  if(fallbackBg)layers.push(`url("${fallbackBg}")`);
+  layers.push('radial-gradient(circle at 50% 30%,#a01010 0%,#5a0505 55%,#2a0202 100%)');
+  stg.style.backgroundImage=layers.join(',');
+}
+
+function updateMapHUD(){
+  const st=getLobbyMapState();
+  const m=MAPB[st.mapId]||MAPS[0];
+  const remain=formatRemainMs(st.expiresAt-Date.now());
+  const strip=$('#menuMapStrip');
+  if(strip){
+    const img=mapImgUrl(m);
+    strip.innerHTML=`<div class="map-strip-thumb">${img?`<img src="${img}" onerror="this.style.display='none'">`:''}<span>${m.e}</span></div>
+      <div class="map-strip-info">
+        <div class="map-strip-top"><span class="map-strip-name">${m.e} ${m.n}</span><span class="map-strip-tag">⏳ Đổi sau ${remain}</span></div>
+        <div class="map-strip-desc">${m.d}</div>
+      </div>`;
+  }
+  const gbtn=$('#gameMapBtn');
+  if(gbtn){
+    const gm=(G&&G.mapId&&MAPB[G.mapId])?MAPB[G.mapId]:m;
+    gbtn.innerHTML=`<span>${gm.e}</span><span class="gm-txt">${gm.n}</span>`;
+  }
+}
+
+async function openMapModal(m,lockedInMatch=false){
+  if(!m)return;
+  const st=getLobbyMapState();
+  const remain=formatRemainMs(st.expiresAt-Date.now());
+  const img=mapImgUrl(m);
+  const sub=lockedInMatch
+    ? '🔒 Map này đã hút người tham gia và cố định đến hết ván đấu.'
+    : `⏳ Map sảnh ngẫu nhiên 7 phút (còn ${remain} trước khi luân chuyển). Khi vào trận sẽ giữ cố định đến hết ván.`;
+  await modal(`<h3>${m.e} ĐỊA HÌNH: ${m.n}</h3>
+    <div class="map-preview-box">${img?`<img src="${img}" onerror="this.style.display='none'">`:''}<span>${m.e}</span></div>
+    <div class="descbox" style="width:100%;min-height:0;max-height:none"><b>Hiệu ứng chiến trường:</b><br>${m.d}</div>
+    <div class="small">${sub}</div>
+    <div class="small">Tài nguyên liên kết: <b>${m.file}.png</b> · <b>${m.file}.mp3</b></div>
+    <div class="opts"><button data-v="ok">ĐÓNG</button></div>`);
+}
+
+$('#menuMapStrip').onclick=()=>openMapModal(currentLobbyMap(),false);
+$('#gameMapBtn').onclick=()=>{
+  const gm=(G&&G.mapId&&MAPB[G.mapId])?MAPB[G.mapId]:currentLobbyMap();
+  openMapModal(gm,true);
+};
+setInterval(updateMapHUD,1000);
+
 /* ============ KHO LƯU TRỮ (IndexedDB + FALLBACK REPO) ============ */
 const U={};
 const DB=(()=>{let db;const open=()=>db?Promise.resolve(db):new Promise((res,rej)=>{const r=indexedDB.open('giaouoc_linhhon',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{db=r.result;res(db)};r.onerror=()=>rej(r.error)});
@@ -745,6 +942,7 @@ function stopBgm(){
   climaxOn=false;
   disposeAudio(bgm);bgm=null;
   if(G&&G.cl){disposeAudio(G.cl);G.cl=null}
+  stopMapAudio();
 }
 function setBgmMuted(muted){
   BGM_MUTED=!!muted;
@@ -754,6 +952,7 @@ function setBgmMuted(muted){
     stopBgm();
   }else if(G&&!G.dead){
     startBgm();
+    if(G.mapId&&MAPB[G.mapId])playMapAudio(MAPB[G.mapId]);
   }
 }
 function bgmList(){
@@ -1520,7 +1719,7 @@ function onRoom(d){
   if(d.status==='ended'&&d.status!=='playing'&&!isHost&&!endedHandled){endedHandled=true;roomClosed();return}
   if(d.status==='playing'&&!isHost&&d.startedAt&&d.startedAt!==lastStart&&d.seats&&d.seats[me]!==undefined){
     lastStart=d.startedAt;
-    startClient(d.code,+d.seats[me],+(d.n||6),!!d.onlyDan,d.deck8||DECK8);
+    startClient(d.code,+d.seats[me],+(d.n||6),!!d.onlyDan,d.deck8||DECK8,d.mapId);
   }
 }
 async function openRoomUI(code,n,onlyDan,statusMsg){
@@ -1549,8 +1748,9 @@ async function hostStart(code,n,onlyDan,nm){
   list=list.slice(0,n);
   const seats={};list.forEach((x,i)=>{seats[x.uid]=i});
   const activeDeck=DECK8.slice(0,8);
-  try{await T(window.FB.startOnlineRoom(code,n,onlyDan,seats,activeDeck))}catch(e){toast('⚠ Firebase lỗi: '+(e.message||e))}
-  startGame(nm,n,onlyDan,{mode:'online',code,host:true,seats:list.map(x=>({uid:x.uid,name:x.name})),deck8:activeDeck});
+  const lockedMap=currentLobbyMap();
+  try{await T(window.FB.startOnlineRoom(code,n,onlyDan,seats,activeDeck,lockedMap.id))}catch(e){toast('⚠ Firebase lỗi: '+(e.message||e))}
+  startGame(nm,n,onlyDan,{mode:'online',code,host:true,seats:list.map(x=>({uid:x.uid,name:x.name})),deck8:activeDeck,mapId:lockedMap.id});
 }
 
 async function joinRoomByCode(rawCode){
@@ -1612,6 +1812,7 @@ let galTab='ch';
 $('#tabCh').onclick=()=>{galTab='ch';renderGallery()};
 $('#tabQue').onclick=()=>{galTab='que';renderGallery()};
 $('#tabSkin').onclick=()=>{galTab='skin';renderGallery()};
+$('#tabMap').onclick=()=>{galTab='map';renderGallery()};
 $('#upBg').onclick=()=>{if(!adminUnlocked){toast('Cần mật khẩu quản trị');return}pick('image/*',async f=>{await saveAsset('img:bg',f);toast('Đã đặt ảnh nền')})};
 $('#upBack').onclick=()=>{if(!adminUnlocked){toast('Cần mật khẩu quản trị');return}pick('image/*',async f=>{await saveAsset('img:back',f);renderGallery();toast('Đã đặt mặt sau lá bài')})};
 $('#clrBg').onclick=async()=>{if(!adminUnlocked){toast('Cần mật khẩu quản trị');return}await delAsset('img:bg');await delAsset('img:back');renderGallery()};
@@ -1702,7 +1903,29 @@ function renderGallery(){
   $('#tabCh').classList.toggle('on',galTab==='ch');
   $('#tabQue').classList.toggle('on',galTab==='que');
   $('#tabSkin').classList.toggle('on',galTab==='skin');
+  $('#tabMap').classList.toggle('on',galTab==='map');
   $('#gal').className='grid';
+  if(galTab==='map'){
+    $('#gal').innerHTML=MAPS.map(m=>{
+      const src=mapImgUrl(m);
+      return `<div class="gi" data-map="${m.id}"><div class="card face custom-skin"><img src="${src}" onerror="this.style.display='none'"><div class="em">${m.e}</div><div class="cn">${m.n}</div></div><span>${m.file}.png</span></div>`;
+    }).join('');
+    $$('#gal .gi[data-map]').forEach(g=>g.onclick=async()=>{
+      const m=MAPB[g.dataset.map];if(!m)return;
+      const src=mapImgUrl(m);
+      const r=await modal(`<h3>${m.e} ${m.n}</h3>
+        <div class="map-preview-box">${src?`<img src="${src}" onerror="this.style.display='none'">`:''}<span>${m.e}</span></div>
+        <div class="descbox" style="width:100%;min-height:0;max-height:none">${m.d}</div>
+        <div class="small">Liên kết mặc định: <b>${m.file}.png</b> &amp; <b>${m.file}.mp3</b></div>
+        ${adminUnlocked?`<div class="opts"><button data-v="up">📷 Tải ảnh Map</button><button data-v="snd">🎵 Tải nhạc Map</button><button data-v="play">▶ Nghe nhạc</button><button data-v="del">🗑 Xóa tùy chỉnh</button></div>`:'<div class="small">🔒 Mở khóa quản trị để tải ảnh/âm thanh riêng cho Map.</div>'}
+        <div class="opts"><button data-v="x">Đóng</button></div>`);
+      if(r==='up')pick('image/*',async f=>{await saveAsset('img:map:'+m.id,f);updateMapHUD();renderGallery()});
+      if(r==='snd')pick('audio/*',async f=>{await saveAsset('snd:map:'+m.id,f);renderGallery()});
+      if(r==='play'){const a=new Audio(mapSndUrl(m));a.volume=VOL.bgm;a.play().catch(()=>toast('Không phát được file '+m.file+'.mp3'));setTimeout(()=>{try{a.pause()}catch(e){}},6000)}
+      if(r==='del'){await delAsset('img:map:'+m.id);await delAsset('snd:map:'+m.id);updateMapHUD();renderGallery()}
+    });
+    return;
+  }
   if(galTab==='skin'){
     $('#gal').innerHTML=Array.from({length:100},(_,i)=>{
       const src=U['img:skin-slot:'+i];
@@ -1742,6 +1965,8 @@ function renderSound(){
   ['sac','🩸 Chấm đỏ – Âm bị hiến tế'],
   ['yellow','🟡 Chấm vàng – Mục tiêu của phiếu bầu'],
   ['green','🟢 Chấm xanh – Kỹ năng (không tấn công) lên mục tiêu'],
+  ['sec','Âm thanh 6 Map Địa Hình (tên map.mp3)'],
+  ...MAPS.map(m=>['map:'+m.id, `${m.e} ${m.n} (${m.file}.mp3)`]),
   ['sec','Hiệu ứng'],
   ['click','Âm click chọn'],
   ['flip','Âm lật bài']
@@ -1764,12 +1989,13 @@ function renderSound(){
     $('#lblBgm').textContent=rBgm.value+'%';
     if(bgm)bgm.volume=VOL.bgm;
     if(G&&G.cl)G.cl.volume=VOL.bgm;
+    if(MAP_AUDIO)MAP_AUDIO.volume=VOL.bgm;
     saveVol();
   };
   $('#saveAll3').onclick=()=>adminUnlocked?persistAll():toast('Cần mật khẩu quản trị');
   $$('#sndList .srow').forEach(r=>{const k=r.dataset.k;
     r.querySelector('[data-a=up]').onclick=()=>{if(!adminUnlocked){toast('Cần mật khẩu quản trị');return}pick('audio/*',async f=>{await saveAsset('snd:'+k,f);renderSound();if(k==='bgm'||k==='bgm2')toast('Đã tải nhạc nền')})};
-    r.querySelector('[data-a=pl]').onclick=()=>{if(['bgm','bgm2','cl1','cl2','cl3'].includes(k)){const src=getSnd('snd:'+k);if(src){const a=new Audio(src);a.play().catch(()=>{});setTimeout(()=>{try{a.pause()}catch(e){}},6000)}}else sfx(k)};
+    r.querySelector('[data-a=pl]').onclick=()=>{if(['bgm','bgm2','cl1','cl2','cl3'].includes(k)||k.startsWith('map:')){const src=k.startsWith('map:')?mapSndUrl(MAPB[k.slice(4)]):getSnd('snd:'+k);if(src){const a=new Audio(src);a.volume=VOL.bgm;a.play().catch(()=>toast('Chưa có file âm thanh'));setTimeout(()=>{try{a.pause()}catch(e){}},6000)}}else sfx(k)};
     r.querySelector('[data-a=del]').onclick=async()=>{if(!adminUnlocked){toast('Cần mật khẩu quản trị');return}await delAsset('snd:'+k);renderSound()};
   });
 }
@@ -1804,11 +2030,13 @@ function startGame(name,n,onlyDan,opt={}){
   const seats=opt.seats||[{uid:FBU(),name}];
   const names=shuffle(['Hắc Y','Bạch Vân','Mộc Lan','Thanh Phong','Hồng Liên','Ám Dạ','Tử Vi','Lam Điệp','Kim Sa','Huyền Nhi']);
   const deck8=(Array.isArray(opt.deck8)?opt.deck8:DECK8).filter(id=>CHB[id]).slice(0,8);
+  const lockedMap=(opt.mapId&&MAPB[opt.mapId])?MAPB[opt.mapId]:currentLobbyMap();
   ME=0;
-  G={que:newQuePool(),soc:{},cardsUsed:[],inv:{},deck8,gen:Date.now(),dead:false,n,onlyDan,mode:opt.mode||'solo',roomCode:opt.code||null,host:!!opt.host,log:[],phase:0,round:0,mx:Promise.resolve(),
+  G={que:newQuePool(),soc:{},cardsUsed:[],inv:{},deck8,mapId:lockedMap.id,gen:Date.now(),dead:false,n,onlyDan,mode:opt.mode||'solo',roomCode:opt.code||null,host:!!opt.host,log:[],phase:0,round:0,mx:Promise.resolve(),
      pl:Array.from({length:n},(_,i)=>{const t=seats[i];return{id:i,name:t?t.name:names[i],human:!!t,uid:t?t.uid:null,pts:0,drew:false,alive:true,up:false,sacrificed:false,role:null,botSkin:0,linh:0}})};
   go('scrGame');$('#end').classList.remove('on');$('#skipBtn').style.display='';
-  stopBgm();startBgm();resetSocialUI();
+  applyMatchMapVisual(lockedMap);updateMapHUD();
+  stopBgm();startBgm();playMapAudio(lockedMap);resetSocialUI();
   if(G.host)setupHost();
   const g=G;gameLoop().catch(e=>{if(e!==ABORT)console.error(e)});
 }
@@ -1968,6 +2196,13 @@ async function runPhase(n){
     await botChain;await G.mx;
   }
   G.phaseTok=null;closeSheet(null);
+  if(n===1&&G.mapId==='thon_linh_u_am'){
+    const hiddenAlive=alive().filter(q=>!q.up);
+    if(hiddenAlive.length){
+      hiddenAlive.forEach(q=>addPts(q,1));
+      log(`🏚️ Thôn Linh U Ám: Qua Giai đoạn 1, người chơi ẩn danh còn sống (${hiddenAlive.map(q=>q.name).join(', ')}) nhận +1 điểm sinh tồn!`);
+    }
+  }
   if(alive().length<=2)G.roundOver=true;
   await gs(400);
 }
@@ -2031,6 +2266,18 @@ async function votePhase(tok){
       if(save){winner.up=true;winner.immortalUsed=true;winner.protectedVote=true;winner.skipVote=true;render();log(`${winner.name} dùng miễn hiến tế. Cuộc bỏ phiếu được thực hiện lại.`);await gs(500);continue}
     }
     winner.sacrificed=true;done.push(winner);flash(winner,'sac');
+    if(G.mapId==='te_dan_giao_uoc'&&Array.isArray(G._lastVoteEliminators)){
+      const voters=G._lastVoteEliminators.map(id=>G.pl[id]).filter(q=>q&&q!==winner);
+      if(voters.length){
+        voters.forEach(q=>addPts(q,1));
+        log(`🕯️ Tế đàn giao ước: Người chơi bỏ phiếu loại ${winner.name} (${voters.map(q=>q.name).join(', ')}) nhận +1 điểm sinh tồn!`);
+      }
+      G._lastVoteEliminators=null;
+    }
+    if(G.mapId==='am_duong_tran'){
+      addPts(winner,2);
+      log(`☯️ Âm Dương Trấn: ${winner.name} bị hiến tế, nhận +2 điểm sinh tồn!`);
+    }
     G.vt=null;$('#vfeed').innerHTML='';
     log(`${winner.name} bị HIẾN TẾ!`);banner('HIẾN TẾ','sac');render();await gs(1600);
     await G.mx;chk(g);
@@ -2091,7 +2338,10 @@ async function voteRound(done,first){
     if(!ids.length){const pool=alive().filter(p=>votable(p));if(!pool.length)return null;log('Không ai bỏ phiếu – chọn ngẫu nhiên.');return rnd(pool)}
     const mx=Math.max(...ids.map(i=>tally[i]));const top=ids.filter(i=>tally[i]===mx).map(i=>G.pl[i]);
     await gs(1200);
-    if(top.length===1)winner=top[0];
+    if(top.length===1){
+      winner=top[0];
+      G._lastVoteEliminators=alive().filter(v=>!v.skipVote&&(G.vt.votes[v.id]||[]).includes(winner.id)).map(v=>v.id);
+    }
     else{tied=top;log('Hòa phiếu! Bỏ phiếu lại.');banner('HÒA PHIẾU – BẦU LẠI','phase2');await gs(1500)}
   }
   if(!winner){const pool=(tied||alive()).filter(p=>votable(p));winner=pool.length?rnd(pool):null}
@@ -2132,6 +2382,10 @@ async function covPhase(tok){
     await exclusive(async()=>{
       await big('ch',cardG.role,`${s.name} ký giao ước`,{noSkin:true});
       if(cardG.sealed){log('Lá bài đã bị phong ấn – vô hiệu!');await gs(800);return}
+      if(G.mapId==='quy_mon_khai_quan'&&!isDan(cardG.role)){
+        addPts(s,1);
+        log(`⚰️ Quỷ Môn Khai Quan: ${s.name} giao ước với ${CHB[cardG.role].n} (không phải Dân), nhận +1 điểm sinh tồn!`);
+      }
       const f=COV[cardG.role];if(f){s.keep=false;await f(s,cardG)}else{log('Lá bài này không có hiệu lực giao ước.');await gs(600)}
     });
     if(G.roundOver)break;
@@ -2139,6 +2393,13 @@ async function covPhase(tok){
   G.cov=false;
   for(const p of alive()){
     if(p.sacrificed){G.grave.push({role:p.role,up:p.up,sealed:false});p.alive=false;p.sacrificed=false;p.role=null;log(`${p.name} bỏ bài vào Mộ và rời cuộc chơi.`);render();await gs(700)}
+  }
+  if(G.mapId==='binh_an_kinh'){
+    const surv=alive();
+    if(surv.length){
+      surv.forEach(q=>addPts(q,1));
+      log(`🏯 Bình An Kinh: Người sống sót qua Giai đoạn 4 (${surv.map(q=>q.name).join(', ')}) nhận +1 điểm sinh tồn!`);
+    }
   }
   render();
   if(alive().length<=2)G.roundOver=true;
@@ -2234,7 +2495,18 @@ async function attack(src,t,opt={}){
   if(t.role==='amtithai'&&!t.immortalUsed&&!opt.pierce){let save=!t.human||((await askP(t,'<h3>👑 Âm Ti Thái Tử</h3><div>Lật ngửa để miễn tử đòn tấn công này?</div><div class="opts"><button data-v="1">Miễn tử</button><button data-v="0">Không dùng</button></div>',8000))==='1');if(save){t.up=true;t.immortalUsed=true;t.skipVote=true;render();log(`${t.name} dùng miễn tử một lần!`);if(opt.reroute){const alt=others(src,q=>!q.up&&q!==t);if(alt.length){const nt=await pickP(src,alt,'Đòn bị chặn – chọn mục tiêu ẩn khác');log(`Đòn đánh bị chặn, chuyển sang ${nt.name}.`);return attack(src,nt,Object.assign({},opt,{reroute:false}))}}return false}}
   flash(t,'red');await gs(600);
   if(immune(t)){log(`${t.name} miễn nhiễm tấn công (Ma Nhân Bất Tử).`);return false}
-  kill(t,`${t.name} bị tiêu diệt!`);await gs(700);return true;
+  kill(t,`${t.name} bị tiêu diệt!`);
+  if(G.mapId==='te_dan_giao_uoc'&&src&&src.id!==undefined&&G.pl[src.id]&&G.pl[src.id]!==t){
+    const elim=G.pl[src.id];
+    addPts(elim,1);
+    log(`🕯️ Tế đàn giao ước: ${elim.name} loại thành công ${t.name}, nhận +1 điểm sinh tồn!`);
+  }
+  if(G.mapId==='huyet_nguyet_tai_uong'&&src&&src.id!==undefined&&G.pl[src.id]){
+    const attacker=G.pl[src.id];
+    addPts(attacker,1);
+    log(`🌑 Huyết Nguyệt Tai Ương: ${attacker.name} hạ mục tiêu, nhận +1 điểm sinh tồn!`);
+  }
+  await gs(700);return true;
 }
 function kill(t,msg){
   if(!t.alive)return;t.alive=false;t.sacrificed=false;
@@ -2297,7 +2569,17 @@ const SK={
    targets.forEach(t=>flash(t,'red'));
    if(targets.length)await gs(600);
    for(const t of targets){
-     if(t.alive)kill(t,`${t.name} bị Thi Sư Lão Bà tiêu diệt.`);
+     if(t.alive){
+       kill(t,`${t.name} bị Thi Sư Lão Bà tiêu diệt.`);
+       if(G.mapId==='te_dan_giao_uoc'){
+         addPts(p,1);
+         log(`🕯️ Tế đàn giao ước: ${p.name} loại thành công ${t.name}, nhận +1 điểm sinh tồn!`);
+       }
+       if(G.mapId==='huyet_nguyet_tai_uong'){
+         addPts(p,1);
+         log(`🌑 Huyết Nguyệt Tai Ương: ${p.name} hạ mục tiêu, nhận +1 điểm sinh tồn!`);
+       }
+     }
    }
    if(p.alive)addPts(p,1);
  },
@@ -2554,7 +2836,7 @@ function leave(){
   clearTimeout(PUBT);PUBT=null;
   onlineRoom=null;lastStart=null;RD=null;
   $('#roomBox').style.display='none';$('#onTop').style.display='flex';
-  G=null;go('scrMenu');
+  G=null;applyBg();updateMapHUD();go('scrMenu');
 }
 
 /* ============ VẼ SÂN CHƠI ============ */
@@ -2883,7 +3165,7 @@ function teardownRt(){clearTimeout(PUBT);PUBT=null;stopVoiceChat();if(window.FB&
 function pubSoon(){if(!G||!G.host||!G.roomCode)return;clearTimeout(PUBT);PUBT=setTimeout(publish,120)}
 function stripImgs(h){return h.replace(/<img\b[^>]*>/gi,'')}
 function snap(g){
-  return{gen:g.gen,n:g.n,onlyDan:g.onlyDan,deck8:g.deck8||[],round:g.round,phase:g.phase,phname:$('#phname').textContent,ticker:$('#ticker').textContent,
+  return{gen:g.gen,n:g.n,onlyDan:g.onlyDan,deck8:g.deck8||[],mapId:g.mapId||'',round:g.round,phase:g.phase,phname:$('#phname').textContent,ticker:$('#ticker').textContent,
     pEnd:g.pEnd||0,over:!!g.over,winners:(g.winners||[]).map(p=>p.id),roster:rosterOf(g),
     grave:g.grave,que:g.que,vt:g.vt,inv:g.inv||{},soc:g.soc||{},
     pl:g.pl.map(p=>({id:p.id,name:p.name,human:p.human,uid:p.uid,pts:p.pts,drew:!!p.drew,alive:p.alive,up:p.up,sacrificed:p.sacrificed,role:p.role,botSkin:p.botSkin||0,linh:p.linh,flash:p.flash||null,note:p.note||null}))};
@@ -2932,12 +3214,14 @@ function setupHost(){
     else if(m.t==='choose'&&G.ask&&G.ask.seat===p.id)G.ask.pick(m.v);
   });
 }
-function startClient(code,mySeat,n,onlyDan,deck8){
+function startClient(code,mySeat,n,onlyDan,deck8,mapId){
   teardownRt();
   ME=mySeat;
-  G={mirror:true,dead:false,mode:'online',roomCode:code,host:false,n,onlyDan,deck8:deck8||[],gen:0,pl:[],grave:[],que:[],soc:{},inv:{}};
+  const lockedMap=(mapId&&MAPB[mapId])?MAPB[mapId]:currentLobbyMap();
+  G={mirror:true,dead:false,mode:'online',roomCode:code,host:false,n,onlyDan,deck8:deck8||[],mapId:lockedMap.id,gen:0,pl:[],grave:[],que:[],soc:{},inv:{}};
   go('scrGame');$('#end').classList.remove('on');$('#skipBtn').style.display='none';
-  stopBgm();startBgm();resetSocialUI();ensureTimer();
+  applyMatchMapVisual(lockedMap);updateMapHUD();
+  stopBgm();startBgm();playMapAudio(lockedMap);resetSocialUI();ensureTimer();
   const my=FBU();
   writeInv();
   window.FB.listenSignal(code,msg=>handleRtcSignal(msg));
@@ -2952,7 +3236,7 @@ function startClient(code,mySeat,n,onlyDan,deck8){
   window.FB.listenRt(code,'state',s=>{
     if(!s||!G||G.dead)return;
     if(G.gen&&s.gen&&s.gen!==G.gen)return;
-    G.gen=s.gen;G.n=s.n;G.onlyDan=s.onlyDan;G.deck8=s.deck8||G.deck8;G.round=s.round;G.phase=s.phase;
+    G.gen=s.gen;G.n=s.n;G.onlyDan=s.onlyDan;G.deck8=s.deck8||G.deck8;if(s.mapId&&MAPB[s.mapId]&&G.mapId!==s.mapId){G.mapId=s.mapId;applyMatchMapVisual(MAPB[s.mapId]);playMapAudio(MAPB[s.mapId]);updateMapHUD()}G.round=s.round;G.phase=s.phase;
     G.pEnd=s.pEnd;G.grave=s.grave||[];G.que=s.que||[];G.vt=s.vt||null;G.roster=s.roster||null;
     const prevSoc=G.soc||{};
     G.soc=Object.assign({},s.soc||{});
@@ -3327,11 +3611,13 @@ $('#scrMenu').addEventListener('scroll',syncMenuScrollButtons,{passive:true});
 window.addEventListener('resize',syncMenuScrollButtons);
 
 /* ============ KHỞI TẠO ============ */
+updateMapHUD();
 syncDeckMountUIs();
 renderLobbyLiveBoard();
 renderLobbyChat();
 loadAll().then(()=>{
   applyBg();
+  updateMapHUD();
   syncDeckMountUIs();
   renderLobbyLiveBoard();
   syncMenuScrollButtons();
