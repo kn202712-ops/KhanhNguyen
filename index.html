@@ -3722,3 +3722,134 @@ loadAll().then(()=>{
 </script>
 </body>
 </html>
+<script>
+// === QUẢN LÝ NHẠC MAP & NHẠC CAO TRÀO (MỐC 4 ĐIỂM SINH TỒN) ===
+const CLIMAX_RETURN_MAP_DELAY = 10000; // Nghỉ 10 giây sau khi hết bài cao trào rồi quay lại nhạc map
+let climaxReturnTimer = null;
+
+function clearClimaxReturnTimer(){
+  clearTimeout(climaxReturnTimer);
+  climaxReturnTimer = null;
+}
+
+function resumeMapAudioAfterClimax(){
+  clearClimaxReturnTimer();
+  climaxOn = false;
+  if(BGM_MUTED || VOL.bgm <= 0.01)return;
+  if(!G || G.dead)return;
+  const curMap = (G.mapId && MAPB && MAPB[G.mapId]) ? MAPB[G.mapId] : currentLobbyMap();
+  if(curMap && typeof playMapAudio === 'function'){
+    playMapAudio(curMap);
+  }
+}
+
+// Ghi đè climax(): tắt nhạc map ngay, phát nhạc cao trào đến hết bài, nghỉ 10s rồi bật lại nhạc map
+const _origClimax = typeof climax === 'function' ? climax : null;
+window.climax = function(){
+  clearClimaxReturnTimer();
+  if(BGM_MUTED || climaxOn)return;
+
+  // Tắt nhạc map và nhạc nền BGM hiện tại ngay lập tức
+  if(typeof stopMapAudio === 'function')stopMapAudio();
+  bgmTok++;
+  bgmCh++;
+  clearAutoUnlock();
+  clearTimeout(bgmTimer);bgmTimer=null;
+  if(typeof disposeAudio === 'function' && bgm){disposeAudio(bgm);bgm=null;}
+
+  const list = ['cl1','cl2','cl3']
+    .map(k => (typeof getSnd === 'function' ? getSnd('snd:'+k) : (U['snd:'+k] || repoSndUrl('snd:'+k))))
+    .filter(src => src && !BGM_BAD[src]);
+
+  if(!list.length){
+    resumeMapAudioAfterClimax();
+    return;
+  }
+
+  for(let j = list.length - 1; j > 0; j--){
+    const r = Math.random() * (j + 1) | 0;
+    [list[j], list[r]] = [list[r], list[j]];
+  }
+
+  climaxOn = true;
+  const my = ++clCh;
+  let i = 0;
+
+  const scheduleMapReturn = () => {
+    clearClimaxReturnTimer();
+    climaxReturnTimer = setTimeout(() => {
+      if(my !== clCh)return;
+      resumeMapAudioAfterClimax();
+    }, CLIMAX_RETURN_MAP_DELAY);
+  };
+
+  const playNextClimax = () => {
+    if(my !== clCh || BGM_MUTED){
+      climaxOn = false;
+      return;
+    }
+    if(i >= list.length){
+      scheduleMapReturn();
+      return;
+    }
+
+    const src = list[i++];
+    const a = new Audio(src);
+    a.volume = VOL.bgm;
+    if(G)G.cl = a;
+
+    let finished = false;
+    const onEnded = () => {
+      if(finished || my !== clCh)return;
+      finished = true;
+      if(typeof disposeAudio === 'function')disposeAudio(a);
+      if(G && G.cl === a)G.cl = null;
+      scheduleMapReturn();
+    };
+
+    const onError = () => {
+      if(finished || my !== clCh)return;
+      finished = true;
+      BGM_BAD[src] = 1;
+      if(typeof disposeAudio === 'function')disposeAudio(a);
+      if(G && G.cl === a)G.cl = null;
+      if(i < list.length){
+        playNextClimax();
+      }else{
+        scheduleMapReturn();
+      }
+    };
+
+    a.addEventListener('ended', onEnded, {once:true});
+    a.addEventListener('error', onError, {once:true});
+
+    const pr = a.play();
+    if(pr && typeof pr.catch === 'function'){
+      pr.catch(err => {
+        if(finished || my !== clCh)return;
+        if(err && err.name === 'NotAllowedError'){
+          const unlock = () => {
+            document.removeEventListener('pointerdown', unlock, true);
+            if(finished || my !== clCh || BGM_MUTED)return;
+            a.play().catch(onError);
+          };
+          document.addEventListener('pointerdown', unlock, true);
+        }else{
+          onError();
+        }
+      });
+    }
+  };
+
+  playNextClimax();
+};
+
+// Đảm bảo dọn timer khi dừng nhạc hoặc thoát trận
+const _origStopBgm = typeof stopBgm === 'function' ? stopBgm : null;
+if(_origStopBgm){
+  window.stopBgm = function(){
+    clearClimaxReturnTimer();
+    return _origStopBgm.apply(this, arguments);
+  };
+}
+    </script>
