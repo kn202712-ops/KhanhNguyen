@@ -4048,58 +4048,86 @@ if(_origStopBgm){
 }
     </script>
 <script>
-// === KHOÁ CHẶT NHẠC MAP KHI NHẠC CAO TRÀO CHƯA HẾT ===
 (function(){
-  function hasActiveClimax(){
-    const playingClimax = !!(typeof G !== 'undefined' && G && G.cl && !G.cl.paused && !G.cl.ended);
-    return !!(typeof climaxOn !== 'undefined' && climaxOn) || playingClimax;
+  const MAP_RESUME_AFTER_CLIMAX_MS = 10000;
+  let climaxActive = false;
+  let mapResumeTimer = null;
+  let climaxWatchTimer = null;
+
+  function clearMapResume(){
+    clearTimeout(mapResumeTimer);
+    mapResumeTimer = null;
+    clearInterval(climaxWatchTimer);
+    climaxWatchTimer = null;
   }
 
-  function forceMuteMapAudio(){
-    if(typeof stopMapAudio === 'function'){
-      stopMapAudio();
-    }
-    if(typeof MAP_AUDIO !== 'undefined' && MAP_AUDIO){
-      try{
-        MAP_AUDIO.pause();
-        MAP_AUDIO.currentTime = 0;
-        MAP_AUDIO.src = '';
-      }catch(e){}
-      MAP_AUDIO = null;
-    }
-    if(typeof MAP_AUDIO_ID !== 'undefined'){
-      MAP_AUDIO_ID = null;
-    }
+  function silenceMapNow(){
+    clearTimeout(mapResumeTimer);
+    mapResumeTimer = null;
+    if(typeof stopMapAudio === 'function') stopMapAudio();
   }
 
-  const _origPlayMapAudio = typeof window.playMapAudio === 'function' ? window.playMapAudio : null;
-  if(_origPlayMapAudio){
+  function scheduleMapAfterClimaxEnds(){
+    clearInterval(climaxWatchTimer);
+    climaxWatchTimer = null;
+    clearTimeout(mapResumeTimer);
+    mapResumeTimer = setTimeout(() => {
+      mapResumeTimer = null;
+      if(climaxActive) return;
+      if(typeof BGM_MUTED !== 'undefined' && BGM_MUTED) return;
+      if(typeof VOL !== 'undefined' && VOL.bgm <= 0.01) return;
+      if(!G || G.dead) return;
+      const curMap = (G.mapId && typeof MAPB !== 'undefined' && MAPB[G.mapId])
+        ? MAPB[G.mapId]
+        : (typeof currentLobbyMap === 'function' ? currentLobbyMap() : null);
+      if(curMap && typeof playMapAudio === 'function'){
+        playMapAudio(curMap);
+      }
+    }, MAP_RESUME_AFTER_CLIMAX_MS);
+  }
+
+  function waitClimaxFinishThenStart10s(){
+    clearInterval(climaxWatchTimer);
+    climaxWatchTimer = setInterval(() => {
+      const hasPlayingClimax = !!(window.G && G.cl && !G.cl.paused && !G.cl.ended);
+      const stillClimaxFlag = (typeof climaxOn !== 'undefined' && climaxOn) || hasPlayingClimax;
+      if(!stillClimaxFlag){
+        climaxActive = false;
+        scheduleMapAfterClimaxEnds();
+      }
+    }, 250);
+  }
+
+  if(typeof window.playMapAudio === 'function'){
+    const _playMapAudio = window.playMapAudio;
     window.playMapAudio = function(m){
-      if(hasActiveClimax()){
-        forceMuteMapAudio();
+      const hasPlayingClimax = !!(window.G && G.cl && !G.cl.paused && !G.cl.ended);
+      if(climaxActive || mapResumeTimer || hasPlayingClimax || (typeof climaxOn !== 'undefined' && climaxOn)){
+        silenceMapNow();
         return;
       }
-      return _origPlayMapAudio.apply(this, arguments);
+      return _playMapAudio.apply(this, arguments);
     };
   }
 
-  const _origResumeMap = typeof window.resumeMapAudioAfterClimax === 'function' ? window.resumeMapAudioAfterClimax : null;
-  if(_origResumeMap){
-    window.resumeMapAudioAfterClimax = function(){
-      if(hasActiveClimax()){
-        forceMuteMapAudio();
-        return;
-      }
-      return _origResumeMap.apply(this, arguments);
+  if(typeof window.climax === 'function'){
+    const _climax = window.climax;
+    window.climax = function(){
+      climaxActive = true;
+      silenceMapNow();
+      const ret = _climax.apply(this, arguments);
+      waitClimaxFinishThenStart10s();
+      return ret;
     };
   }
 
-  // Chốt kiểm tra định kỳ: nếu nhạc cao trào chưa hết mà nhạc map lọt vào thì ngắt ngay
-  setInterval(() => {
-    if(hasActiveClimax()){
-      forceMuteMapAudio();
-    }
-  }, 200);
+  if(typeof window.stopBgm === 'function'){
+    const _stopBgm = window.stopBgm;
+    window.stopBgm = function(){
+      climaxActive = false;
+      clearMapResume();
+      return _stopBgm.apply(this, arguments);
+    };
+  }
 })();
 </script>
-
