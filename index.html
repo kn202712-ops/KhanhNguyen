@@ -4047,3 +4047,59 @@ if(_origStopBgm){
   };
 }
     </script>
+<script>
+// === KHOÁ CHẶT NHẠC MAP KHI NHẠC CAO TRÀO CHƯA HẾT ===
+(function(){
+  function hasActiveClimax(){
+    const playingClimax = !!(typeof G !== 'undefined' && G && G.cl && !G.cl.paused && !G.cl.ended);
+    return !!(typeof climaxOn !== 'undefined' && climaxOn) || playingClimax;
+  }
+
+  function forceMuteMapAudio(){
+    if(typeof stopMapAudio === 'function'){
+      stopMapAudio();
+    }
+    if(typeof MAP_AUDIO !== 'undefined' && MAP_AUDIO){
+      try{
+        MAP_AUDIO.pause();
+        MAP_AUDIO.currentTime = 0;
+        MAP_AUDIO.src = '';
+      }catch(e){}
+      MAP_AUDIO = null;
+    }
+    if(typeof MAP_AUDIO_ID !== 'undefined'){
+      MAP_AUDIO_ID = null;
+    }
+  }
+
+  const _origPlayMapAudio = typeof window.playMapAudio === 'function' ? window.playMapAudio : null;
+  if(_origPlayMapAudio){
+    window.playMapAudio = function(m){
+      if(hasActiveClimax()){
+        forceMuteMapAudio();
+        return;
+      }
+      return _origPlayMapAudio.apply(this, arguments);
+    };
+  }
+
+  const _origResumeMap = typeof window.resumeMapAudioAfterClimax === 'function' ? window.resumeMapAudioAfterClimax : null;
+  if(_origResumeMap){
+    window.resumeMapAudioAfterClimax = function(){
+      if(hasActiveClimax()){
+        forceMuteMapAudio();
+        return;
+      }
+      return _origResumeMap.apply(this, arguments);
+    };
+  }
+
+  // Chốt kiểm tra định kỳ: nếu nhạc cao trào chưa hết mà nhạc map lọt vào thì ngắt ngay
+  setInterval(() => {
+    if(hasActiveClimax()){
+      forceMuteMapAudio();
+    }
+  }, 200);
+})();
+</script>
+
