@@ -39,8 +39,6 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
 .shop-cards-30 .gcard .card{flex:1;min-height:0}
 .shop-cards-30 .gcard .cnt-badge{font-size:1.75cqw;padding:.12cqw .55cqw;top:.25cqw;right:.25cqw;border-radius:.8cqw}
 .shop-cards-30 .gcard .small{font-size:1.8cqw;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;margin-top:.25cqw}
-.shop-req-toggle{display:flex;align-items:center;gap:1.3cqw;background:rgba(46,5,5,.88);border:.35cqw solid rgba(232,185,48,.55);border-radius:1.6cqw;padding:1.2cqw 1.6cqw;font-size:2.55cqw;cursor:pointer}
-.shop-req-toggle input{width:3.4cqw;height:3.4cqw;accent-color:#ffd24a;flex:none}
 
 /* Bộ tướng 8 lá trước trận */
 .deck-box{background:rgba(28,3,3,.82);border:.45cqw solid var(--gold);border-radius:2.2cqw;padding:2.2cqw;display:flex;flex-direction:column;gap:1.8cqw;box-shadow:inset 0 0 3cqw #000a}
@@ -368,7 +366,7 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
   <div class="hd"><button data-go="scrMenu">⬅</button><h2>LUẬT CHƠI</h2></div>
   <div class="panel rules">
     <p>Trước khi bắt đầu trận, bạn có thể chọn sẵn <b>Bộ tướng 8 lá nhân vật</b> (mọi nhân vật đều có thể chọn tự do) để kết hợp đưa vào pool chia bài của trận đấu.</p>
-    <p>Số lá bài = số người + 2. Mỗi người nhận 1 lá nhân vật ẩn, 2 lá còn lại úp xuống <b>Mộ</b>. Người chơi có thể tùy chọn nhân vật đưa vào trận ngay trong <b>Gian hàng (Kho thẻ)</b> hoặc phòng chờ mà không bắt buộc phải có 4 nhân vật Oán Linh, Thầy Pháp, Vong Hồn và Linh Đăng Sư (có thể bật lại tùy chọn bắt buộc nếu muốn); phần còn lại lấy từ các nhân vật/Dân Làng khác. Các nhân vật khác xuất hiện cho máy hoặc khi người chơi dùng thẻ nhận từ Gacha/Quay skin sau trận (tối đa 5 thẻ giống nhau và tối đa 30 thẻ trong kho). Skin xuất hiện tự nhiên cho máy; người chơi muốn sở hữu phải quay skin. Người thắng chọn 3 hồn nhân thường hoặc quay ngẫu nhiên (70% hồn nhân thường, 30% lá có skin); người thua nhận 2 lá quay ngẫu nhiên chỉ là nhân vật thẻ mặc định. Mọi lá thẻ đều tiêu hao như bình thường sau khi dùng.</p>
+    <p>Số lá bài = số người + 2. Mỗi người nhận 1 lá nhân vật ẩn, 2 lá còn lại úp xuống <b>Mộ</b>. Người chơi tự do chọn tối đa 8 lá đưa vào trận ngay trong <b>Gian hàng (Kho thẻ)</b> hoặc phòng chờ, không có nhân vật nào bắt buộc; nếu trận cần ít hơn số lá đã chọn thì lấy ngẫu nhiên trong bộ, nếu cần nhiều hơn thì phần còn lại lấy từ các nhân vật/Dân Làng khác. Các nhân vật khác xuất hiện cho máy hoặc khi người chơi dùng thẻ nhận từ Gacha/Quay skin sau trận (tối đa 5 thẻ giống nhau và tối đa 30 thẻ trong kho). Skin xuất hiện tự nhiên cho máy; người chơi muốn sở hữu phải quay skin. Người thắng chọn 3 hồn nhân thường hoặc quay ngẫu nhiên (70% hồn nhân thường, 30% lá có skin); người thua nhận 2 lá quay ngẫu nhiên chỉ là nhân vật thẻ mặc định. Mọi lá thẻ đều tiêu hao như bình thường sau khi dùng.</p>
     <p><b>Giai đoạn 1 – Chỉ Điểm Soi Hồn</b> (15s): kỹ năng điều tra, lật bài.</p>
     <p><b>Giai đoạn 2 – Hiến Tế Mê Muội</b> (30s): chạm chấm vàng trên thẻ để bầu 1 trong tất cả người còn sống (trừ bản thân); số phiếu hiển thị công khai ngay trên thẻ. Người cao phiếu nhất bị hiến tế (xoay ngang). Hòa thì bầu lại – vẫn được bầu bất kỳ người sống nào, trừ bản thân. Khi <b>Lão Dân Gian Xảo</b> kích hoạt: bỏ phiếu 2 đợt liên tiếp, hiến tế 2 người (đợt 2 không bầu được người đã bị hiến tế).</p>
     <p><b>Giai đoạn 3 – Trấn Oán Diệt Hồn</b> (15s): kỹ năng phong ấn, tấn công.</p>
@@ -1249,7 +1247,6 @@ const CHD=[
 for(let i=2;i<=7;i++)CHD.push(['dan'+i,'Dân Làng '+i,'🧑‍🌾',0,'Không có kỹ năng, chỉ bỏ phiếu hiến tế.','Xin hãy tin tôi, tôi chỉ là dân thường!']);
 const CH=CHD.map(a=>({id:a[0],n:a[1],e:a[2],ph:a[3],d:a[4],l:a[5]}));
 const CHB=Object.fromEntries(CH.map(c=>[c.id,c]));
-const REQ=['thayphap','vonghon','oanlinh','linhdang'];
 const DAN=['dan','dan2','dan3','dan4','dan5','dan6','dan7'];
 const DEF4=['dan','thayphap','vonghon','oanlinh','linhdang'];
 const isDan=r=>/^dan\d?$/.test(r||'');
@@ -1274,18 +1271,6 @@ const PHT=[0,15,30,15,15];
 
 /* ============ BỘ TƯỚNG 8 LÁ TRƯỚC TRẬN ============ */
 const DECK8_KEY='gul_deck8_v1';
-const REQ4_KEY='gul_req_base4_v1';
-let REQUIRE_BASE4=false;
-try{
-  const savedReq4=localStorage.getItem(REQ4_KEY);
-  if(savedReq4!==null)REQUIRE_BASE4=savedReq4==='1';
-}catch(e){}
-function setRequireBase4(val){
-  REQUIRE_BASE4=!!val;
-  try{localStorage.setItem(REQ4_KEY,REQUIRE_BASE4?'1':'0')}catch(e){}
-  syncDeckMountUIs();
-  if($('#scrShop')&&$('#scrShop').classList.contains('on'))renderShop();
-}
 let DECK8=['thayphap','vonghon','oanlinh','linhdang','daophu','mihon','dichdung','laoong'];
 let DECK_FILTER='all', DECK_QUERY='';
 try{
@@ -1577,7 +1562,7 @@ function loserReward(){
   const drawn=[];
   for(let k=0;k<2;k++){
     if(inventoryCount()>=MAX_TOTAL_CARDS)break;
-    const basePool=REQUIRE_BASE4?REQ:CH.filter(c=>!isDan(c.id)).map(c=>c.id);
+    const basePool=CH.filter(c=>!isDan(c.id)).map(c=>c.id);
     const pool=basePool.filter(id=>countOf(id)<MAX_SAME_CARDS);
     if(!pool.length)break;
     const id=rnd(pool);
@@ -1649,7 +1634,6 @@ function renderShop(){
     <button id="btnSpinSkin" ${gachaRemaining()<=0?'disabled':''} style="background:linear-gradient(#ffe58a,#e0a000);color:#5a0000;padding:1.2cqw 2cqw;font-size:2.5cqw">🎰 QUAY SKIN (${gachaRemaining()}/${GACHA_DAILY_LIMIT})</button>
   </div>
   <div class="shop-cards-30">${l.length?l.map(id=>`<div class="gcard" data-id="${id}" title="${CHB[id].n} (×${countOf(id)}/${MAX_SAME_CARDS})"><div class="cnt-badge">×${countOf(id)}/${MAX_SAME_CARDS}</div>${cardEl('ch',id,true)}<div class="small">${CHB[id].n}</div></div>`).join(''):'<div class="small" style="grid-column:1/-1">Chưa có thẻ trong kho. Hãy quay skin hoặc nhận thưởng cuối trận.</div>'}</div>
-  <label class="shop-req-toggle"><input type="checkbox" id="chkRequireBase4" ${REQUIRE_BASE4?'checked':''}><span>Bắt buộc có 4 nhân vật cơ bản (Oán Linh, Thầy Pháp, Vong Hồn, Linh Đăng Sư) trong trận — <b>${REQUIRE_BASE4?'Đang bật':'Đang tắt (Tùy chọn tự do)'}</b></span></label>
   <div id="shopDeckMount"></div>`;
   const btn=$('#btnSpinSkin');
   if(btn)btn.onclick=async()=>{
@@ -1659,8 +1643,6 @@ function renderShop(){
       renderShop();
     }
   };
-  const chk=$('#chkRequireBase4');
-  if(chk)chk.onchange=e=>setRequireBase4(e.target.checked);
   $('#collectionInfo').querySelectorAll('.gcard[data-id]').forEach(el=>{
     el.onclick=()=>shopDetail(el.dataset.id);
   });
@@ -2163,13 +2145,7 @@ function deal(){
     return null;
   };
 
-  slots.forEach((pos,k)=>{
-    if(REQUIRE_BASE4&&k<REQ.length){
-      const reqId=REQ[k];
-      usedSet.add(reqId);
-      cards[pos]=reqId;
-      return;
-    }
+  slots.forEach(pos=>{
     const fromDeck=pullCard(chosenDeck);
     if(fromDeck){
       cards[pos]=fromDeck;
