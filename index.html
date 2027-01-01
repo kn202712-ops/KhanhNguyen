@@ -4609,11 +4609,11 @@ if(_origStopBgm){
   function play(k,url,pos,loop){
     const a=CH_A[k];
     WANT[k]=true;
-    const seek=()=>{if(Math.abs(a.currentTime-a._pos())>1.5)a.currentTime=a._pos()};
+    const seek=()=>{if(Math.abs(a.currentTime-a._pos())>1.5){a._seekAt=Date.now();a.currentTime=a._pos()}};
     const at=Date.now();a._pos=()=>{const t=pos+(Date.now()-at)/1000;return loop&&a.duration?t%a.duration:t};
     a.loop=loop;a.volume=VOL.bgm;
     if(a._url!==url||a.error){a._url=url;a.onloadedmetadata=seek;a.src=url}
-    else if(a.readyState>=1)seek();
+    else if(a.readyState>=3&&!a.seeking&&Date.now()-(a._seekAt||0)>8000)seek(); /* đang tải/tua thì không tua tiếp, tránh giật */
     if(a.paused&&!a.ended)a.play().catch(()=>{}); /* trình duyệt chặn: thử lại ở nhịp sau / khi chạm màn hình */
   }
   document.addEventListener('pointerdown',()=>{
