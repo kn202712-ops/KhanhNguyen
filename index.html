@@ -4192,43 +4192,6 @@ if(_origStopBgm){
   });
   box.addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(!b||b.disabled)return;go('scrOnline');joinRoomByCode(b.dataset.room)});
 
-  /* ===== Đồng bộ nhạc: máy điều phối (bot ẩn) phát, máy khác canh theo ===== */
-  const now=()=>Date.now()+((window.FB&&window.FB.offset)||0);
-  const src=k=>getSnd('snd:'+k);
-  const keyOf=(a,keys)=>a&&keys.find(k=>new URL(src(k),location.href).href===a.src);
-  const live=a=>a&&!a.paused&&!a.ended;
-
-  setInterval(()=>{
-    if(!G||G.dead||BGM_MUTED||VOL.bgm<=0.01)return;
-    /* nhạc bị trình duyệt tạm dừng thì phát lại */
-    for(const a of [MAP_AUDIO,bgm,G.cl])if(a&&a.paused&&!a.ended)a.play().catch(()=>{});
-    if(!G.host||!G.roomCode||!window.FB)return;
-    const m={ts:now()};
-    if(live(MAP_AUDIO))m.map={pos:MAP_AUDIO.currentTime};
-    const b=keyOf(bgm,['bgm','bgm2']);if(b&&live(bgm))m.bgm={k:b,pos:bgm.currentTime};
-    const c=keyOf(G.cl,['cl1','cl2','cl3']);if(c&&live(G.cl))m.cl={k:c,pos:G.cl.currentTime};
-    window.FB.rt(G.roomCode,'music',m);
-  },3000);
-
-  function align(a,info,late,key){
-    if(!info||!live(a))return; /* chỉ chỉnh khi máy này đang phát */
-    const seek=()=>{let t=info.pos+late;if(a.loop&&a.duration)t%=a.duration;if(isFinite(a.duration)&&t<a.duration&&Math.abs(a.currentTime-t)>1.5)a.currentTime=t};
-    if(key&&new URL(src(key),location.href).href!==a.src){
-      a.src=src(key);a.addEventListener('loadedmetadata',seek,{once:true});a.play().catch(()=>{});
-    }else seek();
-  }
-  const _startClient=startClient;
-  window.startClient=function(code){
-    _startClient.apply(this,arguments);
-    window.FB.listenRt(code,'music',m=>{
-      if(!m||!G||G.host||G.dead)return;
-      const late=Math.max(0,(now()-m.ts)/1000);
-      if(late>10)return;
-      align(MAP_AUDIO,m.map,late);
-      align(bgm,m.bgm,late,m.bgm&&m.bgm.k);
-      align(G.cl,m.cl,late,m.cl&&m.cl.k);
-    });
-  };
 })();
 </script>
 
@@ -4559,5 +4522,136 @@ if(_origStopBgm){
   const draw=window.render;
   window.render=function(){const r=draw.apply(this,arguments);sync();watch();return r};
   setInterval(sync,300);
+})();
+</script>
+<script>
+(function(){
+  /* ===== BOT ẨN ĐIỀU PHỐI ÂM THANH (chỉ trận Online) =====
+     Bot ẩn ghi 1 "bản điều phối" vào rooms/<mã>/rt/music: {gen,start,map,cl}.
+     Mọi máy (kể cả máy đang chạy bot) chỉ phát theo bản này, tính vị trí theo giờ máy chủ.
+     Nút tắt nhạc / âm lượng vẫn riêng từng máy và không ảnh hưởng máy khác. */
+  const GAP=10; /* giây nghỉ giữa các bài và sau nhạc cao trào */
+  const online=()=>!!(G&&G.mode==='online'&&G.roomCode);
+  const now=()=>Date.now()+((window.FB&&window.FB.offset)||0);
+  const snd=k=>getSnd('snd:'+k);
+
+  /* Độ dài bài: undefined = đang tải, 0 = không có file */
+  const DUR={};
+  function dur(url){
+    if(!url)return 0;
+    if(url in DUR)return DUR[url];
+    DUR[url]=undefined;
+    const p=new Audio();p.preload='metadata';
+    p.onloadedmetadata=()=>{DUR[url]=isFinite(p.duration)?p.duration:0};
+    p.onerror=()=>{DUR[url]=0;setTimeout(()=>{if(DUR[url]===0)delete DUR[url]},15000)}; /* thử lại sau khi lỗi mạng */
+    p.src=url;
+    return undefined;
+  }
+
+  /* 3 kênh phát cố định */
+  const CH_A={map:new Audio(),bgm:new Audio(),cl:new Audio()};
+  const WANT={};
+  function silence(k){WANT[k]=false;const a=CH_A[k];if(!a.paused)a.pause()}
+  function silenceAll(){Object.keys(CH_A).forEach(silence)}
+  function play(k,url,pos,loop){
+    const a=CH_A[k];
+    WANT[k]=true;
+    const seek=()=>{if(Math.abs(a.currentTime-a._pos())>1.5)a.currentTime=a._pos()};
+    const at=Date.now();a._pos=()=>{const t=pos+(Date.now()-at)/1000;return loop&&a.duration?t%a.duration:t};
+    a.loop=loop;a.volume=VOL.bgm;
+    if(a._url!==url||a.error){a._url=url;a.onloadedmetadata=seek;a.src=url}
+    else if(a.readyState>=1)seek();
+    if(a.paused&&!a.ended)a.play().catch(()=>{}); /* trình duyệt chặn: thử lại ở nhịp sau / khi chạm màn hình */
+  }
+  document.addEventListener('pointerdown',()=>{
+    for(const k in CH_A)if(WANT[k]&&CH_A[k].paused)CH_A[k].play().catch(()=>{});
+  },true);
+
+  /* ---- Phần của bot ẩn: quyết định phát gì ---- */
+  let lastSent='',lastAt=0;
+  function send(force){
+    if(!G.host||!window.FB||!G.music)return;
+    const s=JSON.stringify(G.music);
+    if(!force&&s===lastSent&&Date.now()-lastAt<5000)return;
+    lastSent=s;lastAt=Date.now();
+    window.FB.rt(G.roomCode,'music',G.music);
+  }
+  function conduct(){
+    if(!G.music||G.music.gen!==G.gen)G.music={gen:G.gen,start:now(),map:G.mapId,cl:null};
+    G.music.map=G.mapId;
+    send();
+  }
+
+  /* ---- Phần của mọi máy: phát đúng theo bản điều phối ---- */
+  function render_(m){
+    const mp=MAPB[m.map],mapUrl=mp?mapSndUrl(mp):'';
+    const playMap=sec=>{const d=dur(mapUrl);if(d)play('map',mapUrl,sec%d,true);else silence('map')};
+    const t=Math.max(0,(now()-m.start)/1000);
+
+    if(m.cl){ /* cao trào: tắt nhạc map + nền, hết bài nghỉ 10s rồi về nhạc map */
+      silence('bgm');
+      const keys=[m.cl.k,'cl1','cl2','cl3'];
+      if(keys.some(k=>dur(snd(k))===undefined)){silence('map');silence('cl');return}
+      const k=keys.find(k=>dur(snd(k))>0),d=k?dur(snd(k)):0;
+      const e=Math.max(0,(now()-m.cl.at)/1000),back=k?d+GAP:0;
+      if(k&&e<d){silence('map');play('cl',snd(k),e,false)}
+      else{silence('cl');if(e<back)silence('map');else playMap(e-back)}
+      return;
+    }
+    silence('cl');
+    playMap(t);
+    const urls=[snd('bgm'),snd('bgm2')];
+    if(urls.some(u=>dur(u)===undefined)){silence('bgm');return}
+    const list=urls.filter(u=>dur(u)>0);
+    if(!list.length){silence('bgm');return}
+    let x=t%list.reduce((s,u)=>s+dur(u)+GAP,0);
+    for(const u of list){
+      const d=dur(u);
+      if(x<d){play('bgm',u,x,false);return}
+      if(x<d+GAP)break;
+      x-=d+GAP;
+    }
+    silence('bgm');
+  }
+
+  function tick(){
+    if(!online()||G.dead){silenceAll();return}
+    ['bgm','bgm2','cl1','cl2','cl3'].forEach(k=>dur(snd(k)));
+    if(G.host&&G.gen)conduct();
+    if(!G.music||BGM_MUTED||VOL.bgm<=0.01){silenceAll();return}
+    render_(G.music);
+  }
+  setInterval(tick,500);
+
+  /* Trong trận Online, các hàm nhạc cũ không được tự phát nữa */
+  const wrap=(name,fn)=>{const old=window[name];window[name]=function(){return fn(old,this,arguments)}};
+  const soloOnly=(old,self,args)=>online()?undefined:old.apply(self,args);
+  wrap('startBgm',soloOnly);
+  wrap('playMapAudio',soloOnly);
+  wrap('stopBgm',(old,self,args)=>{silenceAll();return old.apply(self,args)});
+  wrap('climax',(old,self,args)=>{
+    if(!online())return old.apply(self,args);
+    if(!G.host)return; /* máy người chơi nhận cao trào qua bản điều phối */
+    conduct();
+    if(G.music.cl)return;
+    const all=['cl1','cl2','cl3'],ok=all.filter(k=>dur(snd(k))>0);
+    G.music.cl={k:rnd(ok.length?ok:all),at:now()};
+    send(true);tick();
+  });
+  /* Tiếng lật bài, bỏ phiếu: bot ẩn phát cho mọi máy */
+  wrap('sfx',(old,self,args)=>{
+    const k=args[0];
+    if(online()&&G.host&&(k==='flip'||k==='yellow'))bcast({t:'sfx',k});
+    return old.apply(self,args);
+  });
+
+  /* Nhận bản điều phối (cũng giữ lại để máy tiếp quản bot ẩn phát tiếp đúng chỗ) */
+  wrap('startClient',(old,self,args)=>{
+    old.apply(self,args);
+    window.FB.listenRt(args[0],'music',m=>{
+      if(!m||!G||G.host||G.dead||(G.gen&&m.gen!==G.gen))return;
+      G.music=m;tick();
+    });
+  });
 })();
 </script>
