@@ -4596,16 +4596,22 @@ if(_origStopBgm){
     if(!url)return 0;
     if(url in DUR)return DUR[url];
     DUR[url]=undefined;
+    probe(url);
+    return undefined;
+  }
+  function probe(url){
     const p=new Audio();p.preload='metadata';
     p.onloadedmetadata=()=>{DUR[url]=isFinite(p.duration)?p.duration:0};
-    p.onerror=()=>{DUR[url]=0;setTimeout(()=>{if(DUR[url]===0)delete DUR[url]},15000)}; /* thử lại sau khi lỗi mạng */
+    p.onerror=()=>{DUR[url]=0;setTimeout(()=>probe(url),15000)}; /* thử lại ngầm, vẫn giữ 0 nên không ngắt nhạc */
     p.src=url;
-    return undefined;
   }
 
   /* 3 kênh phát cố định */
   const CH_A={map:new Audio(),bgm:new Audio(),cl:new Audio()};
   const WANT={};
+  Object.keys(CH_A).forEach(k=>CH_A[k].addEventListener('pause',()=>{
+    setTimeout(()=>{const a=CH_A[k];if(WANT[k]&&a.paused&&!a.ended)a.play().catch(()=>{})},150);
+  }));
   function silence(k){WANT[k]=false;const a=CH_A[k];if(!a.paused)a.pause()}
   function silenceAll(){Object.keys(CH_A).forEach(silence)}
   function play(k,url,pos,loop){
@@ -4615,7 +4621,7 @@ if(_origStopBgm){
     const at=Date.now();a._pos=()=>{const t=pos+(Date.now()-at)/1000;return loop&&a.duration?t%a.duration:t};
     a.loop=loop;a.volume=VOL.bgm;
     if(a._url!==url||a.error){a._url=url;a.onloadedmetadata=seek;a.src=url}
-    else if(a.readyState>=3&&!a.seeking&&Date.now()-(a._seekAt||0)>8000)seek(); /* đang tải/tua thì không tua tiếp, tránh giật */
+    else if(a.paused&&a.readyState>=3&&!a.seeking&&Date.now()-(a._seekAt||0)>8000)seek(); /* đang tải/tua thì không tua tiếp, tránh giật */
     if(a.paused&&!a.ended)a.play().catch(()=>{}); /* trình duyệt chặn: thử lại ở nhịp sau / khi chạm màn hình */
   }
   document.addEventListener('pointerdown',()=>{
@@ -4650,7 +4656,9 @@ if(_origStopBgm){
       if(keys.some(k=>dur(snd(k))===undefined)){silence('map');silence('cl');return}
       const k=keys.find(k=>dur(snd(k))>0),d=k?dur(snd(k)):0;
       const e=Math.max(0,(now()-m.cl.at)/1000),back=k?d+GAP:0;
-      if(k&&e<d){silence('map');play('cl',snd(k),e,false)}
+      const c=CH_A.cl,tail=k&&e>=d&&e<d+GAP&&WANT.cl&&!c.paused&&!c.ended; /* trễ tải: cho phát nốt */
+      if(tail)silence('map');
+      else if(k&&e<d){silence('map');play('cl',snd(k),e,false)}
       else{silence('cl');if(e<back)silence('map');else playMap(e-back)}
       return;
     }
