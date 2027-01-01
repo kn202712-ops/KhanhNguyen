@@ -358,7 +358,7 @@ h1.title{font-size:12cqw;line-height:1.05;text-align:center;color:#ffd24a;text-s
       <div class="descbox" style="min-height:0;max-height:none;width:100%;text-align:center">Mã phòng<br><b id="roomCode" style="font-size:9cqw;color:#ffd24a;letter-spacing:1cqw"></b>
       <div class="small" id="roomStatus">Đang đồng bộ Firebase Realtime Database... Ghế trống sẽ do máy lấp.</div></div>
       <label>Số người chơi</label>
-      <select id="onN"><option value="4">3 người + 1 bot</option><option value="5">4 người + 1 bot</option><option value="6">5 người + 1 bot</option><option value="7">6 người + 1 bot</option><option value="8" selected>7 người + 1 bot</option></select>
+      <select id="onN"><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select>
       <div id="onRoomDeckMount"></div>
       <label style="display:none"><input type="checkbox" id="onDan" style="width:auto"> Phần còn lại chỉ là Dân làng</label>
       <button id="onStart">⚔ BẮT ĐẦU TRẬN</button>
@@ -493,7 +493,7 @@ window.FB={
     const pl=data.players||{};
     if(data.status==='ended')return {ok:false,msg:'Phòng đã đóng'};
     if(data.status==='playing'&&!pl[uid])return {ok:false,msg:'Ván đã bắt đầu'};
-    if(Object.keys(pl).length>=(data.n||8)-1&&!pl[uid])return {ok:false,msg:'Phòng đã đủ người'};
+    if(Object.keys(pl).length>=(data.n||6)&&!pl[uid])return {ok:false,msg:'Phòng đã đủ người'};
     await set(ref(db,`rooms/${code}/players/${uid}`),{uid,name:playerName,joinedAt:Date.now()});
     onDisconnect(ref(db,`rooms/${code}/players/${uid}`)).remove().catch(()=>{});
     return {ok:true,data};
@@ -650,7 +650,7 @@ window.FB={
           hostName:(hostObj&&hostObj.name)||'Chủ phòng',
           playerCount:players.length,
           names:players.map(p=>String(p.name||'Ẩn danh')),
-          maxPlayers:+(d.n||8)-1,
+          maxPlayers:+(d.n||6),
           status:d.status||'lobby',
           createdAt:+(d.createdAt||d.startedAt||now),
           updatedAt:+(d.startedAt||d.createdAt||now)
@@ -974,8 +974,9 @@ function applyBg(){
 async function persistAll(){let ok=false;try{ok=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false}catch(e){}toast(ok?'✔ Đã lưu vĩnh viễn trên thiết bị':'✔ Đã lưu (trình duyệt có thể xóa nếu thiếu dung lượng)')}
 
 /* ============ ÂM THANH (KHÓA KÊNH ĐƠN BGM_CH) ============ */
-const VOL_KEY='gul_vol_v1';
-let VOL={sfx:0.85,bgm:0.55};
+const VOL_KEY='gul_vol_v2';
+let VOL={sfx:0.85,bgm:0.6};
+try{const o=JSON.parse(localStorage.getItem('gul_vol_v1')||'null');if(o&&isFinite(o.sfx))VOL.sfx=Math.min(1,Math.max(0,+o.sfx))}catch(e){}
 try{
   const sv=JSON.parse(localStorage.getItem(VOL_KEY)||'null');
   if(sv&&typeof sv==='object'){
@@ -1809,7 +1810,7 @@ function onRoom(d){
 
   if(d.hostUid){
     const hostLabel=d.status==='playing'?'🤖 Quản trị hệ thống ẩn (không tham chiến)':(isHost?'Bạn là chủ phòng':'Chờ chủ phòng bắt đầu...');
-    $('#roomStatus').textContent=`Phòng ${d.code} · ${pl.length}/${(d.n||8)-1} người + 1 bot: ${pl.map(x=>x.name).join(', ')} · ${hostLabel}`;
+    $('#roomStatus').textContent=`Phòng ${d.code} · ${pl.length}/${d.n||6} người: ${pl.map(x=>x.name).join(', ')} · ${hostLabel}`;
     $('#onStart').style.display=(isHost&&d.status==='lobby')?'':'none';
     $('#onN').disabled=$('#onDan').disabled=!(isHost&&d.status==='lobby');
     if(!isHost&&d.n){$('#onN').value=String(d.n);$('#onDan').checked=!!d.onlyDan}
@@ -1848,7 +1849,7 @@ async function hostStart(code,n,onlyDan,nm){
   try{if(window.FB&&window.FB.getPlayers)pls=await T(window.FB.getPlayers(code))}catch(e){}
   if(!pls&&RD&&RD.code===code)pls=RD.players;
   if(pls)list=list.concat(Object.values(pls).filter(x=>x&&x.uid!==me).sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0)));
-  list=list.slice(0,n-1);
+  list=list.slice(0,n);
   const seats={};list.forEach((x,i)=>{seats[x.uid]=i});
   const activeDeck=DECK8.slice(0,8);
   const lockedMap=currentLobbyMap();
@@ -2037,7 +2038,7 @@ function startGame(name,n,onlyDan,opt={}){
   const lockedMap=(opt.mapId&&MAPB[opt.mapId])?MAPB[opt.mapId]:currentLobbyMap();
   ME=0;
   G={que:newQuePool(),soc:{},cardsUsed:[],inv:{},deck8,mapId:lockedMap.id,gen:Date.now(),dead:false,n,onlyDan,mode:opt.mode||'solo',roomCode:opt.code||null,host:!!opt.host,log:[],phase:0,round:0,mx:Promise.resolve(),
-     pl:Array.from({length:n},(_,i)=>{const t=seats[i];return{id:i,name:t?t.name:(opt.mode==='online'&&i===n-1?'🤖 Bot':names[i]),human:!!t,uid:t?t.uid:null,pts:0,drew:false,alive:true,up:false,sacrificed:false,role:null,botSkin:0,linh:0}})};
+     pl:Array.from({length:n},(_,i)=>{const t=seats[i];return{id:i,name:t?t.name:names[i],human:!!t,uid:t?t.uid:null,pts:0,drew:false,alive:true,up:false,sacrificed:false,role:null,botSkin:0,linh:0}})};
   go('scrGame');$('#end').classList.remove('on');$('#skipBtn').style.display='';
   applyMatchMapVisual(lockedMap);updateMapHUD();
   stopBgm();startBgm();playMapAudio(lockedMap);resetSocialUI();
@@ -4579,12 +4580,13 @@ if(_origStopBgm){
 </script>
 <script>
 (function(){
-  /* ===== BOT ẨN ĐIỀU PHỐI ÂM THANH (chỉ trận Online) =====
+  /* ===== BOT ẨN ĐIỀU PHỐI ÂM THANH TRONG TRẬN =====
      Bot ẩn ghi 1 "bản điều phối" vào rooms/<mã>/rt/music: {gen,start,map,cl}.
      Mọi máy (kể cả máy đang chạy bot) chỉ phát theo bản này, tính vị trí theo giờ máy chủ.
      Nút tắt nhạc / âm lượng vẫn riêng từng máy và không ảnh hưởng máy khác. */
   const GAP=10; /* giây nghỉ giữa các bài và sau nhạc cao trào */
-  const online=()=>!!(G&&G.mode==='online'&&G.roomCode);
+  const inMatch=()=>!!(G&&(G.mode==='solo'||(G.mode==='online'&&G.roomCode)));
+  const lead=()=>G.host||G.mode==='solo'; /* máy được quyết định phát gì */
   const now=()=>Date.now()+((window.FB&&window.FB.offset)||0);
   const snd=k=>getSnd('snd:'+k);
 
@@ -4623,7 +4625,7 @@ if(_origStopBgm){
   /* ---- Phần của bot ẩn: quyết định phát gì ---- */
   let lastSent='',lastAt=0;
   function send(force){
-    if(!G.host||!window.FB||!G.music)return;
+    if(!G.host||!G.roomCode||!window.FB||!G.music)return;
     const s=JSON.stringify(G.music);
     if(!force&&s===lastSent&&Date.now()-lastAt<5000)return;
     lastSent=s;lastAt=Date.now();
@@ -4638,7 +4640,8 @@ if(_origStopBgm){
   /* ---- Phần của mọi máy: phát đúng theo bản điều phối ---- */
   function render_(m){
     const mp=MAPB[m.map],mapUrl=mp?mapSndUrl(mp):'';
-    const playMap=sec=>{const d=dur(mapUrl);if(d)play('map',mapUrl,sec%d,true);else silence('map')};
+    /* trả về false khi map không có file nhạc */
+    const playMap=sec=>{const d=dur(mapUrl);if(d){play('map',mapUrl,sec%d,true);return true}silence('map');return d===undefined};
     const t=Math.max(0,(now()-m.start)/1000);
 
     if(m.cl){ /* cao trào: tắt nhạc map + nền, hết bài nghỉ 10s rồi về nhạc map */
@@ -4652,7 +4655,7 @@ if(_origStopBgm){
       return;
     }
     silence('cl');
-    playMap(t);
+    if(playMap(t)){silence('bgm');return} /* có nhạc map thì không chồng nhạc nền */
     const urls=[snd('bgm'),snd('bgm2')];
     if(urls.some(u=>dur(u)===undefined)){silence('bgm');return}
     const list=urls.filter(u=>dur(u)>0);
@@ -4668,23 +4671,23 @@ if(_origStopBgm){
   }
 
   function tick(){
-    if(!online()||G.dead){silenceAll();return}
+    if(!inMatch()||G.dead){silenceAll();return}
     ['bgm','bgm2','cl1','cl2','cl3'].forEach(k=>dur(snd(k)));
-    if(G.host&&G.gen)conduct();
+    if(lead()&&G.gen)conduct();
     if(!G.music||BGM_MUTED||VOL.bgm<=0.01){silenceAll();return}
     render_(G.music);
   }
   setInterval(tick,500);
 
-  /* Trong trận Online, các hàm nhạc cũ không được tự phát nữa */
+  /* Trong trận, các hàm nhạc cũ không được tự phát nữa */
   const wrap=(name,fn)=>{const old=window[name];window[name]=function(){return fn(old,this,arguments)}};
-  const soloOnly=(old,self,args)=>online()?undefined:old.apply(self,args);
+  const soloOnly=(old,self,args)=>inMatch()?undefined:old.apply(self,args);
   wrap('startBgm',soloOnly);
   wrap('playMapAudio',soloOnly);
   wrap('stopBgm',(old,self,args)=>{silenceAll();return old.apply(self,args)});
   wrap('climax',(old,self,args)=>{
-    if(!online())return old.apply(self,args);
-    if(!G.host)return; /* máy người chơi nhận cao trào qua bản điều phối */
+    if(!inMatch())return old.apply(self,args);
+    if(!lead())return; /* máy người chơi nhận cao trào qua bản điều phối */
     conduct();
     if(G.music.cl)return;
     const all=['cl1','cl2','cl3'],ok=all.filter(k=>dur(snd(k))>0);
@@ -4694,7 +4697,7 @@ if(_origStopBgm){
   /* Tiếng lật bài, bỏ phiếu: bot ẩn phát cho mọi máy */
   wrap('sfx',(old,self,args)=>{
     const k=args[0];
-    if(online()&&G.host&&(k==='flip'||k==='yellow'))bcast({t:'sfx',k});
+    if(inMatch()&&G.host&&(k==='flip'||k==='yellow'))bcast({t:'sfx',k});
     return old.apply(self,args);
   });
 
