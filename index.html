@@ -4288,7 +4288,7 @@ if(_origStopBgm){
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
   const chars=()=>CH.filter(c=>!/^dan\d/.test(c.id));
   /* tên tệp: <mã>tet.png và <mã>skin1.png ... <mã>skin4.png */
-  const url=(id,k)=>repoCharUrl(id+(k==='tet'?'tet':'skin'+k));
+  const url=(id,k)=>`./skins/${encodeURIComponent(id+(k==='tet'?'tet':'skin'+k))}${REPO_ASSETS.extImg}`;
   const has=(id,k)=>k==='tet'||(S.own[id]||[]).includes(k);
   const FAIL="var b=this.dataset.b;if(b){this.removeAttribute('data-b');this.src=b}else this.style.display='none'";
 
